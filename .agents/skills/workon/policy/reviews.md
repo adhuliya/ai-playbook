@@ -43,7 +43,7 @@ A Goal or Scope rewrite is a **Material-change**. A material RD change after app
 
 Before recording points, `start-review`, `agent-review`, `replan-work`, and a regular `apply-review` read this file. Copy each `deferred` line into that pass, then remove the line. The agent keeps or removes a `working` line as the current work needs. A pass that copies `deferred` lines leaves the `working` lines the agent still needs. Delete the file when no line remains. Leave a `deferred` line when the command stops without recording it.
 
-`start-review` copies each `deferred` line onto the cycle as a `user` point. It does not apply the point. `agent-review` does the same, then adds its own `(agent-review)` points. Outside `Planning` it does not apply. In `Planning`, a `- none` synthesis leaves this file. `replan-work` takes each `deferred` line that still fits the rewrite. `apply-review` copies each `deferred` line onto the open regular cycle before its other points. When the target is the fix cycle, leave this file.
+`start-review` copies each `deferred` line onto the cycle as a `user` point after **Grill** settles unclear ones. It does not apply the point. `agent-review` does the same, then adds its own `(agent-review)` points. Outside `Planning` it does not apply. In `Planning`, a `- none` synthesis leaves this file. `replan-work` takes each `deferred` line that still fits the rewrite. `apply-review` copies each `deferred` line onto the open regular cycle before its other points. When the target is the fix cycle, leave this file.
 
 **Fix cycle.** Only `fix-activity` opens one, on its fix-cycle path. It
 holds only drift findings (`scope: drift`). Other feedback follows

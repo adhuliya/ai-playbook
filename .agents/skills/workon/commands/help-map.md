@@ -18,7 +18,7 @@ Printed by `help all`. Keep one row per command; `help.md` names this file.
 | | `pause-work` | → `Paused` + journal recap. Allowed while a pipeline is in flight; next keyword is `resume-work` |
 | | `resume-work` | Unpause, unblock, reopen `Complete`, or reload context |
 | | `mark-completed` | → `Complete` + journal + cleanup |
-| Review | `start-review` | Open or refresh a cycle for the user's points. No critics |
+| Review | `start-review` | Open or refresh a cycle; grill unclear user points. No critics |
 | | `agent-review` | Optional, and never offered. It states a recommended review and asks a short multi-select before critics launch, so the user can drop a slice or replace the set. Findings are `(agent-review)` |
 | | `apply-review` | Apply and close one open cycle (fix cycle first) |
 | Comments | `add-review-comments` | Raise comments in the activity diff to review level; `review-comments: on` |

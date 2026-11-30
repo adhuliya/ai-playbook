@@ -3,8 +3,8 @@
 In flight from step 1 until the milestone is checked or abandoned, across
 job rounds (`inflight.md` stays). Do not launch a critic pair. A passing
 test checks the milestone. Critics wait for `agent-review` or a
-fix-cycle review. `start-review` records the user's points and launches
-nothing.
+fix-cycle review. `start-review` grills then records user points and
+launches nothing.
 
 1. Read `pipelines/milestone-read.md` and run it for this `M`. Read the slice. Do not Read
    `spec-req-def.md`, `spec-design.md`, or `spec-design-choices.md`.

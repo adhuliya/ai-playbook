@@ -91,6 +91,7 @@ answers only the question just asked. Treat that `yes` as
 `conventions-ok` only when the conventions offer was the question. A
 later `yes` continues the command that asked. `apply-review` applies
 on the next turn after its gap answers, with no new keyword.
+`start-review` continues after its grill answers the same way.
 `start-review` and `agent-review` continue on the next turn after a yes
 when they stopped for an open fix cycle. `mark-completed` continues when the user says `defer`. `grill me`
 or `grill-me` reads `policy/grill.md` and runs it. No status change.
