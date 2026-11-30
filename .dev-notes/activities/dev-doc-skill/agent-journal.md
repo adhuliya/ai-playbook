@@ -168,3 +168,26 @@
 ## Complete: Formal docs skill (dev-doc) (Active → Complete)
 
 Shipped `.agents/skills/dev-doc/`: Pandoc→Typst reports, Typst+Touying decks, posters/cheat sheets, report HTML preview, scholarly DOCX, standalone LaTeX/Beamer, feature-intake scaffold. Activity slug `dev-doc-skill`. Commits `fec9ca0` (skill), `e6467aa` (activity). Evidence: `cd .agents/skills/dev-doc && ./scripts/verify.sh all` → VERIFY OK. Guide: `artifacts/guide-for-users.md`. Accepted gaps: no deck HTML viewer; office exports are structure-only. Marp removed from skill tree (history retained in activity REF/DC).
+
+## Resume: Outline hierarchy + tables + 8pt (Complete → Planning)
+
+- why: RU12 — PDF outline nesting, table headers/columns, inline-code y-outset, report 8pt, lean skill notes
+- delta: RD10 + DC23–DC28 + DD7 + CONV5; product → M9 on `.agents/skills/dev-doc/`
+- next: approve-plan
+- watch: legacy `./scripts/verify.sh all` after M9; do not redo M1–M8
+
+## Approved: RU12 stay-on-slug plan (Planning → Approved)
+
+- milestones: 9 total (M1–M8 checked; M9 open)
+- next: start-building
+
+## Building: Apply RU12 / M9 (Approved → Active)
+
+- unit: M9
+- next: milestone pipeline workers
+
+## Milestone: M9 Apply RU12 (Active)
+
+- evidence: `dev-doc/scripts/verify.sh m9` / `all` → VERIFY OK; collate pass; table-layout proof under `artifacts/bg/M9/verify/`
+- paths: style-overrides (no y-outset; wrap); tokens 8pt; report.md ASCII/stress table; rendering.md + SKILL lean rules; verify m9
+- next: mark-completed

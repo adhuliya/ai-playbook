@@ -143,3 +143,20 @@ scope: milestones M7
 state: Active, M1–M7 checked. User clarified: no Marp tool mentions in the **skill** only (activity history may keep DC12/REF audit). Applied via M8.
 
 - RU11.1 (user): Purge Marp tool mentions from `.agents/skills/dev-doc/` (`install.md`, `rendering.md`, `refs.bib`) — applied → M8
+
+## RU12: PDF outline hierarchy + report 8pt
+
+status: closed
+scope: milestones M8
+
+state: Complete, M1–M8 checked. After RU11 (Marp purge). User reports live-doc outline nesting flaws: table headers share navy-bold with section titles; headings with → / — yield BOM-glitched bookmarks. Wants strict MD heading→bookmark nesting and report body default 8pt (decks unchanged). Skill text must stay token-economical and drop stale guidance. Also: inline code in table cells overlaps adjacent lines (vertical outset); every consequential fix must be verified by regenerating example documents. Applied → Planning + M9.
+
+- RU12.1 (user): Table headers must not share the navy-bold section-title look so Role / Callback / Lever / Path·symbol style columns are not read as top-level PDF sections — planned → M9; applied → DC24, DD7
+- RU12.2 (user): Headings that contain → or — must not produce BOM-glitched outline entries (e.g. before “Module…”, “RISCV…”) that scramble nesting in viewers — planned → M9; applied → DC28, RD10
+- RU12.3 (user): Adopt hierarchy rule — each Markdown H1 is its own top-level PDF bookmark; a later H1 must not nest under the previous H1; a prose line, bold lead-in, or paragraph must not become a parent bookmark; an H2 nests only under its H1; an H3 nests only under its H2 — planned → M9; applied → RD10, DC23, DD7
+- RU12.4 (user): Default body font for documents/reports is 8pt; slides/decks keep the current default — planned → M9; applied → DC26, DD3
+- RU12.5 (user): Update skill guidance in fresh economical agent language so future doc work gets the correct details; do not repeat stale unused information — planned → M9; applied → CONV5, DD4
+- RU12.6 (user): Inline-code overlap — shared `style-overrides` inline `raw` box used `outset: (y: 3pt)`, which paints outside layout space and covers the line above. Fix: remove vertical outset only; keep light fill, ~2pt corner radius, ~3pt horizontal inset. Shared rule covers all report tables — planned → M9; applied → DC25, DD7
+- RU12.7 (user): Verify every consequential change by regenerating example documents (sample report/deck and any new hierarchy/table fixtures the milestone needs) — planned → M9 (TC10 sample-regenerate)
+- RU12.8 (user): Prefer ASCII-only text in Markdown headings that become PDF bookmarks (no →, —, fancy dashes/arrows, or other non-ASCII that glitches outlines); put symbols in body prose if needed — planned → M9; applied → DC28, CONV5, RD10
+- RU12.9 (user): Table column layout — stop narrow-heavy / wide-sparse defaults: allocate column width by content need; wrap cell text instead of spilling; long tokens (20+ chars, e.g. C function names) must stay inside the cell (wrap or break). State clear authoring + theme rules in the skill. Prove with a sub-agent that builds/checks an example table PDF (long identifiers + mixed short/long columns) — planned → M9; applied → DC27, RD10, DD7

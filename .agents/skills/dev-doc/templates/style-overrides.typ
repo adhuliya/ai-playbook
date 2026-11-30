@@ -59,21 +59,41 @@
 }
 
 #let apply(body) = {
+  // Tables: Pandoc emits `columns: N` → Typst `(auto,) * N` (size by content).
+  // Prefer that. For custom fractions use a `{=typst}` table, e.g.
+  // `columns: (auto, 1.2fr, 2fr)`, when Markdown alone is weak.
   set table(
     inset: 6pt,
     stroke: 0.45pt + rule,
     fill: (_, y) => if y == 0 { surface } else { none },
   )
-  show table.cell.where(y: 0): set text(weight: "bold", fill: navy)
+  // Header: bold + surface fill for scanability; ink (not navy) so it
+  // does not match section-title navy-semibold.
+  show table.cell.where(y: 0): set text(weight: "bold", fill: ink)
+
+  // Long tokens (ids, paths, inline code): break/wrap inside the cell.
+  show table.cell: cell => {
+    show regex("[A-Za-z0-9./_-]{20,}"): it => it.text.clusters().join(sym.zws)
+    cell
+  }
 
   show raw: set text(font: font-mono, size: 8.5pt)
 
-  show raw.where(block: false): box.with(
-    fill: surface,
-    inset: (x: 3pt, y: 0pt),
-    outset: (y: 3pt),
-    radius: 2pt,
-  )
+  // Inline code chip: light fill, ~2pt radius, ~3pt x-inset; no y-outset
+  // (y-outset painted over adjacent lines without taking layout space).
+  show raw.where(block: false): it => {
+    let chip = if it.text.len() >= 20 {
+      text(font: font-mono, size: 8.5pt, it.text.clusters().join(sym.zws))
+    } else {
+      it
+    }
+    box(
+      fill: surface,
+      inset: (x: 3pt, y: 0pt),
+      radius: 2pt,
+      chip,
+    )
+  }
 
   // Do not style raw.line with box(width: 100%) under a document
   // `#set par(justify: true)`: each line becomes its own paragraph and

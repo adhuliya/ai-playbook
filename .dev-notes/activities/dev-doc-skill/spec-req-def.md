@@ -89,3 +89,14 @@ Aparajit holds polished documents: a Beamer poster and presentation with a share
 - Flowchart edge labels that enter a box are avoided. Path names sit as free labels clear of nodes.
 - Typst styles are applied with `#show: apply` from an imported function. `#include` of a styles file does not style content that follows the include.
 - Section numbers in Pandoc→Typst need YAML `section-numbering` (or `-V`); the template default is `none`.
+
+## RD10: Report outline, tables, and body type
+- kind: end-user-interface
+- revised-by: RU12
+- **PDF bookmarks / outline:** each Markdown H1 is its own top-level bookmark. A later H1 must not nest under a previous H1. Prose, a bold lead-in, or a paragraph must not become a parent bookmark. An H2 nests only under its H1; an H3 nests only under its H2.
+- **Heading text for bookmarks:** prefer ASCII-only in Markdown headings that become outline entries (no arrows, em dashes, or other non-ASCII that glitches viewers). Put symbols in body prose when needed.
+- **Table headers vs titles:** table header cells must not share the navy-bold section-title look, so short header labels are not read as top-level sections in the PDF.
+- **Table columns:** allocate column width by content need (not sparse-wide / dense-narrow defaults). Wrap cell text instead of spilling. Long tokens (about 20+ characters, e.g. C identifiers) stay inside the cell via wrap or break. Skill states clear authoring + theme rules.
+- **Inline code in cells:** shared inline `raw` styling must not use vertical outset that paints into adjacent lines. Keep light fill, small corner radius, and horizontal inset only.
+- **Body size:** report/document body default is 8pt. Deck/slide defaults stay as today.
+- **Skill text:** update `dev-doc` guidance in lean agent language for these rules; drop stale unused notes. Verify consequential changes by regenerating example documents (and a sub-agent check for the table-layout case).

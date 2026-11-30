@@ -207,3 +207,53 @@
 - why: RU10 reco; RD7 “article source” means a compilable article, not a body snippet.
 - alternatives:
   - body fragment only: lighter file, fails “article source” wording and Beamer/article symmetry.
+
+## DC23: Strict Markdown-to-bookmark hierarchy
+- revised-by: RU12.3
+- level: design-choice
+- chosen: PDF outline nesting follows Markdown heading levels only (H1 top-level peers; H2 under H1; H3 under H2). Non-heading prose never becomes a parent bookmark. Theme/Pandoc path must not promote table headers or bold lines into outline parents.
+- why: RU12 live-doc nesting failures.
+- alternatives:
+  - rely on viewer heuristics only: rejected; nesting scrambled in practice.
+
+## DC24: Table header look distinct from section titles
+- revised-by: RU12.1
+- level: major-implementation-detail
+- chosen: table header row keeps fill + weight for scanability but must not match section-title navy-bold styling that readers/viewers treat as chapters.
+- why: RU12.1 — Role/Callback-style headers looked like top-level sections.
+- alternatives:
+  - keep navy-bold headers identical to headings: rejected.
+
+## DC25: Inline code box has no vertical outset
+- revised-by: RU12.6
+- level: major-implementation-detail
+- chosen: shared `apply` inline `raw` box drops `outset: (y: …)`; keeps light fill, ~2pt radius, ~3pt horizontal inset (y inset 0).
+- why: RU12.6 — y-outset painted over adjacent lines without layout space.
+- alternatives:
+  - keep y-outset for “pill” look: rejected (overlap).
+
+## DC26: Report body default 8pt
+- revised-by: RU12.4
+- level: design-choice
+- chosen: Pandoc report / document body default `fontsize` is 8pt. Touying deck type sizes stay on current theme defaults.
+- why: RU12.4.
+- alternatives:
+  - keep 10pt report default: rejected for denser docs.
+  - shrink decks too: rejected; slides fine as-is.
+
+## DC27: Table columns by content; wrap long tokens
+- revised-by: RU12.9
+- level: design-choice
+- chosen: theme + skill rules allocate column width by content need; cell text wraps; long identifiers break/wrap inside the cell instead of overflowing. Authoring notes tell agents how to set column fractions when Markdown alone is weak.
+- why: RU12.9 — sparse columns too wide, dense/long tokens spill.
+- alternatives:
+  - equal columns always: rejected.
+  - shrink font only: rejected; still spills without wrap/break.
+
+## DC28: ASCII-only bookmark headings
+- revised-by: RU12.8, RU12.2
+- level: design-choice
+- chosen: skill rule — headings that become PDF bookmarks use ASCII only; avoid →, —, and similar. Engine/path also avoids BOM-glitched outline strings where controllable.
+- why: RU12.2/RU12.8 outline glitches.
+- alternatives:
+  - allow Unicode in headings and patch viewers only: weaker; authoring rule is cheaper.

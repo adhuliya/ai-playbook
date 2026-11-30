@@ -24,6 +24,12 @@
 - That file is the draft of the skill’s `references/rendering.md`.
 - Do not leave durable engine traps only in chat.
 
+## CONV5: Lean skill guidance; ASCII bookmark headings
+
+- revised-by: RU12.5, RU12.8
+- Rewrite skill notes in short agent-facing language; delete stale unused guidance in the same edit.
+- Prefer ASCII-only Markdown headings that become PDF bookmarks; put arrows/dashes in body prose.
+
 ## Setup, build, test and install notes
 
 Do not install Typst, Pandoc, or TeX unless asked. Use a local prefix or a `PATH` override if a later check needs a tool. Marp is not part of the core path (DC12).

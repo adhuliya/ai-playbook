@@ -40,8 +40,8 @@ DOCX / LaTeX / Google Docs conversion, preview/server help, install, render pitf
 
 | Task | Open |
 |------|------|
+| Outline, tables, body type, pitfalls | `references/rendering.md` |
 | Browser preview | `references/browser.md` |
-| Render pitfalls | `references/rendering.md` |
 | Install | `references/install.md` |
 | LaTeX | `references/latex.md` |
 | DOCX | `references/docx.md` |
@@ -57,8 +57,8 @@ DOCX / LaTeX / Google Docs conversion, preview/server help, install, render pitf
 
 ## Engines
 
-- Typst PDF (reports, decks, posters, cheat sheets): `typst compile file.typ` or `typst watch file.typ` (REF1).
-- Pandoc Markdown → Typst PDF: `pandoc report.md --standalone --pdf-engine=typst -o report.pdf` (REF4).
+- Typst PDF (reports, decks, posters, cheat sheets): `typst compile file.typ` or `typst watch file.typ`.
+- Pandoc Markdown → Typst PDF: `pandoc report.md --standalone --pdf-engine=typst -o report.pdf`.
 
 ## Preview
 

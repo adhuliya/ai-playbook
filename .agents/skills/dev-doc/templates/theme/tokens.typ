@@ -23,6 +23,6 @@
 #let font-sans = "Fira Sans"
 #let font-mono = "Fira Mono"
 
-#let report-text-size = 10pt
+#let report-text-size = 8pt
 #let report-margin = 2cm
 #let deck-text-size = 20pt

@@ -7,7 +7,7 @@ reference-section-title: References
 section-numbering: "1.1"
 numbersections: true
 papersize: a4
-fontsize: 10pt
+fontsize: 8pt
 mainfont: Fira Sans
 codefont: Fira Mono
 linkcolor: "#1D3A63"
@@ -23,6 +23,7 @@ The Typst documentation covers raw-block styling [@typstDocs].
 Pandoc stays in the export path [@pandocManual].
 
 See {fig:swatch} for the brand swatch and {tbl:tools} for the tool matrix.
+See {tbl:layout} for mixed short and long table columns.
 
 ![Navy and saffron swatch](assets/swatch.png){#fig:swatch}
 
@@ -37,11 +38,19 @@ See {fig:swatch} for the brand swatch and {tbl:tools} for the tool matrix.
 
 | Stage | Tool | What it keeps |
 |---|---|---|
-| Report | Pandoc → Typst | Page layout |
+| Report | Pandoc to Typst | Page layout |
 | Deck | Typst slides | Slide layout |
 | Office | Pandoc | Structure |
 
 : Tools and what they keep {#tbl:tools}
+
+| Role | Callback | Path |
+|---|---|---|
+| Boot | `riscv_platform_init_early_boot_stage` | Short |
+| IRQ | `plic_claim_complete_hart0_helper` | `drivers/irq/plic_claim_complete_helpers.c` |
+| DMA | path_join | `very_long_c_identifier_token_over_twenty` |
+
+: Callback and path stress layout {#tbl:layout}
 
 Unordered list (bullets):
 
@@ -57,7 +66,7 @@ Ordered list (numbers must survive in DOCX):
 
 ## Subpoints {#sec:subpoints}
 
-Nested detail under Data — should show as a numbered subsection.
+Nested detail under Data - should show as a numbered subsection.
 
 # Code {#sec:code}
 

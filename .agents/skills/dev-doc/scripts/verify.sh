@@ -2,7 +2,7 @@
 # Maintainer-only milestone verification for the dev-doc skill.
 # Authors: use compile.sh / export-docx.sh / scaffold.sh; do not treat this
 # harness as a first-invoke scaffold surface (RU10.20).
-# Usage: ./scripts/verify.sh [m1|m2|m3|m4|m5|m6|all]
+# Usage: ./scripts/verify.sh [m1|m2|m3|m4|m5|m6|m9|all]
 # Regenerates sample/* PDF/DOCX/TeX during checks; binaries are not committed.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -420,6 +420,136 @@ check_m6() {
   check_m3
 }
 
+# Report outline hierarchy, table/inline-code theme, 8pt body, lean notes.
+check_m9() {
+  local report_md=""
+  if [[ -f templates/report.md ]]; then
+    report_md=templates/report.md
+  elif [[ -f sample/report.md ]]; then
+    report_md=sample/report.md
+  fi
+
+  # outline-hierarchy: several peer H1 headings in the report source
+  if [[ -n "$report_md" ]] && python3 - "$report_md" <<'PY'
+import re, sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+# Drop YAML front matter
+if text.startswith("---"):
+    end = text.find("\n---", 3)
+    if end != -1:
+        text = text[end + 4:]
+h1 = re.findall(r"(?m)^# (?!#)", text)
+sys.exit(0 if len(h1) >= 2 else 1)
+PY
+  then
+    pass "outline-hierarchy"
+  else
+    fail_msg "outline-hierarchy (need ≥2 peer # H1 in report.md)"
+  fi
+
+  # ascii-headings: Markdown headings that become bookmarks stay ASCII
+  if [[ -n "$report_md" ]] && python3 - "$report_md" <<'PY'
+import re, sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+if text.startswith("---"):
+    end = text.find("\n---", 3)
+    if end != -1:
+        text = text[end + 4:]
+bad = []
+for m in re.finditer(r"(?m)^(#{1,6}) (.+)$", text):
+    line = m.group(2)
+    # Strip Pandoc attrs {#id} before checking
+    title = re.sub(r"\s*\{[^}]*\}\s*$", "", line)
+    try:
+        title.encode("ascii")
+    except UnicodeEncodeError:
+        bad.append(title)
+sys.exit(0 if not bad else 1)
+PY
+  then
+    pass "ascii-headings"
+  else
+    fail_msg "ascii-headings (non-ASCII in report.md headings)"
+  fi
+
+  # table-header-style: header text must not match section-title navy-bold
+  if [[ -f templates/style-overrides.typ ]]; then
+    if rg -q 'show table\.cell\.where\(y: 0\): set text\(weight: "bold", fill: navy\)' \
+         templates/style-overrides.typ; then
+      fail_msg "table-header-style (still navy-bold identical to section titles)"
+    elif rg -q 'table\.cell\.where\(y: 0\)' templates/style-overrides.typ; then
+      pass "table-header-style"
+    else
+      fail_msg "table-header-style (missing table header show rule)"
+    fi
+  else
+    fail_msg "table-header-style (missing style-overrides.typ)"
+  fi
+
+  # inline-code-no-y-outset: shared inline raw must not paint with y-outset
+  if [[ -f templates/style-overrides.typ ]]; then
+    if rg -q 'outset: \(y:' templates/style-overrides.typ; then
+      fail_msg "inline-code-no-y-outset (found outset: (y: …))"
+    elif rg -q 'raw\.where\(block: false\)' templates/style-overrides.typ; then
+      pass "inline-code-no-y-outset"
+    else
+      fail_msg "inline-code-no-y-outset (missing inline raw rule)"
+    fi
+  else
+    fail_msg "inline-code-no-y-outset (missing style-overrides.typ)"
+  fi
+
+  # report-fontsize-8pt
+  if [[ -n "$report_md" ]] && rg -q '^fontsize: 8pt$' "$report_md"; then
+    pass "report-fontsize-8pt"
+  else
+    fail_msg "report-fontsize-8pt (need fontsize: 8pt in report.md)"
+  fi
+
+  # table-column-wrap: theme states column / wrap / break rules for cells
+  if rg -qi 'wrap|break-word|linebreak|hyphenate|column' \
+       templates/style-overrides.typ templates/theme/*.typ 2>/dev/null \
+     && rg -qi 'table' templates/style-overrides.typ; then
+    # Prefer an explicit wrap/break signal near table or raw cell handling
+    if rg -qi 'wrap|break|hyphenate|linebreaks?' templates/style-overrides.typ \
+         || rg -qi 'columns?:|auto.*column|column.*frac' \
+              templates/style-overrides.typ templates/theme/*.typ 2>/dev/null; then
+      pass "table-column-wrap"
+    else
+      fail_msg "table-column-wrap (no wrap/break/column rule in theme)"
+    fi
+  else
+    fail_msg "table-column-wrap (theme missing table column/wrap guidance)"
+  fi
+
+  # skill-lean-notes: bookmark hierarchy + ASCII headings + table wrap
+  lean_ok=1
+  if ! rg -qi 'bookmark|outline' SKILL.md references/rendering.md; then
+    lean_ok=0
+  fi
+  if ! rg -qi 'ASCII|ascii-only|ASCII-only' SKILL.md references/rendering.md; then
+    lean_ok=0
+  fi
+  if ! rg -qi 'wrap|break' SKILL.md references/rendering.md; then
+    lean_ok=0
+  fi
+  if ! rg -qi 'table' SKILL.md references/rendering.md; then
+    lean_ok=0
+  fi
+  [[ $lean_ok -eq 1 ]] && pass "skill-lean-notes" \
+    || fail_msg "skill-lean-notes (need bookmark + ASCII + table wrap notes)"
+
+  # sample-regenerate (e2e): rebuild report/deck samples
+  ./scripts/compile.sh all
+  samp_ok=1
+  for pdf in sample/report.pdf sample/deck.pdf sample/poster.pdf sample/cheatsheet.pdf; do
+    [[ -s "$pdf" ]] || samp_ok=0
+  done
+  [[ $samp_ok -eq 1 ]] && pass "sample-regenerate" || fail_msg "sample-regenerate"
+}
+
 target="${1:-all}"
 case "$target" in
   m1) check_m1_files; compile_m1 ;;
@@ -428,8 +558,9 @@ case "$target" in
   m4) check_m4 ;;
   m5) check_m5 ;;
   m6) check_m6 ;;
-  all) check_m1_files; compile_m1; check_m2; check_m3; check_m4; check_m5; check_m6 ;;
-  *) echo "Usage: $0 [m1|m2|m3|m4|m5|m6|all]" >&2; exit 1 ;;
+  m9) check_m9 ;;
+  all) check_m1_files; compile_m1; check_m2; check_m3; check_m4; check_m5; check_m6; check_m9 ;;
+  *) echo "Usage: $0 [m1|m2|m3|m4|m5|m6|m9|all]" >&2; exit 1 ;;
 esac
 
 if [[ $fail -ne 0 ]]; then
