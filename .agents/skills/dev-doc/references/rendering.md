@@ -12,8 +12,10 @@ Read this for report/deck PDF outline, tables, body type, and engine traps. Brow
 ## Tables
 
 - Table header cells must not look like section titles. Theme styles headers for scanability without the navy-bold chapter look. Do not fake chapters with bold table-looking lines.
-- Allocate column width by content need. Wrap cell text instead of spilling. Long tokens (about 20+ characters, e.g. C identifiers) stay in-cell via wrap or break.
+- Allocate column width by content need (not sparse-wide / dense-narrow defaults). Wrap cell text instead of spilling.
+- Long tokens (about 40+ characters, e.g. long function names) must stay inside the cell via wrap or break and smart column fractions.
 - Plain Markdown pipe tables are fine when columns are short and even. When Markdown alone is weak, use a fenced `{=typst}` `#table` with explicit `columns: (...fr...)` fractions sized to content, and keep long identifiers breakable in-cell. Match shared rules in `templates/style-overrides.typ`.
+- When a table stays badly unbalanced after width and wrap fixes, you may suggest a list instead; the user decides.
 - Inline code in table cells: shared `apply` must not use vertical outset on inline `raw` (light fill, small radius, horizontal inset only).
 
 ## Body type

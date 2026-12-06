@@ -1,0 +1,20 @@
+Syntax Error: Suspects object is wrong type (boolean)
+Title:           Table layout proof 40
+Author:          m11-table-fixture
+Creator:         Typst 0.15.1
+CreationDate:    Sun Dec  6 14:22:36 2026 IST
+ModDate:         Sun Dec  6 14:22:36 2026 IST
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       40217 bytes
+Optimized:       no
+PDF version:     1.7

@@ -58,20 +58,64 @@
   )
 }
 
+/// True when every column is the same pure ratio/relative share (Pandoc
+/// equal-% pipe tables). Custom mixes and `fr` tracks stay untouched.
+#let _table-equal-split(cols) = {
+  if type(cols) != array or cols.len() == 0 { return false }
+  let n = cols.len()
+  let ratios = ()
+  for c in cols {
+    if type(c) == ratio {
+      ratios.push(float(c))
+    } else if type(c) == relative {
+      if c.length != 0pt { return false }
+      ratios.push(float(c.ratio))
+    } else {
+      return false
+    }
+  }
+  let expected = 1.0 / n
+  ratios.all(r => calc.abs(r - expected) < 0.01)
+}
+
 #let apply(body) = {
-  // Tables: Pandoc emits `columns: N` → Typst `(auto,) * N` (size by content).
-  // Prefer that. For custom fractions use a `{=typst}` table, e.g.
+  // Tables: prefer content-sized columns. Pandoc `columns: N` already
+  // becomes `(auto,) * N`. Pandoc equal-% splits (`33.33%` × N) make
+  // sparse columns look wide and starve dense ones — rewrite those to
+  // `(auto,) * N`. For custom fractions use a `{=typst}` table, e.g.
   // `columns: (auto, 1.2fr, 2fr)`, when Markdown alone is weak.
   set table(
     inset: 6pt,
     stroke: 0.45pt + rule,
     fill: (_, y) => if y == 0 { surface } else { none },
   )
+  show table: it => {
+    let cols = it.columns
+    let n = if type(cols) == array {
+      cols.len()
+    } else if type(cols) == int {
+      cols
+    } else {
+      1
+    }
+    if _table-equal-split(cols) {
+      table(
+        columns: (auto,) * n,
+        inset: it.inset,
+        stroke: it.stroke,
+        fill: it.fill,
+        align: it.align,
+        ..it.children,
+      )
+    } else {
+      it
+    }
+  }
   // Header: bold + surface fill for scanability; ink (not navy) so it
   // does not match section-title navy-semibold.
   show table.cell.where(y: 0): set text(weight: "bold", fill: ink)
 
-  // Long tokens (ids, paths, inline code): break/wrap inside the cell.
+  // Long tokens (ids, paths, ~40+ function names): break/wrap in-cell.
   show table.cell: cell => {
     show regex("[A-Za-z0-9./_-]{20,}"): it => it.text.clusters().join(sym.zws)
     cell

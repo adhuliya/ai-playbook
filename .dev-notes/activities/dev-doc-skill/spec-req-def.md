@@ -44,11 +44,12 @@ Aparajit holds polished documents: a Beamer poster and presentation with a share
 
 ## RD3: Skill files load per aspect
 - kind: software-interface
-- revised-by: RU7.2, RU8.3
+- revised-by: RU7.2, RU8.3, RU13
 - The skill is named **`dev-doc`** (folder `.agents/skills/dev-doc/`).
 - On invoke: **ask once** which formats/features are needed (report PDF, deck PDF, poster, cheat sheet, HTML preview, DOCX, LaTeX, …), then scaffold at the **path the user names** with starters plus simple build/preview scripts for those choices. After setup, continue authoring **without** reloading the skill. Reinvoke only for conversion, preview/server help, install, or other pipeline tasks.
 - The skill is split into files so an agent reads only what the current user task needs.
 - `SKILL.md` is the router: short core workflow, then which side file to open for the task (preview, export, install, render pitfalls, starters).
+- `SKILL.md` also holds a short **general** authoring-rules card (document structure / hierarchy) that agents can follow for report, deck, poster, and HTML without opening side files. Keep those rules general; put element-specific pitfalls in side files or theme only when a general rule is not enough.
 - Conversion, browser preview, install, and long pitfall notes each live in their own file and stay unread unless that task is asked.
 - Do not dump Drive steps, overlay rules, install matrices, or long checklists into the core.
 
@@ -92,11 +93,12 @@ Aparajit holds polished documents: a Beamer poster and presentation with a share
 
 ## RD10: Report outline, tables, and body type
 - kind: end-user-interface
-- revised-by: RU12
-- **PDF bookmarks / outline:** each Markdown H1 is its own top-level bookmark. A later H1 must not nest under a previous H1. Prose, a bold lead-in, or a paragraph must not become a parent bookmark. An H2 nests only under its H1; an H3 nests only under its H2.
+- revised-by: RU12, RU14
+- **PDF bookmarks / outline:** each Markdown H1 is its own top-level bookmark. A later H1 must not nest under a previous H1. Prose, a bold lead-in, or a paragraph must not become a parent bookmark. An H2 nests only under its H1; an H3 nests only under its H2. Hierarchy guidance in `SKILL.md` must stay clear for agents.
 - **Heading text for bookmarks:** prefer ASCII-only in Markdown headings that become outline entries (no arrows, em dashes, or other non-ASCII that glitches viewers). Put symbols in body prose when needed.
 - **Table headers vs titles:** table header cells must not share the navy-bold section-title look, so short header labels are not read as top-level sections in the PDF.
-- **Table columns:** allocate column width by content need (not sparse-wide / dense-narrow defaults). Wrap cell text instead of spilling. Long tokens (about 20+ characters, e.g. C identifiers) stay inside the cell via wrap or break. Skill states clear authoring + theme rules.
+- **Table columns:** allocate column width by content need (not sparse-wide / dense-narrow defaults). Wrap cell text instead of spilling. Long tokens (about 40+ characters, e.g. long function names) stay inside the cell via wrap or break and smart column fractions. Skill states clear authoring + theme rules.
+- **Extreme tables:** when a table stays badly unbalanced after width/wrap fixes, the agent may suggest a list instead; the user decides.
 - **Inline code in cells:** shared inline `raw` styling must not use vertical outset that paints into adjacent lines. Keep light fill, small corner radius, and horizontal inset only.
 - **Body size:** report/document body default is 8pt. Deck/slide defaults stay as today.
-- **Skill text:** update `dev-doc` guidance in lean agent language for these rules; drop stale unused notes. Verify consequential changes by regenerating example documents (and a sub-agent check for the table-layout case).
+- **Skill text:** keep authoring notes clear and complete enough for issue-free docs (lean, prefer general rules). Verify consequential changes by regenerating example documents and a fresh table-layout fixture proof (incl. 40+ char tokens).

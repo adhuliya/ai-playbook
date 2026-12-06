@@ -160,3 +160,29 @@ state: Complete, M1–M8 checked. After RU11 (Marp purge). User reports live-doc
 - RU12.7 (user): Verify every consequential change by regenerating example documents (sample report/deck and any new hierarchy/table fixtures the milestone needs) — planned → M9 (TC10 sample-regenerate)
 - RU12.8 (user): Prefer ASCII-only text in Markdown headings that become PDF bookmarks (no →, —, fancy dashes/arrows, or other non-ASCII that glitches outlines); put symbols in body prose if needed — planned → M9; applied → DC28, CONV5, RD10
 - RU12.9 (user): Table column layout — stop narrow-heavy / wide-sparse defaults: allocate column width by content need; wrap cell text instead of spilling; long tokens (20+ chars, e.g. C function names) must stay inside the cell (wrap or break). State clear authoring + theme rules in the skill. Prove with a sub-agent that builds/checks an example table PDF (long identifiers + mixed short/long columns) — planned → M9; applied → DC27, RD10, DD7
+
+## RU13: Simple authoring rules in SKILL.md
+
+status: closed
+scope: milestones M9
+
+state: Active, M1–M9 checked. After RU12 (outline/tables/8pt in theme + rendering.md). User wants a short, always-loaded rule card in SKILL.md so agents follow hierarchy and formatting without reopening side files. Keep it simple and general. Same scheme for report, deck, poster, and HTML. Specific pitfalls (e.g. table headers vs section titles) stay out of SKILL.md unless a general rule is not enough; theme already covers that case (DC24). Applied → RD3, DC29, DD4, CONV5; product → M10.
+
+- RU13.1 (user): Put outline hierarchy rules in the top skill file (`SKILL.md`), not only in `references/rendering.md` — applied → RD3 (revised), DD4; planned → M10
+- RU13.2 (user): Keep SKILL.md authoring rules general; add a format-specific or element-specific rule (e.g. table headers) only when a general rule cannot prevent the pitfall — applied → CONV5, DC29; planned → M10
+- RU13.3 (user): Add a short set of simple do/don't authoring rules in `SKILL.md` so agents can produce well-formatted docs without hunting side files — applied → RD3, DD4, DC29; planned → M10
+- RU13.4 (user): Make that rule set transferable across report, deck, poster, and their HTML renderings — applied → RD3, DC29; planned → M10
+
+## RU14: Skill clarity for issue-free docs
+
+status: closed
+scope: milestones M1–M10
+
+state: Active, M1–M10 checked. After RU13 (general Authoring rules in SKILL.md). User wants a whole-skill clarity/completeness review so agents produce correct, issue-free documents. Grill answer: (c) both — new fixture proof for column width / overflow and tighter authoring notes. Notable pitfalls: outline hierarchy; sparse-wide / dense-narrow columns; long tokens (40+ chars) overflowing cells; smart width allocation; extreme cases may use a list instead of a table (user decides). Applied → RD10, DC30, DD4, DD7; product → M11.
+
+- RU14.1 (user): Whole-skill clarity/completeness pass so agents can produce correct, issue-free documents (focus: structure and tables) — applied → RD10, DD4, DD7; planned → M11
+- RU14.2 (user): Keep hierarchy guidance clear and easy for agents to follow (peer top-level headings; nest only under parent level; no prose/bold outline parents; ASCII bookmark headings) — applied → RD10; planned → M11
+- RU14.3 (user): Table columns — stop sparse columns taking huge width while dense/text-heavy columns stay too narrow; allocate width by content need — applied → RD10, DC30, DD7; planned → M11
+- RU14.4 (user): Long in-cell tokens (about 40+ characters, e.g. function names) must not overflow; use wrap/break and smart column fractions; prove with a regenerated fixture — applied → RD10, DC30; planned → M11
+- RU14.5 (user): In extreme unbalanced cases, agents may suggest a list instead of a table; the user decides — applied → RD10, DC30; planned → M11
+- RU14.6 (user): Do both: tighten authoring notes (SKILL.md / rendering as needed, keep rules as general as practical) and verify with a new table-layout fixture proof — applied → DC30, DD4; planned → M11

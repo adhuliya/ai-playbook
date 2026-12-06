@@ -23,7 +23,7 @@ The Typst documentation covers raw-block styling [@typstDocs].
 Pandoc stays in the export path [@pandocManual].
 
 See {fig:swatch} for the brand swatch and {tbl:tools} for the tool matrix.
-See {tbl:layout} for mixed short and long table columns.
+See {tbl:layout} for mixed short/long columns and 40+ character names.
 
 ![Navy and saffron swatch](assets/swatch.png){#fig:swatch}
 
@@ -46,11 +46,26 @@ See {tbl:layout} for mixed short and long table columns.
 
 | Role | Callback | Path |
 |---|---|---|
-| Boot | `riscv_platform_init_early_boot_stage` | Short |
-| IRQ | `plic_claim_complete_hart0_helper` | `drivers/irq/plic_claim_complete_helpers.c` |
-| DMA | path_join | `very_long_c_identifier_token_over_twenty` |
+| Boot | `riscv_platform_init_early_boot_stage_handler` | Short |
+| IRQ | `plic_claim_complete_and_rearm_hart0_helper` | `drivers/irq/plic_claim_complete_helpers_path.c` |
+| DMA | path_join | `very_long_c_identifier_token_over_forty_chars` |
+| MMU | `sv39_map_page_with_asid_flags_and_prot_bits` | `arch/riscv/mm/sv39_page_table_walk_helper_fns.c` |
+| Net | ok | `netdev_register_queue_napi_poll_callback_fn` |
 
-: Callback and path stress layout {#tbl:layout}
+: Callback and path stress layout (40+ char tokens) {#tbl:layout}
+
+```{=typst}
+#figure(
+  table(
+    columns: (auto, 1.2fr, 2fr),
+    table.header([Id], [Symbol], [Notes]),
+    [A], [`kernel_entry_trampoline_riscv64_smode_init`], [short],
+    [B], [x], [`filesystem_path_with_very_long_component_name.c`],
+    [C], [`interrupt_vector_table_install_hook_entry`], [`ok`],
+  ),
+  caption: [Typst fractions: sparse Id auto; dense Symbol/Notes share fr],
+) <tbl-layout-fr>
+```
 
 Unordered list (bullets):
 

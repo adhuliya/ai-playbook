@@ -2,7 +2,7 @@
 # Maintainer-only milestone verification for the dev-doc skill.
 # Authors: use compile.sh / export-docx.sh / scaffold.sh; do not treat this
 # harness as a first-invoke scaffold surface (RU10.20).
-# Usage: ./scripts/verify.sh [m1|m2|m3|m4|m5|m6|m9|all]
+# Usage: ./scripts/verify.sh [m1|m2|m3|m4|m5|m6|m9|m10|m11|all]
 # Regenerates sample/* PDF/DOCX/TeX during checks; binaries are not committed.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -550,6 +550,67 @@ PY
   [[ $samp_ok -eq 1 ]] && pass "sample-regenerate" || fail_msg "sample-regenerate"
 }
 
+# M10: general authoring/hierarchy card always visible in SKILL.md (RU13 / RD3).
+check_skill_authoring_card() {
+  local ok=1
+  rg -qi '^## Authoring' SKILL.md || ok=0
+  rg -qi 'heading level|outline|hierarch' SKILL.md || ok=0
+  if ! rg -qi 'transferable|report.*deck.*poster|deck.*poster.*HTML|report, deck, poster' SKILL.md; then
+    ok=0
+  fi
+  [[ $ok -eq 1 ]] && pass "skill-authoring-card" \
+    || fail_msg "skill-authoring-card (need Authoring heading + hierarchy + transferable signals)"
+}
+
+check_m10() {
+  check_skill_authoring_card
+}
+
+# M11 / RU14: stronger table-layout proof for ~40+ char tokens (DC30).
+check_m11() {
+  local report_md=""
+  if [[ -f templates/report.md ]]; then
+    report_md=templates/report.md
+  elif [[ -f sample/report.md ]]; then
+    report_md=sample/report.md
+  fi
+
+  # Theme: equal-% Pandoc splits rewritten to auto; long tokens break in-cell.
+  if [[ -f templates/style-overrides.typ ]] \
+     && rg -q '_table-equal-split|equal-split|equal.split' templates/style-overrides.typ \
+     && rg -q '\(auto,\) \* n|\(auto,\)\* n' templates/style-overrides.typ \
+     && rg -q 'sym\.zws' templates/style-overrides.typ \
+     && rg -q 'show table\.cell' templates/style-overrides.typ; then
+    pass "table-column-auto-rewrite"
+  else
+    fail_msg "table-column-auto-rewrite (need equal-split→auto + ZWSP cell break)"
+  fi
+
+  # Fixture: report stress table carries ≥1 token of length ≥ 40.
+  if [[ -n "$report_md" ]] && python3 - "$report_md" <<'PY'
+import re, sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+# Strip fences so we still see Typst raw ids; scan identifier-like runs.
+tokens = re.findall(r"[A-Za-z0-9./_-]{40,}", text)
+# Prefer table-ish context: backtick code or plain path-like cells
+sys.exit(0 if tokens else 1)
+PY
+  then
+    pass "table-layout-proof-40-source"
+  else
+    fail_msg "table-layout-proof-40-source (need ≥1 token length ≥40 in report.md)"
+  fi
+
+  # Rebuild sample report so the strengthened fixture compiles under apply.
+  ./scripts/compile.sh report
+  if [[ -s sample/report.pdf ]]; then
+    pass "table-layout-proof-40"
+  else
+    fail_msg "table-layout-proof-40 (sample/report.pdf missing after compile)"
+  fi
+}
+
 target="${1:-all}"
 case "$target" in
   m1) check_m1_files; compile_m1 ;;
@@ -559,8 +620,10 @@ case "$target" in
   m5) check_m5 ;;
   m6) check_m6 ;;
   m9) check_m9 ;;
-  all) check_m1_files; compile_m1; check_m2; check_m3; check_m4; check_m5; check_m6; check_m9 ;;
-  *) echo "Usage: $0 [m1|m2|m3|m4|m5|m6|m9|all]" >&2; exit 1 ;;
+  m10) check_m10 ;;
+  m11) check_m11 ;;
+  all) check_m1_files; compile_m1; check_m2; check_m3; check_m4; check_m5; check_m6; check_m9; check_m10; check_m11 ;;
+  *) echo "Usage: $0 [m1|m2|m3|m4|m5|m6|m9|m10|m11|all]" >&2; exit 1 ;;
 esac
 
 if [[ $fail -ne 0 ]]; then

@@ -191,3 +191,25 @@ Shipped `.agents/skills/dev-doc/`: Pandoc→Typst reports, Typst+Touying decks, 
 - evidence: `dev-doc/scripts/verify.sh m9` / `all` → VERIFY OK; collate pass; table-layout proof under `artifacts/bg/M9/verify/`
 - paths: style-overrides (no y-outset; wrap); tokens 8pt; report.md ASCII/stress table; rendering.md + SKILL lean rules; verify m9
 - next: mark-completed
+
+## Review: RU13 authoring card in SKILL.md (Active)
+
+- closed RU13; RD3 + DC29 + DD4 + CONV5; product → M10
+- next: continue (build M10)
+
+## Milestone: M10 Apply RU13 (Active)
+
+- evidence: `dev-doc/scripts/verify.sh m10` / `all` → VERIFY OK; collate pass
+- paths: SKILL.md Authoring rules; verify skill-authoring-card + m10
+- next: mark-completed
+
+## Review: RU14 layout clarity + fixture (Active)
+
+- closed RU14; RD10 + DC30 + DD4 + DD7; product → M11
+- next: continue (build M11)
+
+## Milestone: M11 Apply RU14 (Active)
+
+- evidence: `dev-doc/scripts/verify.sh m11` / `all` → VERIFY OK; collate pass; `artifacts/bg/M11/verify/`
+- paths: SKILL/rendering layout notes; style-overrides auto columns + wrap; report fixture 40+ tokens
+- next: mark-completed

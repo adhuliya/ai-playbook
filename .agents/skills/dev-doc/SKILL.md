@@ -4,9 +4,10 @@ description: >
   Scaffold and convert formal docs: Pandoc Markdown→Typst reports, Typst+Touying
   decks, posters, and cheat sheets. On invoke, ask once which formats/features
   are needed, then scaffold at the user-named path with simple build/preview
-  scripts. Continue authoring without this skill; reinvoke for DOCX/LaTeX/Google
-  Docs, preview help, install, or other pipeline tasks. Use when the user says
-  dev-doc or needs report/deck/poster setup or office export.
+  scripts. Continue authoring with this skill's Authoring rules; reinvoke only
+  for DOCX/LaTeX/Google Docs, preview help, install, or other pipeline tasks.
+  Use when the user says dev-doc or needs report/deck/poster setup or office
+  export.
 ---
 
 # dev-doc
@@ -30,7 +31,20 @@ Then scaffold:
 ./scripts/scaffold.sh /path/user/named --formats=report,deck,html,docx
 ```
 
-Point them at `BUILD.md` and `scripts/build.sh` / `scripts/serve-preview.sh` in that directory. **Stop loading this skill** for ordinary authoring until they ask for a pipeline task.
+Point them at `BUILD.md` and `scripts/build.sh` / `scripts/serve-preview.sh` in that directory. After scaffold, keep the **Authoring rules** below; you may stop reloading side files for ordinary authoring. Reinvoke only for pipeline tasks.
+
+## Authoring rules
+
+General structure, hierarchy, and layout for report, deck, poster, and HTML. Keep these after scaffold even when side files are not reloaded.
+
+- Do use real heading levels only for the outline.
+- Do keep peer top-level headings as peers; nest a heading only under its parent level.
+- Do prefer ASCII in headings that become bookmarks or outline entries.
+- Don't turn prose or bold lines into outline parents.
+- Do size columns by content need; avoid sparse-huge and dense-tiny columns.
+- Do keep cell content inside the cell; wrap or break long tokens.
+- When a table stays extreme after width and wrap fixes, you may suggest a list; the user decides.
+- Don't add element-specific rules here; detail pitfalls stay in `references/rendering.md`.
 
 ## Reinvoke when
 

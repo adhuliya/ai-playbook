@@ -1,0 +1,50 @@
+Sample report · Typst pipeline                                                                                                                                   draft for review
+
+
+
+                                                                       Table layout proof 40
+                                                                              m11-table-fixture
+
+
+1 Layout stress 40
+Mixed short and long columns with C-like identifiers (40+ chars) that must wrap or break in-cell. Sparse Role/Id columns must stay
+narrow.
+                                                        Table 1: Stress table for 40+ wrap and column allocation
+
+ Role                                         Callback                                                                                  Path
+
+ Boot       r​i​s​c​v​_​p​l​a​t​f​o​r​m​_​i​n​i​t​_​e​a​r​l​y​_​b​o​o​t​_​s​t​a​g​e​_​h​a​n​                                            Short
+                                                d​l​e​r
+
+  IRQ       p​l​i​c​_​c​l​a​i​m​_​c​o​m​p​l​e​t​e​_​a​n​d​_​r​e​a​r​m​_​h​a​r​t​0​_​h​e​l​p​        d​r​i​v​e​r​s​/​i​r​q​/​p​l​i​c​_​c​l​a​i​m​_​c​o​m​p​l​e​t​e​_​h​e​l​p​e​r​s​_​
+                                                  e​r                                                                                 p​a​t​h​.​c
+
+ DMA                                          path_join                                             v​e​r​y​_​l​o​n​g​_​c​_​i​d​e​n​t​i​f​i​e​r​_​t​o​k​e​n​_​o​v​e​r​_​f​o​r​t​y​_​
+                                                                                                                                       c​h​a​r​s
+
+ MMU        s​v​3​9​_​m​a​p​_​p​a​g​e​_​w​i​t​h​_​a​s​i​d​_​f​l​a​g​s​_​a​n​d​_​p​r​o​t​_​b​        a​r​c​h​/​r​i​s​c​v​/​m​m​/​s​v​3​9​_​p​a​g​e​_​t​a​b​l​e​_​w​a​l​k​_​h​e​l​p​e​
+                                                 i​t​s                                                                               r​_​f​n​s​.​c
+
+  Net                                              ok                                               n​e​t​d​e​v​_​r​e​g​i​s​t​e​r​_​q​u​e​u​e​_​n​a​p​i​_​p​o​l​l​_​c​a​l​l​b​a​c​k​
+                                                                                                                                         _​f​n
+
+
+ Id     Symbol                                                           Notes
+
+ A      k​e​r​n​e​l​_​e​n​t​r​y​_​t​r​a​m​p​o​l​i​n​e​_​r​i​s​c​v​6​     short
+        4​_​s​m​o​d​e​_​i​n​i​t
+
+ B      x                                                                  f​i​l​e​s​y​s​t​e​m​_​p​a​t​h​_​w​i​t​h​_​v​e​r​y​_​l​o​n​g​_​c​o​m​p​o​n​e​n​t​_​n​a​m​e​.​c
+
+ C      i​n​t​e​r​r​u​p​t​_​v​e​c​t​o​r​_​t​a​b​l​e​_​i​n​s​t​a​l​l​       ok
+        _​h​o​o​k​_​e​n​t​r​y
+
+
+2 Peer section
+Second H1 peer keeps outline hierarchy intact for this fixture.
+
+
+
+
+                                                                                         1
+

@@ -257,3 +257,22 @@
 - why: RU12.2/RU12.8 outline glitches.
 - alternatives:
   - allow Unicode in headings and patch viewers only: weaker; authoring rule is cheaper.
+
+## DC29: General authoring card in SKILL.md
+- revised-by: RU13
+- level: design-choice
+- chosen: `SKILL.md` holds a short transferable authoring card (structure / hierarchy) for report, deck, poster, and HTML. Prefer general rules; add element-specific rules only when a general rule cannot prevent the pitfall. Detail and theme-specific fixes stay in `references/*` / templates.
+- why: RU13 — agents stop loading the skill for ordinary authoring and miss hierarchy rules if they live only in side files.
+- alternatives:
+  - leave rules only in `references/rendering.md`: rejected; not loaded during authoring.
+  - copy long pitfall lists into `SKILL.md`: rejected; breaks lean router.
+
+## DC30: Stronger table layout proof; list fallback
+- revised-by: RU14
+- level: design-choice
+- chosen: Re-prove and tighten column width + in-cell wrap/break for long tokens (about 40+ characters). Authoring notes stay as general as practical (fit content; size columns by need) with detail in `references/rendering.md` / theme. When a table remains extreme after those fixes, the agent may suggest a list; the user decides. New regenerated fixture proof required.
+- why: RU14 — live-doc sparse-wide / dense-narrow columns and overflow of long names still bite; M9 proof was not enough alone.
+- alternatives:
+  - guidance-only without new fixture: rejected (grill answer c).
+  - force lists instead of tables: rejected; user decides.
+  - replaces: strengthens DC27 verification and authoring surface; does not drop DC27 theme intent.

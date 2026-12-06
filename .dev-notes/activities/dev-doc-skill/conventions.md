@@ -26,9 +26,10 @@
 
 ## CONV5: Lean skill guidance; ASCII bookmark headings
 
-- revised-by: RU12.5, RU12.8
+- revised-by: RU12.5, RU12.8, RU13
 - Rewrite skill notes in short agent-facing language; delete stale unused guidance in the same edit.
 - Prefer ASCII-only Markdown headings that become PDF bookmarks; put arrows/dashes in body prose.
+- Prefer general authoring rules in `SKILL.md`; add an element-specific rule only when a general rule cannot prevent the pitfall.
 
 ## Setup, build, test and install notes
 
