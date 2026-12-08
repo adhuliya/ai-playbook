@@ -13,10 +13,11 @@
 # are pruned. .dev-notes/ + project guides: bidirectional. AGENTS.md (and
 # CLAUDE.md if present) get a pointer line to .agents/dev-guide.md.
 # Same inode: no-op. Different inode, same bytes: re-link. Content conflict:
-# .dev-notes/ and project guides prompt [p]laybook / [t]arget / skip; --force ⇒
-# playbook. Asset dirs and --machine: playbook-only prompt or --force.
-# Target git-tracked paths: warn and skip when content/inode differs from
-# playbook; already hard-linked playbook copies are silent.
+# ask once per folder (domain or syncmap dir): .dev-notes/ and project guides
+# [p]/[t]/[s]kip all/[f]ile-by-file; asset dirs and --machine [y]/[N]/[f].
+# File-by-file only when the user chooses [f]. --force ⇒ playbook for the
+# whole folder. Target git-tracked paths: warn and skip when content/inode
+# differs from playbook; already hard-linked playbook copies are silent.
 set -euo pipefail
 
 SEP=$'\x1f'
@@ -46,9 +47,11 @@ Flags:
                     Does NOT answer nested-submodule guide prompts (use --ignore-submodules).
   --ignore-submodules  Skip dev-guide.md under nested .git (no prompts).
   --force           On content conflict, playbook wins without prompting (re-link dest).
-                    Bidirectional paths (.dev-notes/, project dev-guide.md) otherwise
-                    prompt [p]laybook / [t]arget / skip. Asset dirs (.agents/,
-                    .claude/, .codex/, .cursor/) and --machine stay playbook-only ([y/N]).
+                    Otherwise one prompt per folder: bidirectional (.dev-notes/,
+                    project dev-guide.md) [p]/[t]/[s]kip all/[f]ile-by-file;
+                    asset dirs and --machine playbook-only [y/N/f]. [f] opts into
+                    per-file prompts. Suggested: playbook→target for assets;
+                    target→playbook for .dev-notes/ and project guides.
   --stats           Read-only: change nothing, never prompt. Per project (or syncmap
                     with --machine): counts per dir, then one line per file with
                     playbook and target inodes (equal inode = hard-linked = in sync).
@@ -157,6 +160,8 @@ IGNORED=()
 IGNORE_PATTERNS=()
 EXCLUDE_LINES=()
 GIT_TRACKED_FILE=""
+# Cached conflict answers: "folder_label=policy" (p|t|s|ask). Bash 3.2-safe.
+FOLDER_POLICIES=()
 
 HOSTNAME_KEY="${SYNC_PLAYBOOK_HOSTNAME:-$(hostname)}"
 MACHINE_ID=""
@@ -730,8 +735,98 @@ relink_over() {
   return 1
 }
 
+folder_policy_get() {
+  local key="$1" pair
+  for pair in "${FOLDER_POLICIES[@]+"${FOLDER_POLICIES[@]}"}"; do
+    if [[ "${pair%%=*}" == "$key" ]]; then
+      printf '%s' "${pair#*=}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+folder_policy_set() {
+  FOLDER_POLICIES+=("$1=$2")
+}
+
+folder_label_for_prefix() {
+  local p="$1"
+  if [[ -z "$p" ]]; then
+    printf '%s' "dev-guide.md"
+  else
+    printf '%s' "$p"
+  fi
+}
+
+# Prompt once per folder; caches p|t|s|ask. --force / SYNC_PLAYBOOK_CONFLICT skip the ask.
+ensure_folder_conflict_policy() {
+  local label="$1" allow_pull="$2" count="$3"
+  local ans suggested
+  folder_policy_get "$label" >/dev/null && return 0
+  if [[ "$FORCE" -eq 1 ]]; then
+    folder_policy_set "$label" "p"
+    return 0
+  fi
+  if [[ "$allow_pull" -eq 1 && -n "${SYNC_PLAYBOOK_CONFLICT:-}" ]]; then
+    folder_policy_set "$label" "$SYNC_PLAYBOOK_CONFLICT"
+    return 0
+  fi
+  if [[ "$STATS" -eq 1 ]]; then
+    folder_policy_set "$label" "s"
+    return 0
+  fi
+  if [[ "$allow_pull" -eq 1 ]]; then
+    suggested="target wins"
+    printf "Conflicts under %s (%d file(s); suggested: %s). [p]laybook / [t]arget / [s]kip all / [f]ile-by-file? " \
+      "$label" "$count" "$suggested" >&2
+    read_tty ans
+    case "$ans" in
+      p|P|playbook) ans=p ;;
+      t|T|target) ans=t ;;
+      f|F) ans=ask ;;
+      *) ans=s ;;
+    esac
+  else
+    suggested="playbook → target"
+    printf "Conflicts under %s (%d file(s); suggested: %s). Apply for all? [y/N/f]ile-by-file " \
+      "$label" "$count" "$suggested" >&2
+    read_tty ans
+    case "$ans" in
+      y|Y|yes|YES) ans=p ;;
+      f|F) ans=ask ;;
+      *) ans=s ;;
+    esac
+  fi
+  folder_policy_set "$label" "$ans"
+}
+
+prompt_file_conflict_answer() {
+  local rel_full="$1" allow_pull="$2"
+  local ans
+  if [[ "$allow_pull" -eq 1 ]]; then
+    printf "Conflict %s: different content (inode differs). [p]laybook wins / [t]arget wins / [N] skip? " \
+      "$rel_full" >&2
+    read_tty ans
+    case "$ans" in
+      p|P|playbook) printf 'p' ;;
+      t|T|target) printf 't' ;;
+      *) printf 's' ;;
+    esac
+  else
+    printf "Conflict %s: different content (inode differs). Replace dest with playbook hard link? [y/N] " \
+      "$rel_full" >&2
+    read_tty ans
+    case "$ans" in
+      y|Y|yes|YES|p|P|playbook) printf 'p' ;;
+      *) printf 's' ;;
+    esac
+  fi
+}
+
+# folder (optional 5th): domain/syncmap label; uses cached folder policy when set.
 resolve_both_sides() {
-  local src="$1" dest="$2" rel_full="$3" allow_pull="${4:-0}"
+  local src="$1" dest="$2" rel_full="$3" allow_pull="${4:-0}" folder="${5:-}"
   if same_file "$dest" "$src"; then
     EXISTING+=("$rel_full")
     MANAGED+=("$rel_full")
@@ -745,17 +840,28 @@ resolve_both_sides() {
     return 0
   fi
   # content conflict
-  local ans=n
+  local ans=s policy=""
   if [[ "$FORCE" -eq 1 ]]; then
     ans=p
   elif [[ "$allow_pull" -eq 1 && -n "${SYNC_PLAYBOOK_CONFLICT:-}" ]]; then
     ans="$SYNC_PLAYBOOK_CONFLICT"
-  elif [[ "$allow_pull" -eq 1 ]]; then
-    printf "Conflict %s: different content (inode differs). [p]laybook wins / [t]arget wins / [N] skip? " "$rel_full" >&2
-    read_tty ans
+  elif [[ -n "$folder" ]] && policy="$(folder_policy_get "$folder")"; then
+    if [[ "$policy" == "ask" ]]; then
+      ans="$(prompt_file_conflict_answer "$rel_full" "$allow_pull")"
+    else
+      ans="$policy"
+    fi
+  elif [[ -n "$folder" ]]; then
+    # No cached policy (single-file syncmap path): treat the path as its own folder.
+    ensure_folder_conflict_policy "$folder" "$allow_pull" 1
+    policy="$(folder_policy_get "$folder")"
+    if [[ "$policy" == "ask" ]]; then
+      ans="$(prompt_file_conflict_answer "$rel_full" "$allow_pull")"
+    else
+      ans="$policy"
+    fi
   else
-    printf "Conflict %s: different content (inode differs). Replace dest with playbook hard link? [y/N] " "$rel_full" >&2
-    read_tty ans
+    ans="$(prompt_file_conflict_answer "$rel_full" "$allow_pull")"
   fi
   case "$ans" in
     p|P|playbook|y|Y|yes|YES)
@@ -983,7 +1089,7 @@ Legend (playbook/target columns = inode; equal inode = hard-linked):
   =  in sync
   >  playbook → target: new or changed in playbook (default direction except .dev-notes/, dev-guide.md)
   <  target → playbook: exists only in target (.dev-notes/ or dev-guide.md); sync links it into the playbook
-  ?  changed on both sides (.dev-notes/ or dev-guide.md); sync prompts playbook / target / skip
+  ?  changed on both sides (.dev-notes/ or dev-guide.md); sync prompts once per folder
   ~  same content, not hard-linked; sync re-links
   x  stale copy the playbook no longer ships; sync deletes it
   o  target-only, not from the playbook; left alone
@@ -1043,7 +1149,31 @@ process_domain() {
   LC_ALL=C sort -t "$SEP" -k1,1 "$forward_file" >"$sf"
   LC_ALL=C sort -t "$SEP" -k1,1 "$target_file" >"$tf"
 
+  local folder_label
+  folder_label="$(folder_label_for_prefix "$report_prefix")"
+
   local rel src tgt rel_full dest err pull_dest prel psrc
+  local conflict_count=0
+
+  # Count content conflicts once so the folder prompt can show N and cache a policy.
+  if [[ "$STATS" -ne 1 ]]; then
+    while IFS="$SEP" read -r rel src tgt; do
+      [[ -n "$rel" ]] || continue
+      rel_full="${report_prefix}${rel}"
+      dest="$dest_root/$rel"
+      [[ -n "$src" && -n "$tgt" ]] || continue
+      is_git_tracked "$rel_full" && continue
+      prel="$(rel_under "$PLAYBOOK_ROOT" "$src")"
+      is_ignored "$prel" && continue
+      same_file "$src" "$dest" && continue
+      same_bytes "$src" "$dest" && continue
+      conflict_count=$((conflict_count + 1))
+    done < <(join -t "$SEP" -a1 -a2 -e '' -o 0,1.2,2.2 "$sf" "$tf")
+    if [[ "$conflict_count" -gt 0 ]]; then
+      ensure_folder_conflict_policy "$folder_label" "$allow_pull" "$conflict_count"
+    fi
+  fi
+
   while IFS="$SEP" read -r rel src tgt; do
     [[ -n "$rel" ]] || continue
     rel_full="${report_prefix}${rel}"
@@ -1080,7 +1210,7 @@ process_domain() {
     fi
 
     if [[ -n "$src" && -n "$tgt" ]]; then
-      resolve_both_sides "$src" "$dest" "$rel_full" "$allow_pull"
+      resolve_both_sides "$src" "$dest" "$rel_full" "$allow_pull" "$folder_label"
     elif [[ -n "$src" && -z "$tgt" ]]; then
       err="$(hardlink_to "$src" "$dest")" && {
         NEW_TO_TARGET+=("$rel_full")
@@ -1393,6 +1523,7 @@ reset_report_arrays() {
   IGNORED=()
   EXCLUDE_LINES=()
   STATS_LINES=()
+  FOLDER_POLICIES=()
 }
 
 print_report() {
@@ -1730,8 +1861,10 @@ ensure_source_block() {
   fi
 }
 
+# folder (optional 4th): syncmap dir label for one folder-level conflict prompt.
 sync_one_map_file() {
   local src="$1" dest="$2" label="$3"
+  local folder="${4:-$label}"
   if [[ "$STATS" -eq 1 ]]; then
     if [[ ! -e "$dest" && ! -L "$dest" ]]; then
       stats_add ">" "$src" "" "$label" "new; playbook → dest"
@@ -1748,7 +1881,7 @@ sync_one_map_file() {
   fi
   if [[ -e "$dest" || -L "$dest" ]]; then
     if [[ -f "$dest" ]]; then
-      resolve_both_sides "$src" "$dest" "$label"
+      resolve_both_sides "$src" "$dest" "$label" 0 "$folder"
     else
       FAILURES+=("$label (dest exists and is not a regular file)")
     fi
@@ -1789,10 +1922,24 @@ process_syncmap() {
       [[ -z "$host" ]] || ensure_source_block "$host" "$dest"
     elif [[ -d "$src_abs" ]]; then
       [[ -z "$host" ]] || echo "warning: host field ignored for directory entry: $src" >&2
+      local map_folder="${src}/" map_conflicts=0 dest_f
+      if [[ "$STATS" -ne 1 ]]; then
+        while IFS= read -r -d '' f; do
+          rel="$(rel_under "$src_abs" "$f")"
+          dest_f="$dest/$rel"
+          [[ -f "$dest_f" ]] || continue
+          same_file "$f" "$dest_f" && continue
+          same_bytes "$f" "$dest_f" && continue
+          map_conflicts=$((map_conflicts + 1))
+        done < <(find -P "$src_abs" -type f -print0)
+        if [[ "$map_conflicts" -gt 0 ]]; then
+          ensure_folder_conflict_policy "$map_folder" 0 "$map_conflicts"
+        fi
+      fi
       while IFS= read -r -d '' f; do
         rel="$(rel_under "$src_abs" "$f")"
         dest_f="$dest/$rel"
-        sync_one_map_file "$f" "$dest_f" "$src/$rel=>$dest_f"
+        sync_one_map_file "$f" "$dest_f" "$src/$rel=>$dest_f" "$map_folder"
       done < <(find -P "$src_abs" -type f -print0)
     else
       echo "warning: syncmap source not file/dir — skip: $src" >&2

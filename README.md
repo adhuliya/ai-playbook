@@ -72,15 +72,15 @@ new local `~/.zshrc` (no longer sourced), then delete the old
 |------|---------|
 | `--yes` | Admin defaults (register project/path; skip missing paths). Not content conflicts or nested-guide prompts. |
 | `--ignore-submodules` | Skip `dev-guide.md` under nested `.git` (no prompts). |
-| `--force` | Content conflict ⇒ playbook wins (re-link dest). Bidirectional paths otherwise prompt playbook vs target. |
-| `--stats` | Read-only sync state (machine, `--project`, or `--machine` syncmap): per-dir counts, then one line per file with playbook + target inode (equal ⇒ hard-linked). Tags: `=` in sync, `>` playbook → target (default for everything except `.dev-notes/` and project `dev-guide.md`), `<` target → playbook, `?` both changed (sync prompts), `~` re-link, `x` prune, `o` target-only, `!` git-tracked. |
+| `--force` | Content conflict ⇒ playbook wins (re-link dest). Otherwise one prompt per folder; `[f]` opts into per-file prompts. |
+| `--stats` | Read-only sync state (machine, `--project`, or `--machine` syncmap): per-dir counts, then one line per file with playbook + target inode (equal ⇒ hard-linked). Tags: `=` in sync, `>` playbook → target (default for everything except `.dev-notes/` and project `dev-guide.md`), `<` target → playbook, `?` both changed (folder-level sync prompt), `~` re-link, `x` prune, `o` target-only, `!` git-tracked. |
 
 Machine id = `hostname`, optional `machines/aliases.txt`. New host gets empty
 `projects.txt` / `project-modules.txt` / `syncmap.txt` / `ignoresync.txt`.
 
 ### Behavior notes
 
-- Same inode: no-op. Same bytes, different inode: re-link. Different bytes: `.dev-notes/` and project `dev-guide.md` prompt playbook vs target; `.agents/`, `.claude/`, `.codex/`, `.cursor/` and `--machine` prompt playbook-only; `--force` ⇒ playbook.
+- Same inode: no-op. Same bytes, different inode: re-link. Different bytes: one prompt per folder (`.dev-notes/` and project `dev-guide.md`: playbook / target / skip all / file-by-file; `.agents/`, `.claude/`, `.codex/`, `.cursor/` and `--machine`: playbook-only y/N/file-by-file). Suggested: playbook→target for assets, target→playbook for notes/guides. Per-file only when you choose file-by-file. `--force` ⇒ playbook for the whole folder.
 - `.agents/`, `.claude/`, `.codex/`, `.cursor/`: playbook → target only. `.dev-notes/` + project `dev-guide.md`: bidirectional.
 - Prune: target-only files in those asset dirs that the playbook once shipped (still hard-linked to a playbook asset, or content found in playbook git history at that path) are deleted, so moves/renames in the playbook propagate. User-authored files and target git-tracked files are never pruned.
 - Nested git under a target (submodules): `dev-guide.md` is not synced via the parent hub unless `machines/<id>/project-modules.txt` marks the nested path as the same project (`project:/abs/nested`). Otherwise match `project:/abs/path` in `machines/<id>/projects.txt` (many paths per project) or resolve interactively. Use `--ignore-submodules` to skip nested guides entirely.
