@@ -10,7 +10,13 @@ handling, structure, file layout); keep the diff minimal and in scope, and
 suggest refactors or reformatting of untouched code separately; reuse
 existing helpers, utilities, and patterns before you write new ones;
 prefer the standard library and existing dependencies, since a new
-dependency is a Design Decision.
+dependency is a Design Decision. Avoid redundant conditions and dead
+branches (for example a disjunct subsumed by another). Invent parallel
+helpers only with a strong reason recorded as a Design Decision
+(**Design Decisions**). Mid-milestone reinvention: note it in the job
+report; the parent records or supersedes the DC and matching DD at the
+milestone checkpoint (**Update cadence**); escalate mid-flight only when
+the choice is load-bearing or cross-milestone.
 
 Planning vocabulary stays out of shipped work: no **IDs**, milestone
 numbers, or the activity slug in code, comments, or identifiers. Such

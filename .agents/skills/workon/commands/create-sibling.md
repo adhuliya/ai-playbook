@@ -4,7 +4,7 @@ Status: any. The derived `agent-activity.md`, RD, Design Decisions, and
 Conventions must stand alone (no "see parent"). Propose the slug
 `{parent-slug}-{short-suffix}` in kebab-case; the user may override.
 
-Reads: policy/activity-kind.md, policy/planning-quality-bar.md, policy/planning-stages.md, policy/references.md, policy/requirement-def.md, policy/design-choices.md, policy/design-document.md, policy/conventions.md, policy/test-evidence.md, policy/material-change.md, policy/catalog.md, policy/ids.md, policy/journal.md, policy/reminders.md, policy/plan-outline.md, shapes/journal.md
+Reads: policy/activity-kind.md, policy/planning-quality-bar.md, policy/planning-stages.md, policy/references.md, policy/requirement-def.md, policy/design-choices.md, policy/design-document.md, policy/conventions.md, policy/test-evidence.md, policy/material-change.md, policy/catalog.md, policy/ids.md, policy/journal.md, policy/reminders.md, policy/plan-outline.md, policy/layout.md, shapes/journal.md
 
 1. Choose `kind` (**Activity kind**). Default to the parent's kind.
    Requirements first sets `kind: full` and `stage: requirements`. On
@@ -27,7 +27,8 @@ Reads: policy/activity-kind.md, policy/planning-quality-bar.md, policy/planning-
    fresh `agent-journal.md` with one `Created` event that names the parent slug.
    Write `spec-plan-outline.md` when `stage` is `design`. Set `kind` as chosen, `status: Planning`, `stage` as chosen (default `design`),
    `conventions: pending`, `review-comments: on`, and the new slug. Copy `base-branch`; the user may change it. Provenance
-   follows **Complete sibling** (`derived-from:` in `references.md`). Append one **Catalog**
+   follows **Complete sibling** (`derived-from:` in `references.md`). Seed
+   `artifacts/.gitignore` (**Artifacts gitignore**). Append one **Catalog**
    entry.
 6. On `full`, **draft-check:** the derived files stand if the source were
    deleted. On `thin`, skip it.

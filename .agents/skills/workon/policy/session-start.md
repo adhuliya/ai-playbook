@@ -29,13 +29,16 @@ record is often unnecessary. If any legacy marker below is present, read
 batched step (**Fewer prompts**):
 
 - **Missing notes file:** create it with its H1 only. `spec-req-def.md`:
-  `# Requirement Definition`. `spec-design-choices.md`: `# Design Decisions`.
-  `conventions.md`: `# Conventions` plus the empty `## Setup, build, test and
-  install notes`. `notes-by-user.md`: `# Notes by User`. `references.md`:
-  `# References`. Missing `spec-design.md` is a legacy marker (below), not a
-  plain gap; do not create it here. When `kind` is `thin` and
-  `spec-design.md` is missing, create the H1 only; do not run the legacy
-  design migration.
+   `# Requirement Definition`. `spec-design-choices.md`: `# Design Decisions`.
+   `conventions.md`: `# Conventions` plus the empty `## Setup, build, test and
+   install notes`. `notes-by-user.md`: `# Notes by User`. `references.md`:
+   `# References`. Missing `spec-design.md` is a legacy marker (below), not a
+   plain gap; do not create it here. When `kind` is `thin` and
+   `spec-design.md` is missing, create the H1 only; do not run the legacy
+   design migration.
+- **Missing `artifacts/.gitignore`:** create `artifacts/` if needed and seed
+   the standard body (**Artifacts gitignore**). Do not rewrite a file that
+   already exists.
 - **Missing row:** add its default. `kind`: `full` (tell the user once).
   `conventions`: `pending` when `kind` is `thin`; otherwise `ok` when the
   status is `Active`, `Paused`, `Blocked`, or `Complete`, else `pending`.

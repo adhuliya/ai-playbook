@@ -25,6 +25,8 @@ launches nothing.
    open. When that same milestone is `fail` or `conflict` again after the
    repair, and an inline fix cannot land it, set `Blocked` with
    `prior: Active` (**Paused vs Blocked**), delete `inflight.md`, and
-   stop. `pass` means this milestone's test cases passed. Update the
+   stop. `pass` means this milestone's test cases passed. When a job report notes
+   reinvention, record or supersede the DC and matching DD with the strong
+   reason (**Design Decisions**, **Engineering while focused**). Update the
    activity files (**Update cadence**), check the milestone, and delete
    `inflight.md`. The next milestone may then start (**Continue mode**).

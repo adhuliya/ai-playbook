@@ -32,6 +32,7 @@ from their file name are listed.
 | `inflight` | Inflight pipelines |
 | `journal` | Journal policy |
 | `launch` | Prompt shape, Plan packet |
+| `layout` | Artifacts gitignore |
 | `material-change` | Complete stay-on-slug, Complete sibling |
 | `paths` | Paths and readiness |
 | `paused-blocked` | Paused vs Blocked |

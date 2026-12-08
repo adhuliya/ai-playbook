@@ -38,7 +38,8 @@ gate**).
    (`# Notes by User` only, unless the user already wrote notes). In
    `stage: design`, also write `spec-plan-outline.md` (**Plan outline**).
    Check a milestone only when evidence supports it. Leave remaining work
-   unchecked. Do not set `Complete`. Append one **Catalog** entry.
+   unchecked. Do not set `Complete`. Seed `artifacts/.gitignore`
+   (**Artifacts gitignore**). Append one **Catalog** entry.
 7. On `thin`, show `spec-plan-outline.md` and the Goal, then prompt
    `start-building`. When this message already contains `start-building`,
    read `commands/start-building.md` and follow it. On `full` and

@@ -3,8 +3,10 @@
 H1: `# Design Decisions`. Entries: `## DC<nn>: <title>`. Parent-only and
 append-only (except `fix-activity`): append when a real choice is made,
 never delete or rewrite history, and supersede with a new entry that says
-`replaces: DC<nn>`. Skip micro-choices recoverable from code. Hard max ~200
-words per entry. `level` is exactly one of:
+`replaces: DC<nn>`. Skip micro-choices recoverable from code. Choosing new
+code over a clear existing helper is a real choice: record a strong reason.
+Supersede a prior reinvention choice only when necessary, not as a casual
+norm. Hard max ~200 words per entry. `level` is exactly one of:
 
 - `design-choice`: a UI or software-facing contract (same coverage as RD
   `end-user-interface` / `software-interface`). Feeds `spec-design.md`

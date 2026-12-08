@@ -15,6 +15,7 @@
         notes-by-user.md
         reviews.md              # lazy
         artifacts/              # copies flat; reserved names below
+            .gitignore          # seed body below; **Artifacts gitignore**
             agent-notes.md      # parent scratch
             guide-for-users.md  # create-guide only
             detailed-design.md  # detailed-design only
@@ -27,7 +28,30 @@ and `fix/`, and the reserved files are `inflight.md`, `sub-agents-log.txt`,
 `guide-for-users.md`, `detailed-design.md`, and `agent-notes.md`; never use a reserved name
 for a cited copy. File
 roles: **Paths and readiness**. `inflight.md` is parent scratch
-(**Inflight pipelines**):
+(**Inflight pipelines**).
+
+Standard `artifacts/.gitignore` seed (append activity-specific lines later;
+do not ignore reserved pipeline dirs by default):
+
+```gitignore
+# workon scratch (not for resume handoff)
+inflight.md
+sub-agents-log.txt
+
+# regenerable / local junk
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+target/
+*.egg-info/
+```
+
+`inflight.md` shape:
 
 ```markdown
 # Inflight

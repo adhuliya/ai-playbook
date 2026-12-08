@@ -13,7 +13,8 @@
    document**), `conventions.md` (with the Setup H2), `references.md`
    (one `REF<n>` per cited item), and `notes-by-user.md` (`# Notes by
    User` only, unless the user already wrote notes). In `stage: design`,
-   also write `spec-plan-outline.md` (**Plan outline**). Append one
+   also write `spec-plan-outline.md` (**Plan outline**). Seed
+   `artifacts/.gitignore` (**Artifacts gitignore**). Append one
    **Catalog** entry.
 4. On `thin`, show `spec-plan-outline.md` and the Goal, then prompt
    `start-building`. When this message already contains `start-building`,

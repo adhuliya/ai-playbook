@@ -31,7 +31,14 @@ The order is mandatory:
    integration cases for the boundaries it completes; the last names the e2e
    (and any interface fake). Use the same case names in the milestone test
    bullets and in `spec-design.md`'s `TC<n>` Test Plan and Traceability. Note
-   existing tests to extend (**Test evidence**).
+   existing tests to extend (**Test evidence**). Best-effort reuse inventory:
+   search for existing helpers and patterns (rg/glob, cited paths; optional
+   **Planning explores** when unclear). Record reuse targets in the plan or
+   Design Decisions. Inventing over an existing helper needs a strong-reason
+   DC and matching DD (**Design Decisions**). Do not mandate an explore
+   sub-agent; `agent-review` critics hunt reuse harder, and milestone
+   execution may lock task-specific reinvention (**Engineering while
+   focused**).
 6. **draft-check:** the parent re-reads the drafted files before user
    review. No critics. Critics wait for `agent-review` or a fix-cycle
    review.

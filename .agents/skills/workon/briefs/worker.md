@@ -6,7 +6,10 @@ holds this milestone's requirements, design statements, and choices. Those
 entries stay specific. When `conventions:` is set, read `conventions.md` in
 full and follow it. When `notes:` is set, read `notes-by-user.md` in full.
 A `CONV` id does not limit which rules you read. Do not read
-`spec-design.md`. Run the build and test commands the prompt names. List
+`spec-design.md`. Reuse existing helpers and patterns before inventing
+parallel ones. Avoid redundant conditions and dead branches. When you add
+code that overlaps an existing helper, note the reinvention and its strong
+reason under `notes`. Run the build and test commands the prompt names. List
 each milestone test case you ran as `pass` or `fail`. You may split the
 job MECE into children per the common brief.
 
@@ -16,5 +19,5 @@ job MECE into children per the common brief.
 - changed: <paths>
 - tests: `<command>`: <one-line outcome>
 - case: <milestone test case>: pass | fail
-- notes: <interface assumptions, open issues>
+- notes: <interface assumptions, open issues, reinvention>
 ```

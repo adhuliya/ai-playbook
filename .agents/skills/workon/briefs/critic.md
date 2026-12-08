@@ -15,8 +15,13 @@ No generic praise, no prose nits, no invented requirements.
 
 **Kinds.** Defects: `unmet-rd`, `partial-rd`, `contradiction`,
 `resume-hole`, `evidence-gap`, `convention-fight`, `false-done` (claimed
-done; evidence disagrees). Taste: `replaceable` (a cheaper path still meets
-RD). Intent: `unclear` (two plausible readings).
+done; evidence disagrees), `reinvention` (new code or plan bypasses an
+existing helper/API; `must` when the match is clear, `should` when reuse
+is plausible), `redundant` (subsumed or dead conditions, or duplicate
+logic in the scoped diff; `must` when clearly subsumed or dead, `should`
+when overlap needs judgment). Taste: `replaceable` (a cheaper design path
+still meets RD; not the same as `reinvention`). Intent: `unclear` (two
+plausible readings).
 
 **Weights.** `load-bearing`: Goal, RD, or an invariant; do not churn it
 without a shown defect. `strong`: keep it unless a defect wins. `nice`: a
@@ -58,17 +63,21 @@ wrong.
 
 **`verify-plan`** (input: plan packet; MAY Read paths the plan cites).
 Negative: each RD entry met / partial / unmet / untestable; RD vs design vs
-plan vs milestones vs conventions; unclear intent; cheaper design; resume
-holes; missing unit or integration tests, last-milestone e2e, or
-`software-interface` fake. Positive: testable, correctly kinded RD; Design
-Decisions with real alternatives; MECE milestones, named e2e, resume-safe
-Next Steps, real invariants.
+plan vs milestones vs conventions; unclear intent; cheaper design;
+`reinvention` (plan invents what the cited tree already has, or lacks a
+strong-reason DC/DD for bypassing it); resume holes; missing unit or
+integration tests, last-milestone e2e, or `software-interface` fake. Hunt
+reuse harder than the parent's planning pass. Positive: testable,
+correctly kinded RD; Design Decisions with real alternatives; MECE
+milestones, named e2e, resume-safe Next Steps, real invariants; clear
+reuse targets.
 
 **`review`** (input: plan packet, `env.md`, test reports; MAY Read the
 scoped changed paths). Negative: false done, plan vs evidence, missing
 tests, env or setup drift, ignored conventions, resume holes, over- or
 under-scope, claimed completion without e2e, joins with earlier
-milestones, comments below the `review-comments` level. With `scope:
-drift`, judge whether the activity files still match the drifted repo.
-Positive: claims the evidence proves, solid tests, sound setup; work an
-edit must not undo.
+milestones, comments below the `review-comments` level; `reinvention` and
+`redundant` in the scoped changed code and tests. With `scope: drift`,
+judge whether the activity files still match the drifted repo. Positive:
+claims the evidence proves, solid tests, sound setup; reuse of existing
+helpers; work an edit must not undo.

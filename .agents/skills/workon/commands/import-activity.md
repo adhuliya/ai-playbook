@@ -7,7 +7,7 @@ names from the **Repair** table, such as `activity.md`, `notes.md`, or
 `user-guide.md`, or no `spec-design.md` at all). There
 is no prior chat context.
 
-Reads: repair.md, policy/catalog.md, policy/journal.md, policy/execution-gate.md, policy/references.md, policy/plan-outline.md
+Reads: repair.md, policy/catalog.md, policy/journal.md, policy/execution-gate.md, policy/references.md, policy/plan-outline.md, policy/layout.md
 
 1. Locate the files; ask when the path or slug is ambiguous. Do not assume
    this repo's tree.
@@ -29,7 +29,8 @@ Reads: repair.md, policy/catalog.md, policy/journal.md, policy/execution-gate.md
    missing). Ask
    the user to confirm `base-branch` for this repo. Open review cycles stay
    `open`; report them. Append a **Catalog** entry if no heading exists.
-   Append a `Created` event: source and drift found.
+   Append a `Created` event: source and drift found. Seed
+   `artifacts/.gitignore` when missing (**Artifacts gitignore**).
 6. Do not start product engineering (**Execution gate**). Prompt the
    next keyword. `Complete`: `resume-work`. `stage: requirements` and
    thin: follow **Choose**. A typed `thin` names `start-building`. When

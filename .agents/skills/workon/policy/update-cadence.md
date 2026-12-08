@@ -22,7 +22,9 @@ later checkpoint. An important fleeting note with no home yet follows
   complete, or handoff, like `agent-activity.md`, except an inflight
   `pause-work` (below).
 - RD whenever requirements change; it must be current before `approve-plan`.
-- Design Decisions when an important choice is made.
+- Design Decisions when an important choice is made, including a
+  reinvention noted in a job report at the milestone checkpoint
+  (**Engineering while focused**).
 - Conventions (rules and Setup) when observed, confirmed, or tightened.
 - `references.md`: when a source is cited or refreshed (**References**).
 - `activities.md`: **Catalog**. `agent-journal.md`: **Journal policy**.
