@@ -13,11 +13,15 @@
 # are pruned. .dev-notes/ + project guides: bidirectional. AGENTS.md (and
 # CLAUDE.md if present) get a pointer line to .agents/dev-guide.md.
 # Same inode: no-op. Different inode, same bytes: re-link. Content conflict:
-# ask once per folder (domain or syncmap dir): .dev-notes/ and project guides
+# ask once per folder (domain or syncmap dir): .dev-notes/ (non-activities)
 # [p]/[t]/[s]kip all/[f]ile-by-file; asset dirs and --machine [y]/[N]/[f].
-# File-by-file only when the user chooses [f]. --force ⇒ playbook for the
-# whole folder. Target git-tracked paths: warn and skip when content/inode
-# differs from playbook; already hard-linked playbook copies are silent.
+# Project dev-guide.md and activities-only .dev-notes/: numbered list — pick
+# indices to take from target; rest playbook → target; s=skip all. Any
+# non-activity .dev-notes/ conflict ⇒ one top-level decision for the whole tree
+# (no activities prompt). File-by-file only when the user chooses [f] on a
+# folder prompt. --force ⇒ playbook for the whole folder.
+# Target git-tracked paths: warn and skip when content/inode differs from
+# playbook; already hard-linked playbook copies are silent.
 set -euo pipefail
 
 SEP=$'\x1f'
@@ -47,8 +51,10 @@ Flags:
                     Does NOT answer nested-submodule guide prompts (use --ignore-submodules).
   --ignore-submodules  Skip dev-guide.md under nested .git (no prompts).
   --force           On content conflict, playbook wins without prompting (re-link dest).
-                    Otherwise one prompt per folder: bidirectional (.dev-notes/,
-                    project dev-guide.md) [p]/[t]/[s]kip all/[f]ile-by-file;
+                    Otherwise: project dev-guide.md and (activities-only) .dev-notes/
+                    conflicts list indices to take from target (rest pushed; s=skip);
+                    any non-activity .dev-notes/ conflict ⇒ one top-level [p]/[t]/[s]/[f]
+                    for the whole .dev-notes/ tree (no separate activities prompt);
                     asset dirs and --machine playbook-only [y/N/f]. [f] opts into
                     per-file prompts. Suggested: playbook→target for assets;
                     target→playbook for .dev-notes/ and project guides.
@@ -801,6 +807,186 @@ ensure_folder_conflict_policy() {
   folder_policy_set "$label" "$ans"
 }
 
+# Parse "1 3,4" / "all" / empty → selected 1-based indices (stdout, one per line).
+# max is inclusive upper bound. Invalid tokens ignored.
+parse_pull_indices() {
+  local max="$1" raw="$2" tok n
+  raw="${raw//,/ }"
+  case "$raw" in
+    [aA]|[aA][lL][lL])
+      n=1
+      while [[ "$n" -le "$max" ]]; do
+        printf '%s\n' "$n"
+        n=$((n + 1))
+      done
+      return 0
+      ;;
+  esac
+  for tok in $raw; do
+    [[ "$tok" =~ ^[0-9]+$ ]] || continue
+    n="$tok"
+    [[ "$n" -ge 1 && "$n" -le "$max" ]] || continue
+    printf '%s\n' "$n"
+  done
+}
+
+# Set every policy key in "$@" to the same ans (p|t|s).
+folder_policy_set_all() {
+  local ans="$1" key
+  shift
+  for key in "$@"; do
+    folder_policy_set "$key" "$ans"
+  done
+}
+
+# Index prompt: numbered items → take listed from target; rest playbook→target; s=skip all.
+# $1 = human label for the prompt; remaining = policy keys (and display names via keys).
+# Display name is the part after the last ":" if present, else the key itself.
+ensure_indexed_pull_policies() {
+  local kind_label="$1"
+  shift
+  local keys=("$@")
+  local n="${#keys[@]}"
+  [[ "$n" -gt 0 ]] || return 0
+  folder_policy_get "${keys[0]}" >/dev/null && return 0
+
+  local ans i key display idx
+  if [[ "$FORCE" -eq 1 ]]; then
+    folder_policy_set_all "p" "${keys[@]}"
+    return 0
+  fi
+  if [[ -n "${SYNC_PLAYBOOK_CONFLICT:-}" ]]; then
+    folder_policy_set_all "$SYNC_PLAYBOOK_CONFLICT" "${keys[@]}"
+    return 0
+  fi
+  if [[ "$STATS" -eq 1 ]]; then
+    folder_policy_set_all "s" "${keys[@]}"
+    return 0
+  fi
+
+  printf "Conflicts among %s (%d). Enter indices to take from target (rest: playbook → target; s=skip all).\n" \
+    "$kind_label" "$n" >&2
+  i=0
+  while [[ "$i" -lt "$n" ]]; do
+    key="${keys[$i]}"
+    display="${key##*:}"
+    printf "  %d) %s\n" "$((i + 1))" "$display" >&2
+    i=$((i + 1))
+  done
+  printf "Indices (comma/space, empty=none, all=all, s=skip): " >&2
+  read_tty ans
+
+  case "$ans" in
+    [sS]|[sS][kK][iI][pP])
+      folder_policy_set_all "s" "${keys[@]}"
+      return 0
+      ;;
+  esac
+
+  # Mark selected indices (one write per key so get() stays unique).
+  local flags=()
+  i=0
+  while [[ "$i" -lt "$n" ]]; do
+    flags+=("p")
+    i=$((i + 1))
+  done
+  while IFS= read -r idx; do
+    [[ -n "$idx" ]] || continue
+    flags[$((idx - 1))]="t"
+  done < <(parse_pull_indices "$n" "$ans")
+  i=0
+  while [[ "$i" -lt "$n" ]]; do
+    folder_policy_set "${keys[$i]}" "${flags[$i]}"
+    i=$((i + 1))
+  done
+}
+
+# Project guides: one numbered list of conflicting rel paths (both sides present).
+ensure_guide_conflict_policies() {
+  local rels=("$@")
+  local keys=() rel
+  for rel in "${rels[@]+"${rels[@]}"}"; do
+    keys+=("dev-guide.md:$rel")
+  done
+  ensure_indexed_pull_policies "project dev-guide.md" "${keys[@]+"${keys[@]}"}"
+}
+
+# Activity name from .dev-notes rel (activities/<name>/...); empty if not under an activity folder.
+activity_name_from_rel() {
+  local rel="$1" rest name
+  case "$rel" in
+    activities/*/*)
+      rest="${rel#activities/}"
+      name="${rest%%/*}"
+      [[ -n "$name" ]] && printf '%s' "$name"
+      ;;
+  esac
+}
+
+# .dev-notes/: if any non-activity conflict exists, one top-level folder decision
+# covers the whole tree (including activities) — never also prompt activities.
+# Activities index prompt only when every conflict is under activities/<name>/.
+ensure_devnotes_conflict_policies() {
+  local rels=("$@")
+  local act_names=() other_count=0 total_count=0
+  local rel act seen name
+  for rel in "${rels[@]+"${rels[@]}"}"; do
+    total_count=$((total_count + 1))
+    act="$(activity_name_from_rel "$rel" || true)"
+    if [[ -n "$act" ]]; then
+      seen=0
+      for name in "${act_names[@]+"${act_names[@]}"}"; do
+        [[ "$name" == "$act" ]] && { seen=1; break; }
+      done
+      [[ "$seen" -eq 0 ]] && act_names+=("$act")
+    else
+      other_count=$((other_count + 1))
+    fi
+  done
+
+  # Top-level .dev-notes/ already decided (e.g. prior call / FORCE path) → stop.
+  if folder_policy_get ".dev-notes/" >/dev/null; then
+    return 0
+  fi
+
+  if [[ "$other_count" -gt 0 ]]; then
+    ensure_folder_conflict_policy ".dev-notes/" 1 "$total_count"
+    return 0
+  fi
+
+  if [[ ${#act_names[@]} -gt 0 ]]; then
+    local keys=() sorted_names
+    # Stable numbering by activity name; policy key uses ":" so the prompt shows the name.
+    sorted_names="$(printf '%s\n' "${act_names[@]}" | LC_ALL=C sort)"
+    while IFS= read -r name; do
+      [[ -n "$name" ]] && keys+=(".dev-notes/activities:$name")
+    done <<<"$sorted_names"
+    ensure_indexed_pull_policies ".dev-notes/activities/" "${keys[@]}"
+  fi
+}
+
+# Policy lookup key for a domain rel (guides / activity / folder label).
+conflict_policy_key() {
+  local folder_label="$1" rel="$2" act
+  if [[ "$folder_label" == "dev-guide.md" ]]; then
+    printf '%s' "dev-guide.md:$rel"
+    return 0
+  fi
+  if [[ "$folder_label" == ".dev-notes/" ]]; then
+    # Top-level decision wins over per-activity keys.
+    if folder_policy_get ".dev-notes/" >/dev/null; then
+      printf '%s' ".dev-notes/"
+      return 0
+    fi
+    act="$(activity_name_from_rel "$rel" || true)"
+    if [[ -n "$act" ]]; then
+      printf '%s' ".dev-notes/activities:$act"
+      return 0
+    fi
+  fi
+  printf '%s' "$folder_label"
+}
+
 prompt_file_conflict_answer() {
   local rel_full="$1" allow_pull="$2"
   local ans
@@ -1152,8 +1338,9 @@ process_domain() {
   local folder_label
   folder_label="$(folder_label_for_prefix "$report_prefix")"
 
-  local rel src tgt rel_full dest err pull_dest prel psrc
+  local rel src tgt rel_full dest err pull_dest prel psrc policy_key
   local conflict_count=0
+  local conflict_rels=()
 
   # Count content conflicts once so the folder prompt can show N and cache a policy.
   if [[ "$STATS" -ne 1 ]]; then
@@ -1168,9 +1355,16 @@ process_domain() {
       same_file "$src" "$dest" && continue
       same_bytes "$src" "$dest" && continue
       conflict_count=$((conflict_count + 1))
+      conflict_rels+=("$rel")
     done < <(join -t "$SEP" -a1 -a2 -e '' -o 0,1.2,2.2 "$sf" "$tf")
     if [[ "$conflict_count" -gt 0 ]]; then
-      ensure_folder_conflict_policy "$folder_label" "$allow_pull" "$conflict_count"
+      if [[ "$folder_label" == "dev-guide.md" && "$allow_pull" -eq 1 ]]; then
+        ensure_guide_conflict_policies "${conflict_rels[@]}"
+      elif [[ "$folder_label" == ".dev-notes/" && "$allow_pull" -eq 1 ]]; then
+        ensure_devnotes_conflict_policies "${conflict_rels[@]}"
+      else
+        ensure_folder_conflict_policy "$folder_label" "$allow_pull" "$conflict_count"
+      fi
     fi
   fi
 
@@ -1210,7 +1404,8 @@ process_domain() {
     fi
 
     if [[ -n "$src" && -n "$tgt" ]]; then
-      resolve_both_sides "$src" "$dest" "$rel_full" "$allow_pull" "$folder_label"
+      policy_key="$(conflict_policy_key "$folder_label" "$rel")"
+      resolve_both_sides "$src" "$dest" "$rel_full" "$allow_pull" "$policy_key"
     elif [[ -n "$src" && -z "$tgt" ]]; then
       err="$(hardlink_to "$src" "$dest")" && {
         NEW_TO_TARGET+=("$rel_full")
