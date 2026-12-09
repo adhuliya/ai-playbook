@@ -8,8 +8,11 @@ Default learning root: `.dev-notes/learning/`. If
 
 ```text
 <learning-root>/<slug>/
-    learning.md
+    learning.md                  # shared definition only
+    doc.md                       # topic-doc track (on first topic-doc confirm)
+    tutor.md                     # tutor-me track (on first tutor-me confirm)
     journal.md
+    conventions.md               # optional global styles for this slug's docs/tutorials
     notes.md                     # optional; complementary notes
     docs/                        # optional Topic Docs (dev-doc report+html)
         report.md                  # YAML + derived spine/TOC
@@ -36,14 +39,15 @@ Default learning root: `.dev-notes/learning/`. If
 
 ## learning.md
 
-Keep the metadata table in the **first ~10 lines** so listing stays greppable.
+Shared overall definition only. Keep the metadata table in the **first ~10
+lines** so listing stays greppable. No global `status` — per-track status lives
+in `doc.md` / `tutor.md`. `mode` = last confirmed focus.
 
 ```markdown
 # <Human Title>
 
 | Key | Value |
 |---|---|
-| status | Planning |
 | mode | topic-doc |
 | slug | learn-x86-asm |
 | level | beginner |
@@ -73,13 +77,66 @@ Lab maps: `knowledge/<…>` (session-grown). Local absolute path: see `notes.md`
 
 # Foundations
 
-Pinned core mental models. Reinforced every session; new material relates back
-here. Near-fixed after planning (major change = `replan-learning`).
+Pinned **few** core models (per SKILL.md Learning principles). Near-fixed after
+tutor planning (major change = `replan-learning`).
 
-| Mental model | Essence (when / what / not / relates) | Last reviewed |
+| Mental model | Essence (when / why / how / not / relates) | Last reviewed |
 |---|---|---|
-| <core model A> | <one-line: when to use, what to expect, what it is not, nearby> | YYYY-MM-DD |
+| <core model A> | <one-line: when, why, how, what it is not, nearby> | YYYY-MM-DD |
 | <core model B> | <one-line essence> | (unreviewed) |
+
+# References
+
+- resources: see `knowledge/artifacts/resources/`
+- knowledge: `knowledge/knowledge.md`
+- conventions: `conventions.md` (skill defaults unless customized)
+- project lab: see `# Project Lab` (guides live in the lab repo as `dev-guide.md`)
+- tracks: `doc.md` (topic-doc), `tutor.md` (tutor-me)
+- <docs, courses, related slugs>
+```
+
+## doc.md
+
+Topic-doc track. Create on first `topic-doc` confirm. Status: `Idle` | `Active`
+| `Paused`. Chapter draft/ready is per registry row.
+
+```markdown
+# Topic Docs — <Human Title>
+
+| Key | Value |
+|---|---|
+| status | Idle |
+| path | docs/ |
+| formats | report, html |
+| next | <safest next doc action or (none)> |
+
+# Registry
+
+Optional until first `add-topic`. Row order MUST match `docs/topics.list`.
+
+| Slug | Title | Status | Ties to | Last updated |
+|---|---|---|---|---|
+| <topic-slug> | <Human title> | draft \| ready | Foundations: <…>; optional note | YYYY-MM-DD |
+
+Build: from `docs/`, `scripts/build.sh` (PDF + stitched `preview/report-browser.md`).
+
+# Notes
+
+<Doc-track notes; optional transfer log when the learner asks to sync with tutor.>
+```
+
+## tutor.md
+
+Tutor-me track. Create on first `tutor-me` confirm. Status: `Planning` |
+`Approved` | `Active` | `Maintaining` | `Paused`.
+
+```markdown
+# Tutor — <Human Title>
+
+| Key | Value |
+|---|---|
+| status | Planning |
+| next | <safest next tutor action> |
 
 # Curriculum
 
@@ -110,13 +167,12 @@ Weak points: <... (targets for reinforcement)>
 
 # Mental Models
 
-The catalog of models built. Each states when to use / what to expect / what
-NOT to expect / how it relates, plus its projection and any mnemonics. Memory
-tools live here in service of the models.
+Catalog (SKILL.md Mental model spine). Fields below are the schema.
 
 ## <Model name>
-- When to use: <situations that call for it>
-- Expect: <what it predicts / does>
+- When: <situations that call for it>
+- Why: <what it predicts / does and why that matters>
+- How: <minimal usage / practice pattern>
 - Not: <its limits; what it is not>
 - Relates to: <nearby models, and how to keep it distinct>
 - Projection: <story / diagram (mermaid) / analogy / catchphrase>
@@ -124,31 +180,58 @@ tools live here in service of the models.
 
 # Next Steps
 
-1. <Safest next learning action>
+1. <Safest next tutor action>
 
-# References
+# Notes
 
-- resources: see `knowledge/artifacts/resources/`
-- knowledge: `knowledge/knowledge.md`
-- project lab: see `# Project Lab` (guides live in the lab repo as `dev-guide.md`)
-- <docs, courses, related slugs>
+<Tutor-track notes; optional transfer log when the learner asks to sync with docs.>
+```
 
-# Topic Docs
+## conventions.md
 
-Optional. Only when `docs/` exists (after first `add-topic`). Place after
-References. Formats: report + html via `dev-doc`. Modular from tutoring gates
-(see skillup Topic Docs). Row order MUST match `topics.list`.
+Optional per-slug **global styles** for documentation and tutorials. Refer to it
+whenever docs or tutoring materials are created or modified. Seed on create;
+leave as stub when skill defaults apply. See skillup **Activity conventions**
+for MAY / MUST NOT.
+
+```markdown
+# Conventions — <Human Title>
+
+Global styles and rules for this activity's documentation and tutorials.
+Hard gates (modes, evidence, worksheets, registry, Project Lab safety) stay.
 
 | Key | Value |
 |---|---|
-| path | docs/ |
-| formats | report, html |
+| status | default \| customized |
+| last updated | YYYY-MM-DD |
 
-| Slug | Title | Status | Ties to | Last updated |
-|---|---|---|---|---|
-| <topic-slug> | <Human title> | draft \| ready | Foundations: <…>; curriculum: <step ids or (none yet)> | YYYY-MM-DD |
+## Principles
 
-Build: from `docs/`, `scripts/build.sh` (PDF + stitched `preview/report-browser.md`).
+Default: skillup Learning principles 1–7 (verbatim in skill). List only
+overrides or emphasis shifts:
+
+- <e.g. Emphasize principle 2–3 (systems I/O) over language drills>
+- <e.g. Prefer analogy-heavy projections; lighter tables>
+
+## Documentation style
+
+- Chapter shape: systems \| language-theory \| mixed \| <custom note>
+- Diagram / table density: normal \| high \| low
+- Citation / source-alignment rules: <how docs stay tied to labs, upstream trees,
+  pinned refs, or other sources of truth so later updates stay consistent>
+- Other writing norms: <…>
+
+## Tutorial style
+
+- Session bias: <e.g. more locate/trace; fewer from-scratch>
+- Depth: <survey \| working fluency \| deep internals>
+- Practice norms: <…>
+
+## Domain notes
+
+- Vocabulary / preferred terms: <…>
+- Forbidden overfitting traps for this subject: <…>
+- Other: <…>
 ```
 
 ## journal.md
@@ -176,9 +259,9 @@ Build: ok|failed. Next: <…>.
 ### pause entry shape
 
 ```markdown
-## YYYY-MM-DD — Pause: <label>
+## YYYY-MM-DD — Pause: <doc|tutor> — <label>
 
-Progress, current mastery, remaining. Resume Hint: <best next topic/exercise>.
+Track status set to Paused. Progress / remaining. Resume Hint: <best next action>.
 ```
 
 ### import first entry
@@ -242,7 +325,7 @@ Browse map for the whole subject. Start here.
 - [<focus>](cheatsheets/focus.md)
 
 ## Topic Docs
-- Multi-chapter reference: `../docs/` (PDF via `docs/scripts/build.sh`; see `learning.md` `# Topic Docs`)
+- Multi-chapter reference: `../docs/` (PDF via `docs/scripts/build.sh`; registry in `../doc.md`)
 
 ## How to browse
 Run `serve-knowledge` ([`knowledge`](../knowledge/SKILL.md) skill), then open the printed URL.
@@ -301,14 +384,15 @@ Day-to-day quick reference. The 20% that covers 80% of use.
 ```markdown
 # <Concept>
 
-<Crisp explanation as a mental model. Relate to a Foundation.>
+<Crisp explanation. Relate to a Foundation. Fields = SKILL.md Mental model spine.>
 
-- When to use: <situations>
-- Expect: <what it does / predicts>
+- When: <situations>
+- Why: <what it does / predicts and why that matters>
+- How: <minimal usage / practice pattern>
 - Not: <limits; what it is not>
 - Relates to: <nearby concepts, kept distinct>
 
-Projection: <story / diagram / analogy / catchphrase that makes it stick>.
+Projection: <story / diagram / analogy / catchphrase>.
 
 Watch out: <common pitfalls>.
 
@@ -456,7 +540,8 @@ linked worksheet).
 Q: <...>  A (learner): <verbatim>  — <grade + comment>
 
 ## New concept
-<mental model built (when/what/not/relate) + projection offered>
+Level 0 / E2E open: <one-line macro map or Foundations place>
+<mental model built (when/why/how/not/relate) + projection offered>
 
 ## Exercises
 ### 1. <type> — <prompt>
@@ -475,6 +560,7 @@ Grade: <n>/5 — <comment>
 
 ## Review
 Weak: <...>  Strong: <...>  Mastery update: <topic → level>  Next: <...>
+E2E close: <restate Level 0 / Foundations map; what opened vs still black-box>
 Lab: paths/symbols opened: <...>; guides touched: <...>; guide factual fixes: <none|list>
 ```
 
@@ -497,18 +583,21 @@ Weak: <...>  Strong: <...>  Mastery update: <...>
 
 ## List output (agent → user)
 
+Per-track status when the track file exists; `—` when not created yet.
+
 ```markdown
-| status | mode | slug | level | notes |
-|---|---|---|---|---|
-| Active | topic-doc | learn-x86-asm | beginner | 3 chapters |
-| Maintaining | tutor-me | spanish-a2 | intermediate | weekly refresh |
+| slug | level | mode | doc | tutor | notes |
+|---|---|---|---|---|---|
+| learn-x86-asm | beginner | topic-doc | Active | — | 3 chapters |
+| spanish-a2 | intermediate | tutor-me | Idle | Maintaining | weekly refresh |
 ```
 
 ## Details output (no resume)
 
 1. Full path to `learning.md`
 2. First ~20 lines of that file
-3. Stop — user opens the file for the rest
+3. If present: status line from `doc.md` / `tutor.md` metadata
+4. Stop — user opens the files for the rest
 
 ## help output (agent → user)
 
@@ -516,11 +605,12 @@ Weak: <...>  Strong: <...>  Mastery update: <...>
 # skillup help
 
 **Activity:** <slug> · **Mode:** topic-doc | tutor-me
+**Tracks:** doc=<Idle|Active|Paused|—> · tutor=<Planning|Approved|Active|Maintaining|Paused|—>
 
 | Mode | For |
 |---|---|
-| `topic-doc` (default) | Readable multi-chapter reference under `docs/` — keep adding/updating as understanding grows |
-| `tutor-me` | Graded practice: curriculum, sessions, quizzes, mastery |
+| `topic-doc` (default proposal) | Readable multi-chapter reference under `docs/` (`doc.md`) |
+| `tutor-me` | Graded practice: curriculum, sessions, quizzes, mastery (`tutor.md`) |
 
 ## Commands now (<current mode>)
 - <exact keywords for this mode>
@@ -531,7 +621,7 @@ Weak: <...>  Strong: <...>  Mastery update: <...>
 - `help` — this guide
 
 Confused? Docs = the map you maintain. Tutor = exercises with scores. Same
-activity folder; Foundations tie them together.
+activity folder; tracks stay independent unless you ask to carry something across.
 ```
 
 ## docs/report.md (Topic Docs root spine)
@@ -543,8 +633,8 @@ do not inline chapter bodies.
 # How to use this note
 
 Working map for this learning journey. Read the spine, then open one topic
-chapter at a time. Lower layers stay black boxes with clear I/O until the
-macro picture is solid.
+chapter at a time. Each chapter follows SKILL.md Learning principles (open and
+close on the end-to-end picture).
 
 # Topic map
 
@@ -564,8 +654,8 @@ topics/core-model.md
 
 ## docs/topics/<topic-slug>.md (chapter)
 
-Peer top-level chapter; **no YAML frontmatter**. Follow Learning principles;
-scale the body to the subject (see skillup Learning principles — Scale the shape).
+Peer top-level chapter; **no YAML frontmatter**. Follow SKILL.md Learning
+principles (Scale the shape + Apply).
 
 ### Systems / codebase shape
 
@@ -592,11 +682,15 @@ Same contract shape; defer implementation detail until the macro map is clear.
 |---|---|---|
 | <…> | <…> | <…> |
 
-## When / why / how to use
+## Mental model
 
 - When: <situations>
-- Why: <problem it solves>
+- Why: <problem it solves / what to expect>
 - How: <minimal usage sketch / CLI / API>
+- Not: <limits>
+- Relates to: <nearby models / Foundations>
+
+Projection: <story / diagram / analogy / catchphrase>
 
 ## Quick learning tips
 
@@ -604,6 +698,11 @@ Same contract shape; defer implementation detail until the macro map is clear.
 - <tip that reinforces the mental model>
 
 Watch out: <pitfall>.
+
+## End-to-end check
+
+<Restate the Level 0 map: what stayed black-box, what this chapter opened, how
+the model hangs on the skeleton.>
 
 See also: <related chapter or knowledge note>
 ```
@@ -613,22 +712,17 @@ See also: <related chapter or knowledge note>
 ```markdown
 # <Topic title>
 
-<One paragraph: when / why; tie to Foundations.>
+<One paragraph: when / why; tie to Foundations. Open the Foundations map.>
 
 ## Mental model
-
-- When to use: <…>
-- Expect: <…>
-- Not: <…>
-- Relates to: <…>
-
-Projection: <story / diagram / analogy / catchphrase>
-
-## When / why / how
 
 - When: <…>
 - Why: <…>
 - How: <minimal practice pattern>
+- Not: <…>
+- Relates to: <…>
+
+Projection: <story / diagram / analogy / catchphrase>
 
 ## Table / map
 
@@ -639,6 +733,10 @@ Projection: <story / diagram / analogy / catchphrase>
 ## Quick learning tips
 
 - <tip>
+
+## End-to-end check
+
+<Restate where this sits on the Foundations map and what remains for later.>
 ```
 
 ## docs/scripts/build.sh — report + HTML stitch (patch after scaffold)
