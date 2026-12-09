@@ -1,31 +1,32 @@
 ---
 name: skillup
 description: >-
-  Structured learn-by-practice coach for any subject (assembly, data structures
-  & algorithms, OS/atomics theory, tools, Morse, Spanish, ...). Sets up a durable
-  learning activity under the learning root (default .dev-notes/learning/<slug>/;
-  override with .dev-notes/learning/skillup.dir.txt), plans an incremental
-  curriculum, runs graded practice sessions with quizzes and agent review
-  comments, tracks dated progress and weak/strong points, and builds a browsable
-  knowledge/ library. Optionally binds a Project Lab (in-repo, submodule, or
-  path) so lessons navigate a real codebase via learning-relevant dev-guide.md
-  files, with locate/trace/patch exercises and oracle checks. Learning is
-  organized around durable mental models (reinforced with stories, diagrams,
-  analogies, and catchphrases) so core principles and usage stand out. Use when
-  the user wants to learn/study a topic, be quizzed, review learning progress,
-  learn against a project tree, or issues skillup lifecycle keywords.
+  Durable learning activity under the learning root (default
+  .dev-notes/learning/<slug>/; override with skillup.dir.txt). Two modes:
+  topic-doc (default) authors a multi-chapter readable reference under docs/
+  via add/list/update/remove/reorder/rename-topic (dev-doc report+html);
+  tutor-me runs graded practice (curriculum, learn-session, quiz-me, mastery).
+  Switch with topic-doc / tutor-me; help explains commands. Modes stay synced via
+  Foundations/curriculum ties. Optional Project Lab for codebase locate/trace/
+  patch. Mental models + Learning principles. Use when authoring topic docs,
+  tutoring/practice, reviewing progress, or issuing skillup keywords.
 disable-model-invocation: true
 ---
 
 # skillup
 
-Learn-by-practice coach organized around **mental models**. Turns a subject into
-a durable, resumable learning journey: incremental curriculum, graded exercises,
-dated progress, and a browsable knowledge library. MAY bind a **Project Lab**
-(real codebase) for locate/trace/patch practice, using learning-relevant
-`dev-guide.md` files for navigation and `knowledge/` for durable learning notes.
-Sibling of the `workon` skill (same spirit, learning-flavored); records are the
-deliverable — resumable months later.
+Turns a subject into a durable, resumable learning activity organized around
+**mental models**. Two modes share one activity folder:
+
+| Mode | Keyword | Job |
+|---|---|---|
+| **topic-doc** (default) | `topic-doc` | Grow a readable multi-chapter reference under `docs/` |
+| **tutor-me** | `tutor-me` | Graded practice: curriculum, sessions, quizzes, mastery |
+
+`help` explains the current mode and commands. Modes stay synced via Foundations /
+curriculum ties (see Topic Docs — Sync). Optional **Project Lab** for codebase
+locate/trace/patch (mainly under `tutor-me`). Sibling of `workon`; records are
+the deliverable — resumable months later.
 
 ## Mental models (the organizing principle)
 
@@ -47,6 +48,37 @@ an **analogy**, or a **catchy phrase**. All memory tools (mnemonics included)
 serve this one goal — a mental model that is **practical in the long run** —
 never decoration.
 
+## Learning principles (MUST)
+
+Teaching and topic-doc authoring keep these principles in mind (single home;
+sessions, cheatsheets, and Topic Docs point here):
+
+1. Enable first-principles thinking.
+2. Explain using top-down iterative decomposition. Start at Level 0 by mapping
+   the end-to-end data/control flow and boundary definitions of the primary
+   components. Treat each component using black-box abstraction and define
+   strict Input/Output (I/O) contracts (Inputs, Outputs, and Core
+   Transformation/Logic) before progressively drilling down into Level 1 and
+   lower sub-components with the same contract structure. Avoid low-level
+   implementation details until the macro architecture is complete.
+3. When learning about a system or a code-base, explain the data and the
+   operations on it from the base skeleton that holds everything together to
+   the gradual addition of details.
+4. Create simple mental models to help hang the details off it.
+5. Help build a complete end-to-end picture.
+6. Focus on when, why and how to use a concept or tool.
+
+**Teaching devices (MUST):** use **diagrams**, **tables**, and **quick learning
+tips** as first-class aids — not decoration — wherever they clarify structure,
+contracts, or usage. Topic chapters apply the mental-model when / what /
+what-NOT / how-it-relates spine at document scale.
+
+**Scale the shape to the subject:** principles 2–3 (I/O contracts, skeleton→detail)
+apply when the topic has components, pipelines, or a codebase. For language,
+theory, or skill drills, lead with mental models + when/why/how; use contracts
+only where a real boundary exists. Do not force a systems chapter onto a
+non-systems topic.
+
 ## Hard constraints (MUST)
 
 - **Mental models are the spine (MUST).** Organize every lesson around a durable
@@ -58,15 +90,28 @@ never decoration.
 - **Memory tools serve the model (MUST).** Project each model with a story,
   diagram, analogy, or catchphrase; mnemonics and other tricks all target one
   goal — a model practical in the long run — never decoration.
+- **Learning principles (MUST).** Sessions, cheatsheets, and Topic Docs follow
+  **Learning principles** above; topic chapters MUST use diagrams, tables, and
+  quick learning tips where they clarify structure, contracts, or usage.
+- **Modes (MUST).** Chat focus is `topic-doc` or `tutor-me`. Default is
+  **`topic-doc`**. Switch only via exact keywords `topic-doc` / `tutor-me`.
+  Record `mode` in `learning.md` metadata. Wrong-mode keywords: do not run —
+  prompt the switch keyword or `help`.
+- **Topic Docs scaffold (MUST).** Do not scaffold `<slug>/docs/` until
+  `add-topic` (in `topic-doc` mode). Formats `report` + `html` only via
+  [`dev-doc`](../dev-doc/SKILL.md).
+- **Tutor gates (MUST).** In `tutor-me`, `approve-plan` / `Paused` gate sessions
+  (`learn-session`). Topic-doc keywords do not require `approve-plan`. Keep modes
+  synced via Foundations/curriculum ties and `review-progress` (see Sync).
 - **Surface the essentials (MUST).** For every module/command/feature, capture
   the most common/important concepts, combinations, and commands/args — the
   day-to-day 20% that covers 80% of use — in a dedicated, practiceable
   `knowledge/essentials.md` (see Knowledge library), so the skill is usable in
   daily work, not just study.
-- **Learn by practice.** Every session includes graded exercises (not just
-  exposition): complete-the-code, complete-the-command, explain-a-concept,
-  predict-output, from-scratch; with a Project Lab also locate-and-explain,
-  trace-path, patch-and-verify. Exposition exists to enable the practice.
+- **Learn by practice (`tutor-me`).** Every tutoring session includes graded
+  exercises (not just exposition): complete-the-code, complete-the-command,
+  explain-a-concept, predict-output, from-scratch; with a Project Lab also
+  locate-and-explain, trace-path, patch-and-verify. Exposition enables practice.
 - **Evidence-gated mastery.** Never advance a topic's mastery level without
   exercise/quiz evidence. Prose confidence is not evidence.
 - **Dated progress.** Journal entries and milestone/quiz completions carry dates
@@ -104,16 +149,51 @@ never decoration.
 
 ## Model reminders
 
-- Planning/replanning (create, `replan-learning`): remind to use a **strong** model.
+- Planning/replanning (create, `replan-learning`) and large `add-topic` /
+  `update-topic` work: remind to use a **strong** model.
 - Running sessions/quizzes/reviews can use a lighter model; note this once when
   planning is approved. Remind once per phase change.
 
+## Modes
+
+Exact keywords. Memory + `learning.md` metadata row `mode` (default `topic-doc`
+if missing). One mode at a time per chat.
+
+| Keyword | Effect |
+|---|---|
+| `topic-doc` | Enter topic-doc mode (default). Set `mode` in `learning.md`. Author/update `docs/`. |
+| `tutor-me` | Enter tutor-me mode. Set `mode` in `learning.md`. Curriculum, sessions, quizzes. |
+| `help` | Print current mode, what each mode is for, and the commands available now. |
+
+**On skillup start / resume:** if `mode` is unset, set `topic-doc` in metadata and
+say so once. Mode switches update the metadata row (no journal noise unless useful).
+**Cross-mode intent:** if the learner asks for a keyword outside the current mode,
+refuse the action and prompt, e.g.:
+> You're in `topic-doc` mode. Write `tutor-me` to switch to practice, or `help`.
+
+Shared (either mode): `help`, `pause-work`, `resume-work`, `query-work` /
+`no-query-work`, `imported-learning`, natural-language create/switch/list/details.
+
+### `help` (MUST)
+
+Print a short guide (no file writes except none). Include:
+
+1. Current `mode` and activity slug.
+2. One line each: what `topic-doc` vs `tutor-me` is for.
+3. Commands for the **current** mode (exact keywords).
+4. How to switch (`topic-doc` / `tutor-me`).
+5. If confused about tutoring vs docs: docs = readable map you keep updating;
+   tutor = graded practice with evidence.
+
+Template: [`templates.md`](templates.md) — help output.
+
 ## Gating policy
 
-- Interact freely in natural language for discussion and study.
-- Gated transitions require their exact reserved keyword. When intent for a gated
-  action is detected, do not perform it silently; prompt the exact command, e.g.:
-  > To start a graded session, write the command `learn-session`.
+- Interact freely in natural language for discussion and study within the mode.
+- Gated transitions require their exact reserved keyword **and** the matching
+  mode (or a mode switch first). When intent is detected, do not perform it
+  silently; prompt the exact command, e.g.:
+  > To start a graded session, write `tutor-me` (if needed), then `learn-session`.
 
 ## Storage and identity
 
@@ -141,6 +221,13 @@ root. Resolve it before listing, creating, or opening any learning activity:
     learning.md              # current truth (rewritable)
     journal.md               # append-only, dated history
     notes.md                 # optional complementary notes (learner + agent)
+    docs/                    # optional Topic Docs (dev-doc report+html; see Topic Docs)
+        report.md              # YAML + how-to-use + derived spine/TOC
+        topics/<topic-slug>.md # one chapter per topic (peer H1; no YAML)
+        topics.list            # order source of truth
+        preview/report-browser.md  # stitched MD for HTML (regenerated on build)
+        scripts/build.sh       # PDF + stitch preview MD from topics.list
+        …                      # rest of standard dev-doc scaffold
     knowledge/               # durable note library (see Knowledge library)
         knowledge.md           # root index (per `knowledge` skill)
         essentials.md          # skillup: daily-use 20% (drillable)
@@ -150,6 +237,7 @@ root. Resolve it before listing, creating, or opening any learning activity:
         cheatsheets/*.md
         artifacts/             # sole raw-file store for this tree
             resources/         # books, docs, tool refs
+            topic-research/    # optional research packs before stitching a chapter
             quizzes/           # <date>-<topic>.md (+ <date>-<topic>-worksheet.md)
             sessions/          # <date>-<topic>.md (+ <date>-<topic>-worksheet.md)
     scripts/                 # optional per-activity helpers
@@ -158,10 +246,10 @@ root. Resolve it before listing, creating, or opening any learning activity:
 
 - Slug: kebab-case, top-level at `<learning-root>/<slug>/`.
 - Child ref: `parent-slug/child-slug` → `.../<parent>/learning/<child>/`. Max depth 2.
-- Commit the learning root (including useful `knowledge/`) and
-  `.dev-notes/learning/skillup.dir.txt` when present. Do not assume a huge lab
-  checkout under the notes home is committed — learner owns submodule / ignore
-  choices.
+- Commit the learning root (including useful `knowledge/` and `docs/` when
+  present) and `.dev-notes/learning/skillup.dir.txt` when present. Do not assume
+  a huge lab checkout under the notes home is committed — learner owns submodule
+  / ignore choices.
 - Ambiguous slug: list matches and ask; never guess.
 - Browse knowledge via the [`knowledge`](../knowledge/SKILL.md) skill
   (`serve-knowledge`), passing the resolved learning root. Per-activity
@@ -169,62 +257,78 @@ root. Resolve it before listing, creating, or opening any learning activity:
 
 ## Reserved lifecycle commands
 
-Honor only these exact keywords (ordinary words do not trigger them):
+Honor only these exact keywords (ordinary words do not trigger them). **Mode**
+column: which mode must be active (or `any`).
 
-| Keyword | Action |
-|---|---|
-| `approve-plan` | Mark curriculum approved; ready to learn (no session yet). |
-| `learn-session` | Run one graded learning session (the core loop). |
-| `quiz-me` | Run a standalone graded quiz and archive it. |
-| `review-progress` | Review curriculum + progress + weak spots; grill and update. |
-| `create-cheatsheet` | Build a focused cheatsheet (constructs/commands/args/principles + mnemonics) saved in `knowledge/`. |
-| `pause-work` | Pause protocol. |
-| `resume-work` | Resume protocol. |
-| `replan-learning` | Re-open the curriculum on a major change; re-grill scope. |
-| `query-work` / `no-query-work` | Enter/exit read-only query mode. |
-| `imported-learning` | Adopt a `learning.md` + `journal.md` from elsewhere and orient. |
+| Keyword | Mode | Action |
+|---|---|---|
+| `help` | any | Guide: current mode + available commands. |
+| `topic-doc` | any | Switch to topic-doc mode (default). |
+| `tutor-me` | any | Switch to tutor-me mode. |
+| `add-topic` | topic-doc | Add a chapter under `docs/` (scaffold on first use); rebuild. |
+| `list-topic` | topic-doc | List registered chapters (read-only; ok under `query-work`). |
+| `update-topic` | topic-doc | Revise a chapter (growing understanding); rebuild. |
+| `remove-topic` | topic-doc | Unregister and archive/delete a chapter; rebuild. |
+| `reorder-topic` | topic-doc | Change chapter order; rebuild. |
+| `rename-topic` | topic-doc | Rename slug/title; rebuild. |
+| `approve-plan` | tutor-me | Mark curriculum approved; ready for sessions. |
+| `learn-session` | tutor-me | Run one graded learning session. |
+| `quiz-me` | tutor-me | Standalone graded quiz. |
+| `review-progress` | tutor-me | Review curriculum + progress + Topic Docs sync; grill. |
+| `create-cheatsheet` | tutor-me | Focused cheatsheet in `knowledge/`. |
+| `replan-learning` | tutor-me | Re-open curriculum; re-grill scope. |
+| `pause-work` | any | Pause protocol (blocks new tutor sessions until resume). |
+| `resume-work` | any | Resume protocol. |
+| `query-work` / `no-query-work` | any | Enter/exit read-only query mode. |
+| `imported-learning` | any | Adopt `learning.md` + `journal.md` from elsewhere. |
 
 Natural language initiates create/switch/list/details and Project Lab
-attach/change/detach. Gated transitions (sessions, quizzes, replans) require
-their reserved keywords. No separate lab keywords — lab spine acceptance is via
-`approve-plan` (planning-time) or journal + `guide-spine: accepted` at first lab
+attach/change/detach. Mode-scoped keywords require the matching mode first.
+Topic-doc keywords do **not** require `approve-plan`. Lab spine acceptance is via
+`approve-plan` (tutor planning) or journal + `guide-spine: accepted` at first lab
 session after a mid-journey attach.
 
 ## State model
 
 `Planning → Approved → Active → Maintaining`, with optional `Paused`.
 
+- Applies to **tutor-me** progress (curriculum approval, sessions, mastery).
 - `Active`: actively progressing through the curriculum.
 - `Maintaining`: curriculum substantially covered; ongoing reinforcement,
   spaced review, and refresher quizzes. Learning subjects rarely "complete".
 - Reopen to `Planning` (via `replan-learning`) for a major curriculum change.
+- **topic-doc** is not a separate status machine; it uses the same activity
+  folder and is not blocked by `Planning` / `Paused`. Chat **mode** is separate
+  (`mode` metadata): default `topic-doc`.
 
-## Create sequence (plan the journey)
+## Create sequence
 
-(applies to `Planning`; see Planning quality bar for the grill)
+Default path is **topic-doc**. Remind strong model. Write `learning.md` with
+`mode: topic-doc`, seed `journal.md` and `knowledge/knowledge.md`.
 
-1. Remind strong model.
-2. **Motivation + level first**: why this subject now, current level, target
-   outcome, time budget, how they learn best.
-3. **Foundations elicitation**: agree the core mental models (basic principles)
-   that will be reinforced throughout (these become the pinned `# Foundations`).
-4. **Resources**: propose a vetted resource shortlist (books/courses/docs/tools);
-   invite the learner to add any they already have. Record chosen refs in
-   `# References`; save files/links under `knowledge/artifacts/resources/`.
-5. **Project Lab (only if a repo/path is mentioned)**: run the Project Lab bind
-   grill (binding kind, location, remote/clone recipe, seed `relevant-paths`).
-   Do not prompt for a lab on non-code subjects. Mid-journey attach is allowed
-   later in natural language (no new keyword).
-6. Draft an **incremental curriculum**: ordered steps from foundations outward,
-   each step tied back to the basics, each with practice + evidence. Lab steps
-   stay within `relevant-paths` (grow the list when a later step needs a new
-   subtree).
-7. Self-review, then write `learning.md` + seed `journal.md` and `knowledge/knowledge.md`.
-8. If a Project Lab is bound: invoke [`dev-guides`](../dev-guides/SKILL.md) for
-   the learning-relevant sparse guide set before treating the lab spine as ready
-   (see Project Lab — guide spine).
-9. File review gate: learner reviews the curriculum (and `# Project Lab` if any).
-10. `approve-plan` before the first `learn-session`.
+### topic-doc create (default)
+
+1. **Motivation + level**: why this subject now, current level, target outcome.
+2. **Foundations**: agree core mental models (`# Foundations`) — shared spine for
+   docs and later tutoring.
+3. **Resources**: shortlist; record in `# References`; files under
+   `knowledge/artifacts/resources/`.
+4. **Project Lab** only if a repo/path is mentioned (bind grill); else skip.
+5. File review of Goal / Foundations / References.
+6. Point at `add-topic` to scaffold `docs/` and write the first chapter. Do not
+   scaffold until that keyword.
+7. Mention `tutor-me` + `help` if they later want graded practice (curriculum /
+   `approve-plan` happen in tutor-me, not required to start docs).
+
+### tutor-me create / first enter
+
+When the learner switches to `tutor-me` and curriculum is missing or thin:
+
+1. Run the Planning quality bar (motivation refresh, foundations check,
+   incremental curriculum with practice + evidence).
+2. Project Lab guide spine if bound (see Project Lab).
+3. File review of `# Curriculum`.
+4. `approve-plan` before the first `learn-session`.
 
 ## `learning.md` contract (current truth)
 
@@ -236,6 +340,7 @@ Keep title + metadata table in the first ~10 lines (greppable for listing).
 | Key | Value |
 |---|---|
 | status | Planning |
+| mode | topic-doc |
 | slug | learn-x86-asm |
 | level | beginner |
 | notes | |
@@ -245,32 +350,34 @@ Keep title + metadata table in the first ~10 lines (greppable for listing).
 ```
 
 Status tokens (exact): `Planning` | `Approved` | `Active` | `Maintaining` | `Paused`.
-Required metadata rows: `status`, `slug`, `level`, `notes`.
+Mode tokens (exact): `topic-doc` | `tutor-me` (default `topic-doc` if missing).
+Required metadata rows: `status`, `mode`, `slug`, `level`, `notes`.
 
 Required sections (order):
 
 1. `# Goal` — target outcome and why.
 2. `# Foundations` — the pinned **core mental models**, each with a `last
-   reviewed` date. Reinforced every session; the spine everything relates back to.
-3. `# Curriculum` — ordered incremental steps; each names the mental model it
-   builds, its practice, the evidence that proves it, and how it connects to the
-   foundations. Lab steps MAY cite `relevant-paths` symbols/files and a tour.
-4. `# Milestones` — MECE learning outcomes with evidence (a quiz score, a working
-   solution, an explanation graded ≥ threshold); dated when reached.
-5. `# Mastery` — living weak/strong list and per-topic mastery
-   (`novice` / `learning` / `solid` / `mastered`), advanced only by evidence.
-6. `# Mental Models` — the running catalog of models built. Each entry states
-   when to use / what to expect / what NOT to expect / how it relates to similar
-   models, plus its projection (story / diagram / analogy / catchphrase) and any
-   mnemonics. This is where memory tools live, in service of the models.
-7. `# Next Steps` — the safest next learning action.
+   reviewed` date. Shared spine for docs and tutoring.
+3. `# Curriculum` — tutor-me practice steps (MAY be a short placeholder until
+   first `tutor-me` planning). Each step names mental model, practice, evidence,
+   foundations tie. Lab steps MAY cite `relevant-paths` + tour.
+4. `# Milestones` — MECE outcomes with evidence; dated when reached (MAY be
+   empty until tutor-me).
+5. `# Mastery` — weak/strong + per-topic level, evidence-gated (MAY be empty
+   until tutor-me).
+6. `# Mental Models` — catalog of models (when/what/not/relate + projection).
+7. `# Next Steps` — safest next action (doc or tutor).
 8. `# References` — resources, related slugs, `knowledge/knowledge.md` link.
 
-Optional section (when a codebase lab is bound; place **after `# Goal`**):
+Optional sections:
 
-- `# Project Lab` — binding kind, portable clone recipe, `relevant-paths`,
-  lesson-branch convention, guide-spine status. Absolute machine paths stay in
-  `notes.md` only. See Project Lab.
+- `# Project Lab` — when a codebase lab is bound; place **after `# Goal`**.
+  Binding kind, portable clone recipe, `relevant-paths`, lesson-branch
+  convention, guide-spine status. Absolute machine paths stay in `notes.md`
+  only. See Project Lab.
+- `# Topic Docs` — when `docs/` exists; place **after `# References`**. Path
+  `docs/`, formats, and a topic **metadata** table (slug | title | status |
+  ties-to | last updated). Row order MUST match `topics.list`. See Topic Docs.
 
 `# Foundations` is near-fixed after planning (a major change → `replan-learning`).
 Template: [`templates.md`](templates.md)
@@ -468,7 +575,9 @@ Reconcile the learning plan against reality; grill on weak spots.
    `knowledge/artifacts/sessions` or `knowledge/artifacts/quizzes` to gather evidence.
 2. Surface: covered vs planned, mastery vs evidence, stale foundations, recurring
    weak points, drift between plan and actual progress; if Project Lab: path
-   resolve, `relevant-paths` vs curriculum, guide factual drift.
+   resolve, `relevant-paths` vs curriculum, guide factual drift; if Topic Docs:
+   registry drift, missing/stale **ties-to**, draft chapters behind covered
+   curriculum (see Topic Docs — Sync with tutoring).
 3. **Grill** the learner on weak areas (use `grill-me` for a deeper drill);
    ask them to explain or re-solve where mastery is claimed but thin.
 4. Update `# Curriculum` (reorder/insert reinforcement), `# Mastery`,
@@ -476,6 +585,8 @@ Reconcile the learning plan against reality; grill on weak spots.
    sticky weak spots — clarify what-it-is-not and how-it-relates, and add a
    stronger projection (story/diagram/analogy/catchphrase). For lab drift, invoke
    `dev-guides` audit on affected `relevant-paths` and refresh thin lab-map notes.
+   For Topic Docs drift, offer `update-topic` / `reorder-topic` / `remove-topic`
+   (do not silently rewrite chapters).
 5. If the change is a major scope/curriculum shift, route to `replan-learning`.
 6. Append a dated journal entry with the review outcome.
 
@@ -517,11 +628,161 @@ Build a focused cheatsheet for the content the user describes, saved in
 Browse via [`knowledge`](../knowledge/SKILL.md) `serve-knowledge` (prefer the
 resolved learning root for a global index across activities).
 
+## Topic Docs (`docs/`)
+
+Primary deliverable in **`topic-doc` mode**: a multi-chapter personal reference
+that grows as understanding grows. Built with [`dev-doc`](../dev-doc/SKILL.md)
+formats **`report` + `html` only**. Root `docs/report.md` collects ordered topic
+chapters (via `topics.list`) into one stitched book. Chapters follow **Learning
+principles**. Do not duplicate full chapter bodies into `knowledge/`; link from
+the knowledge index when useful.
+
+### Modes (see Modes)
+
+topic-doc is default. Switch with `topic-doc` / `tutor-me`; `help` if confused.
+Topic-doc keywords work whenever the activity exists (incl. `Planning` /
+`Paused`). Tutor sessions still need `approve-plan` and are blocked while
+`Paused` until `resume-work`.
+
+### Sync with tutoring (MUST)
+
+- Every chapter records **ties-to** in `# Topic Docs`: Foundation name(s) and/or
+  curriculum step id(s). Prefer explicit ties; `(none yet)` only briefly.
+- After a `learn-session` that materially changes a mental model covered by a
+  chapter, **offer** `update-topic` (do not silently rewrite).
+- `review-progress` MUST check Topic Docs when `docs/` exists: missing ties,
+  draft chapters that lag covered curriculum, and chapters whose ties point at
+  removed/renamed steps (mark or fix).
+- Curriculum/`replan-learning` does not auto-edit chapters; surface drift and
+  route to `update-topic` / `reorder-topic` / `remove-topic` as needed.
+
+### Registry (single writer path) (MUST)
+
+Three views, one write path — never edit one alone:
+
+| Artifact | Role |
+|---|---|
+| `docs/topics.list` | **Order source of truth** (build order; one path per line) |
+| `learning.md` `# Topic Docs` | **Metadata** (slug, title, status, ties-to, last updated); rows in `topics.list` order |
+| `docs/report.md` topic map | **Derived spine** — regenerate from `topics.list` + metadata on every mutating topic command |
+
+On conflict (manual edit, partial write): repair from `topics.list` + chapter
+files, then rewrite `# Topic Docs` rows and the spine. Do not invent order from
+the metadata table.
+
+**Chapter files:** body only — no YAML frontmatter on `topics/*.md` (YAML lives
+only on `report.md`). Unique peer `#` H1 titles across chapters.
+
+### Layout
+
+```text
+docs/
+  report.md                 # YAML + how-to-use + derived spine/TOC
+  topics/<topic-slug>.md    # one chapter per topic (peer `#` H1; no YAML)
+  topics.list               # order SoT (paths after report.md)
+  preview/report-browser.md # stitched MD for HTML preview (regenerated on build)
+  scripts/build.sh          # PDF from report.md + topics.list; then stitch preview MD
+  …                         # rest of standard dev-doc scaffold
+```
+
+Template skeletons: [`templates.md`](templates.md).
+
+### Scaffold (first `add-topic` only)
+
+When `docs/` is missing:
+
+1. Invoke [`dev-doc`](../dev-doc/SKILL.md): scaffold at
+   `<learning-root>/<slug>/docs` with `--formats=report,html` only (no deck,
+   poster, cheatsheet, docx, or latex starters).
+2. Create `docs/topics/` and empty `docs/topics.list`.
+3. Rewrite `docs/scripts/build.sh` so (a) `run_report` pandocs `report.md` then
+   every non-empty line of `topics.list` (bash-3-safe loop; see templates), and
+   (b) after PDF, regenerate `preview/report-browser.md` by concatenating the
+   same inputs (strip duplicate YAML from chapter files — chapters have none).
+   Keep scaffold font/include flags.
+4. Replace the scaffold sample body in `report.md` with a short how-to-use +
+   empty topic map (templates).
+5. Add `# Topic Docs` to `learning.md`.
+
+### Build outputs (MUST)
+
+- **PDF** (`report.pdf`): stitched book — primary readable deliverable.
+- **HTML preview**: serve via `BUILD.md` / `serve-preview.sh`. After every
+  successful topic build, regenerate `preview/report-browser.md` from the same
+  `report.md` + `topics.list` inputs so the browser MD matches the PDF chapter
+  set (not spine-only). Typst PDF compare remains the page-faithful view.
+
+### Authoring flow (`add-topic` / `update-topic`) (MUST)
+
+1. Confirm focus, depth, and **ties-to** (`# Foundations` / curriculum step ids).
+2. If Project Lab is bound and relevant: prefer the lab pin + official docs as
+   authority; sparse path+symbol citations when locking source claims (no line
+   numbers).
+3. Optional research pack at
+   `knowledge/artifacts/topic-research/<topic-slug>.md` when the topic is large;
+   stitch into the chapter — packs are not the shipped product.
+4. Write/revise `topics/<topic-slug>.md` under **Learning principles**, scaled
+   to the subject (systems → Level 0 I/O contracts; otherwise mental model +
+   when/why/how). Always include diagrams/tables/quick tips where they help.
+5. Run **Registry** update: `topics.list`, `# Topic Docs` metadata, derived spine.
+6. Build PDF + regenerate stitched `preview/report-browser.md`. Fix failures
+   before claiming done.
+7. Append a dated journal line; link the chapter from `knowledge/knowledge.md`
+   when useful.
+
+### `add-topic`
+
+1. Remind strong model when the chapter is large or architectural.
+2. Grill scope (title, slug, depth, ties-to). Refuse duplicate slugs.
+3. Scaffold `docs/` if missing (above).
+4. Run the authoring flow; status starts as `draft`, then `ready` after a
+   successful build.
+5. Tell the learner the chapter path; `list-topic` shows the registry.
+
+### `list-topic`
+
+Read-only (allowed under `query-work`). Print rows in `topics.list` order from
+`# Topic Docs` (fallback: list + chapter H1s): slug | title | status | ties-to |
+path | last updated. No file writes.
+
+### `update-topic`
+
+Primary path for capturing growing understanding in an existing chapter.
+
+1. Resolve the topic (ask if ambiguous).
+2. Confirm what changed (scope, depth, corrections, new ties).
+3. Run the authoring flow on that chapter; bump last updated; rebuild.
+
+### `reorder-topic`
+
+1. Show current order (`list-topic` / `topics.list`).
+2. Confirm the new order (slugs or positions).
+3. Rewrite `topics.list`; refresh `# Topic Docs` row order + derived spine; rebuild.
+
+### `rename-topic`
+
+1. Confirm old slug → new slug and/or new title.
+2. Refuse if the new slug already exists.
+3. `git mv` / rename `topics/<old>.md` → `topics/<new>.md`; rewrite that line in
+   `topics.list`; update `# Topic Docs` + spine + any in-repo links to the old
+   path; rebuild.
+
+### `remove-topic`
+
+1. Confirm the slug with the learner.
+2. Remove its line from `topics.list`; refresh `# Topic Docs` + derived spine.
+3. Move `topics/<slug>.md` to
+   `knowledge/artifacts/topic-research/removed-<slug>.md` (or delete if the
+   learner asks). Rebuild if any chapters remain; if none remain, leave
+   `docs/` scaffold with an empty map (do not delete `docs/` unless asked).
+4. Journal the removal.
+
 ## `journal.md` contract (history)
 
 - Append-only, **dated** entries (this skill wants dates), concise.
-- One short heading per session/quiz/review; skip noise.
-- Record: what was covered, scores, weak/strong points, decisions, next action.
+- One short heading per session/quiz/review/topic-doc change; skip noise.
+- Record: what was covered, scores, weak/strong points, decisions, next action
+  (topic-doc: slug, status, build result).
 
 ## `notes.md` contract (complementary, optional)
 
@@ -533,6 +794,8 @@ resolved learning root for a global index across activities).
 
 - `resources/` — chosen books/docs/tools (learner-supplied + agent-vetted);
   large sources distilled into `knowledge/`, not read wholesale each time.
+- `topic-research/` — optional packs before stitching a Topic Docs chapter;
+  also archived removed chapters (`removed-<slug>.md`).
 - `sessions/<date>-<topic>-worksheet.md` — session prompts + learner answers
   (filled before grade; canonical verbatim source).
 - `sessions/<date>-<topic>.md` — graded session transcript (links worksheet;
@@ -571,8 +834,8 @@ Template: [`templates.md`](templates.md) — `*-worksheet.md`.
 ## Portability
 
 `learning.md` + `journal.md` are the whole handoff; assume a fresh agent, new
-machine, no chat memory. `knowledge/` and `notes.md` enrich but
-must not be required to resume.
+machine, no chat memory. `knowledge/`, `docs/` (when present), and `notes.md`
+enrich but must not be required to resume graded practice.
 
 - Self-contained truth; repo-relative paths; verifiable evidence (a new session
   can re-run the check or re-pose the exercise).
@@ -581,12 +844,16 @@ must not be required to resume.
   `relevant-paths`, branch prefix, guide-spine status). Absolute lab paths live
   only in `notes.md`; on resume re-resolve (ask / existing checkout) or
   rebind/reclone/detach — never invent a path.
+- Topic Docs: when `docs/` exists, `topics.list` (order) + `# Topic Docs`
+  (metadata) + `docs/topics/` bodies are enough to list and rebuild; regenerate
+  the spine from the registry write path.
 
 ## Update cadence
 
 - Update `learning.md` at checkpoints: after a session/quiz/review, on a
-  mastery change, on curriculum change, before pausing.
-- Append one dated journal entry per session/quiz/review.
+  mastery change, on curriculum change, after topic-doc add/update/remove,
+  before pausing.
+- Append one dated journal entry per session/quiz/review/topic-doc change.
 - `notes.md` is free scratch (exempt). Sync durable items into `learning.md`.
 - Always sync before `pause-work` or handing off.
 
@@ -594,7 +861,7 @@ must not be required to resume.
 
 - **List** learning activities: default show `Active` / `Maintaining` / `Paused`
   (exclude nothing by status unless asked); recurse into `learning/`; build a
-  table from the first ~10 lines (title/slug/status/level). Prefer `rg`.
+  table from the first ~10 lines (title/slug/status/mode/level). Prefer `rg`.
 - **Details** (no resume): show full path + first ~20 lines of `learning.md`, stop.
 
 ## Planning quality bar
@@ -663,13 +930,14 @@ Use on a major curriculum/scope change (minor edits do not need it).
 ## `pause-work` / `resume-work`
 
 - `pause-work`: sync `learning.md`, set `status` `Paused`, append a dated journal
-  entry with a Resume Hint (best next topic/exercise), present a short summary.
+  entry with a Resume Hint, present a short summary. topic-doc keywords remain
+  available while `Paused`; tutor sessions do not until `resume-work`.
 - `resume-work`: read `learning.md` only, then recent `journal.md`. Output a
-  concise resume summary (goal, foundations status, mastery, last covered,
-  weak spots, next action; if Project Lab: binding, whether local path resolves,
-  guide-spine status). If the lab path is missing, offer rebind/reclone/detach
-  and continue non-lab work until resolved. If `Paused`/`Active`, wait for
-  confirmation before a session. Remind strong model if next is planning/replan.
+  concise resume summary (mode, goal, foundations, mastery, last covered, weak
+  spots, next action; Project Lab / Topic Docs if present). If the lab path is
+  missing, offer rebind/reclone/detach. If `Paused`/`Active`, wait before a
+  **tutor** session (`learn-session`). topic-doc work may continue without that
+  wait. Remind strong model if next is tutor planning/replan.
 
 ## `imported-learning`
 
@@ -688,7 +956,8 @@ Adopt a `learning.md` + `journal.md` brought from elsewhere.
 ## `query-work` / `no-query-work`
 
 - `query-work`: read-only mode; answer questions, make no file/state changes.
-  Lasts until `no-query-work` or session end.
+  `list-topic` is allowed. Mutating topic keywords are not. Lasts until
+  `no-query-work` or session end.
 - `no-query-work`: exit; changes allowed again.
 
 ## Token economy

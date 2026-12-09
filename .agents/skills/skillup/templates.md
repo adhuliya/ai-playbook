@@ -11,6 +11,12 @@ Default learning root: `.dev-notes/learning/`. If
     learning.md
     journal.md
     notes.md                     # optional; complementary notes
+    docs/                        # optional Topic Docs (dev-doc report+html)
+        report.md                  # YAML + derived spine/TOC
+        topics/<topic-slug>.md     # one chapter per topic (no YAML)
+        topics.list                # order source of truth
+        preview/report-browser.md  # stitched MD for HTML preview
+        scripts/build.sh
     knowledge/                 # see `knowledge` skill + skillup Knowledge library
         knowledge.md           # root index
         essentials.md            # skillup: daily-use 20%
@@ -20,6 +26,7 @@ Default learning root: `.dev-notes/learning/`. If
         cheatsheets/<focus>.md
         artifacts/
             resources/
+            topic-research/        # optional packs / removed chapters
             quizzes/<date>-<topic>.md
             quizzes/<date>-<topic>-worksheet.md
             sessions/<date>-<topic>.md
@@ -37,6 +44,7 @@ Keep the metadata table in the **first ~10 lines** so listing stays greppable.
 | Key | Value |
 |---|---|
 | status | Planning |
+| mode | topic-doc |
 | slug | learn-x86-asm |
 | level | beginner |
 | notes | |
@@ -124,6 +132,23 @@ tools live here in service of the models.
 - knowledge: `knowledge/knowledge.md`
 - project lab: see `# Project Lab` (guides live in the lab repo as `dev-guide.md`)
 - <docs, courses, related slugs>
+
+# Topic Docs
+
+Optional. Only when `docs/` exists (after first `add-topic`). Place after
+References. Formats: report + html via `dev-doc`. Modular from tutoring gates
+(see skillup Topic Docs). Row order MUST match `topics.list`.
+
+| Key | Value |
+|---|---|
+| path | docs/ |
+| formats | report, html |
+
+| Slug | Title | Status | Ties to | Last updated |
+|---|---|---|---|---|
+| <topic-slug> | <Human title> | draft \| ready | Foundations: <…>; curriculum: <step ids or (none yet)> | YYYY-MM-DD |
+
+Build: from `docs/`, `scripts/build.sh` (PDF + stitched `preview/report-browser.md`).
 ```
 
 ## journal.md
@@ -137,6 +162,15 @@ Append-only, **dated** entries. Concise; essentials only.
 
 Covered: <topics>. Scores: <ex1 4/5, ex2 3/5>. Weak: <...>. Strong: <...>.
 Decisions: <...>. Next: <...>. Transcript: `knowledge/artifacts/sessions/<date>-<topic>.md`.
+```
+
+### topic-doc entry shape
+
+```markdown
+## YYYY-MM-DD — Topic Docs: add|update|remove|reorder|rename <slug>
+
+Chapter: `docs/topics/<slug>.md`. Status: draft|ready. Ties-to: <…>.
+Build: ok|failed. Next: <…>.
 ```
 
 ### pause entry shape
@@ -206,6 +240,9 @@ Browse map for the whole subject. Start here.
 
 ## Cheatsheets
 - [<focus>](cheatsheets/focus.md)
+
+## Topic Docs
+- Multi-chapter reference: `../docs/` (PDF via `docs/scripts/build.sh`; see `learning.md` `# Topic Docs`)
 
 ## How to browse
 Run `serve-knowledge` ([`knowledge`](../knowledge/SKILL.md) skill), then open the printed URL.
@@ -461,10 +498,10 @@ Weak: <...>  Strong: <...>  Mastery update: <...>
 ## List output (agent → user)
 
 ```markdown
-| status | slug | level | notes |
-|---|---|---|---|
-| Active | learn-x86-asm | beginner | on step 3 |
-| Maintaining | spanish-a2 | intermediate | weekly refresh |
+| status | mode | slug | level | notes |
+|---|---|---|---|---|
+| Active | topic-doc | learn-x86-asm | beginner | 3 chapters |
+| Maintaining | tutor-me | spanish-a2 | intermediate | weekly refresh |
 ```
 
 ## Details output (no resume)
@@ -472,3 +509,187 @@ Weak: <...>  Strong: <...>  Mastery update: <...>
 1. Full path to `learning.md`
 2. First ~20 lines of that file
 3. Stop — user opens the file for the rest
+
+## help output (agent → user)
+
+```markdown
+# skillup help
+
+**Activity:** <slug> · **Mode:** topic-doc | tutor-me
+
+| Mode | For |
+|---|---|
+| `topic-doc` (default) | Readable multi-chapter reference under `docs/` — keep adding/updating as understanding grows |
+| `tutor-me` | Graded practice: curriculum, sessions, quizzes, mastery |
+
+## Commands now (<current mode>)
+- <exact keywords for this mode>
+
+## Switch
+- `topic-doc` — author the reference
+- `tutor-me` — practice / quiz
+- `help` — this guide
+
+Confused? Docs = the map you maintain. Tutor = exercises with scores. Same
+activity folder; Foundations tie them together.
+```
+
+## docs/report.md (Topic Docs root spine)
+
+YAML frontmatter comes from the `dev-doc` report scaffold. Body is spine only —
+do not inline chapter bodies.
+
+```markdown
+# How to use this note
+
+Working map for this learning journey. Read the spine, then open one topic
+chapter at a time. Lower layers stay black boxes with clear I/O until the
+macro picture is solid.
+
+# Topic map
+
+1. [<Title A>](#title-a) — <one-line role>
+2. [<Title B>](#title-b) — <one-line role>
+```
+
+## docs/topics.list
+
+One path per line, relative to `docs/`, in build order. `report.md` is always
+first on the pandoc command line and is **not** listed here.
+
+```text
+topics/tools-tour.md
+topics/core-model.md
+```
+
+## docs/topics/<topic-slug>.md (chapter)
+
+Peer top-level chapter; **no YAML frontmatter**. Follow Learning principles;
+scale the body to the subject (see skillup Learning principles — Scale the shape).
+
+### Systems / codebase shape
+
+```markdown
+# <Topic title>
+
+<One paragraph: when / why this topic matters; tie to Foundations.>
+
+## Level 0 — end-to-end
+
+<Data/control flow and boundaries of the primary components.>
+
+| Component | Inputs | Outputs | Core transformation / logic |
+|---|---|---|---|
+| <name> | <…> | <…> | <…> |
+
+Diagram: <mermaid or typst figure — structure/flow>
+
+## Level 1 — <sub-component>
+
+Same contract shape; defer implementation detail until the macro map is clear.
+
+| Inputs | Outputs | Core transformation / logic |
+|---|---|---|
+| <…> | <…> | <…> |
+
+## When / why / how to use
+
+- When: <situations>
+- Why: <problem it solves>
+- How: <minimal usage sketch / CLI / API>
+
+## Quick learning tips
+
+- <tip that prevents a common stuck point>
+- <tip that reinforces the mental model>
+
+Watch out: <pitfall>.
+
+See also: <related chapter or knowledge note>
+```
+
+### Language / theory / drill shape
+
+```markdown
+# <Topic title>
+
+<One paragraph: when / why; tie to Foundations.>
+
+## Mental model
+
+- When to use: <…>
+- Expect: <…>
+- Not: <…>
+- Relates to: <…>
+
+Projection: <story / diagram / analogy / catchphrase>
+
+## When / why / how
+
+- When: <…>
+- Why: <…>
+- How: <minimal practice pattern>
+
+## Table / map
+
+| Item | Meaning | Watch out |
+|---|---|---|
+| <…> | <…> | <…> |
+
+## Quick learning tips
+
+- <tip>
+```
+
+## docs/scripts/build.sh — report + HTML stitch (patch after scaffold)
+
+After `dev-doc` scaffold, patch `run_report` to (1) build the PDF from
+`report.md` + `topics.list`, then (2) regenerate stitched
+`preview/report-browser.md` from the same inputs. Bash-3-safe loop (macOS
+`/bin/bash` has no `mapfile`):
+
+```bash
+topic_inputs() {
+  inputs=(report.md)
+  if [[ -f topics.list ]]; then
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      [[ -z "${line// }" ]] && continue
+      inputs+=("$line")
+    done < topics.list
+  fi
+  printf '%s\n' "${inputs[@]}"
+}
+
+stitch_preview_md() {
+  mkdir -p preview
+  : > preview/report-browser.md
+  while IFS= read -r f; do
+    [[ -f "$f" ]] || continue
+    cat "$f" >> preview/report-browser.md
+    printf '\n\n' >> preview/report-browser.md
+  done < <(topic_inputs)
+}
+
+run_report() {
+  inputs=()
+  while IFS= read -r f; do inputs+=("$f"); done < <(topic_inputs)
+  pandoc "${inputs[@]}" --standalone --pdf-engine=typst \
+    --pdf-engine-opt=--font-path --pdf-engine-opt="$FIRA" \
+    --include-in-header=pandoc-page.typ \
+    --include-before-body=pandoc-before.typ \
+    --from markdown+raw_attribute \
+    -o report.pdf
+  stitch_preview_md
+}
+```
+
+PDF is the page-faithful book; `preview/report-browser.md` is the matching
+stitched MD for the HTML preview source selector.
+
+## list-topic output (agent → user)
+
+```markdown
+| slug | title | status | ties-to | path | last updated |
+|---|---|---|---|---|---|
+| tools-tour | Day-to-day tools | ready | Foundations: IR-centric map; curriculum: 1 | docs/topics/tools-tour.md | YYYY-MM-DD |
+```
