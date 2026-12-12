@@ -44,7 +44,9 @@ Critics run only for `agent-review` and a fix-cycle review.
 - **Guide the user** on every reply that runs a command or meets an unusual
   situation.
 - On `full`, delegate through **Background sub-agents**. On `thin`, plan
-  and build inline. Edit records at checkpoints, not as micro-edits.
+  and build inline. When you start a long command, read
+  `policy/engineering.md` first. Edit records at checkpoints, not as
+  micro-edits.
   Read `policy/update-cadence.md` at a checkpoint. Never bulk-read the
   catalog; use `list` and `rg`.
 - **Query mode.** `query-work` sets a session flag that blocks every

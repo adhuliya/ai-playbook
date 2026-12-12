@@ -22,6 +22,16 @@ Planning vocabulary stays out of shipped work: no **IDs**, milestone
 numbers, or the activity slug in code, comments, or identifiers. Such
 labels mean nothing outside the activity files.
 
+When you start a long command yourself, wait while it runs. Do not poll
+or launch a watcher. After about 5 minutes, one check may print CPU,
+memory, and the last 12 log lines. Repeat at most every 5 minutes.
+Matching 12 lines are a stall.
+You may keep waiting, report blocked, stop the process and report blocked,
+or restart the same command once. Stop the old process before the restart.
+A later stall, or a dead process with no result, is blocked. Do not read
+the rest of the log. Do not read a transcript. A launched sub-agent
+follows its brief instead.
+
 While building, keep the records honest. A missing invariant that would
 mislead a fresh reader goes into `spec-design.md` (**Design document**); a new
 requirement or important choice goes into RD or Design Decisions (and

@@ -1,16 +1,20 @@
 # Launch
 
 Use a general-purpose sub-agent and inherit the model unless the user named
-one. From the chat parent, launch in the background and do not wait or
-poll. Launch independent sub-agents together (one message where the harness
-allows), then do work that does not need them, or end the turn. Stay at
-depth 1: a worker may split its job into foreground children, but children
-never launch agents (`briefs/common.md`). Give each sub-agent a short `name`
-that states its task and is not already in `artifacts/sub-agents-log.txt`.
-The name separates this agent from the others (`m3-auth-worker`,
-`m3-collator`, `agent-review-neg-tests`). Once, give `tail -f` for that log.
-Truncate that file in place on the first launch only. Append `Parent: started <name> (<role>) — <why>`,
-and `Parent: stopped <name> — <result>` when it returns.
+one. From the chat parent, launch in the background. Launch independent
+sub-agents together (one message where the harness allows). Finish local
+work that does not need those agents. You may start one host check per
+assigned report. The check stays silent until the report exists and matches
+its ready marker, then prints one line and exits. It does not read the
+body. Then end the turn. Do not wait, poll, or launch a watcher agent.
+Stay at depth 1: a worker may split its job into foreground children, but
+children never launch agents (`briefs/common.md`). Give each sub-agent a
+short `name` that states its task and is not already in
+`artifacts/sub-agents-log.txt`. The name separates this agent from the
+others (`m3-auth-worker`, `m3-collator`, `agent-review-neg-tests`). Once,
+give `tail -f` for that log. Truncate that file in place on the first
+launch only. Append `Parent: started <name> (<role>) — <why>`, and
+`Parent: stopped <name> — <result>` when it returns.
 
 **Prompt shape.** Every prompt has these parts, in this order:
 
@@ -34,7 +38,10 @@ keyword. `review` is the milestone pass and the fix cycle. `side` and
 path to every agent except explores that do not need it. A milestone
 worker and the collator also get `notes:` set to `notes-by-user.md`. They
 read that file and `conventions.md` in full. Omit `notes:` for every other
-role.
+role. When the role edits or runs commands, name the write paths and the
+commands. A milestone worker prompt names the slice path in `inputs`.
+Do not ask the agent to read a memory topic, the journal, or another
+agent's transcript.
 
 **Plan packet.** The critics and the synthesizer of `verify-plan` and review
 read one packet file, not pasted text. Before it launches the critics, the

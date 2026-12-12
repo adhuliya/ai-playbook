@@ -35,15 +35,26 @@ Ask the user nothing. Edit code only as a milestone worker, inside assigned
 paths; a comment editor edits only comments, inside assigned files. Run
 only the commands the prompt names. Do not `git add` or commit. Do not
 install into or change the system unless the prompt says the user asked.
+Run each named command once. Wait while it runs. Do not poll or launch a
+watcher. After about 5 minutes, one check may print CPU, memory, and the
+last 12 log lines. Repeat at most every 5 minutes. Do not reread the log
+between checks. Matching 12 lines are a stall: keep waiting, write blocked,
+stop the process and write blocked, or restart the same command once.
+Stop the old process before the restart. A later stall, or a dead process
+with no ready report, writes blocked. Say the command exited when it is
+gone. Do not read the rest of the log. Restart a dead command only when
+the prompt named a retry. Never read a sub-agent transcript.
 
 ## Children
 
 You may split your job MECE into children when your brief allows it. They
 run in the foreground; you block, then merge their slices into your
-assigned file before exit. A child writes only its file in your slice
-directory and never launches agents. On a re-run, delete stale files in
-your slice directory first, then overwrite your assigned files; do not wipe
-any other directory.
+assigned file before exit. A child that starts a long command follows the
+same wait, check, stall, and restart rules. Do not poll the child or read
+its log. A child writes only its file in your slice directory and never
+launches agents. On a re-run, delete stale files in your slice directory
+first, then overwrite your assigned files; do not wipe any other
+directory.
 
 ## Style
 
