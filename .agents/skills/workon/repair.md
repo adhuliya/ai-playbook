@@ -4,7 +4,7 @@ Run only from the migration branch of `fix-activity`. Inspect old metadata here.
 
 An inflight pipeline must be settled before migrating. If the prior skill is available, finish there. Otherwise ask the user to abandon after its agents have stopped. Restore comment snapshots for a comment pipeline, then clear its inflight marker. Preserve status and checked work. Resume migration only on a new `fix-activity`.
 
-Run `python3 .agents/skills/workon/scripts/migrate.py <activity-directory>` for a read-only preview. Resolve reported blockers without cutting meaning. If a cap cannot be met using existing facts, ask the user to resolve scope or split the work. Repeat with `--apply` after a successful preview. The script keeps the original records under `artifacts/workon-v1/`. Verify the new header and name the keyword to retry.
+Run `python3 .agents/skills/workon/scripts/migrate.py <activity-directory>` for a read-only preview. Resolve reported blockers without cutting meaning. If a cap cannot be met using existing facts, ask the user to resolve scope or split the work. Repeat with `--apply` after a successful preview. The script keeps the original records under `artifacts/workon-v1/`. Migrated RD files without trace fields remain valid; add fields when next updating them. Verify the new header and name the keyword to retry.
 
 ## Normalize historical records to version 1
 

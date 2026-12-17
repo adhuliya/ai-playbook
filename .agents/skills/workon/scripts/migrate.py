@@ -9,7 +9,7 @@ import tempfile
 
 LIMITS = {"spec-def.md": 400, "spec-design.md": 400, "agent-plan.md": 400,
           "conventions.md": 400, "notes-by-user.md": 400}
-UNIT_LIMITS = {"rd": 150, "dd": 120, "dc": 120, "milestones": 200}
+UNIT_LIMITS = {"rd": 150, "dd": 120, "dc": 120, "milestones": 500}
 LEGACY = (
     "agent-activity.md", "agent-journal.md", "spec-req-def.md", "spec-design-choices.md",
     "spec-plan-outline.md", "spec-design.md", "reviews.md", "references.md",
