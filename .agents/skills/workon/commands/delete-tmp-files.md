@@ -17,9 +17,8 @@ Status: any. Also run by `mark-completed`. No status change, no journal.
    - Untracked or gitignored leftovers (scratch dirs, sample outputs,
      dumped test artifacts, isolated-setup envs): default **delete**.
    - Uncertain items: default **keep**.
-   - Never list activity files (`agent-activity.md`, `agent-journal.md`, notes files,
-     `references.md`, `spec-plan-outline.md`, `spec-design.md`, `reviews.md`, `artifacts/guide-for-users.md`, `artifacts/detailed-design.md`, `artifacts/agent-notes.md`, `artifacts/.gitignore`),
-     `.agents/`, `.cursor/`, shipped
+   - Keep all activity records, `artifacts/workon-v1/`, guides, detailed design, agent notes, and `artifacts/.gitignore`.
+   - Never list `.agents/`, `.cursor/`, shipped
      source, real tests, docs, or scripts. List other tracked files only if
      the user points at them.
 2. Ask yes / no / mods (**Asking**). Delete only the confirmed set, in one

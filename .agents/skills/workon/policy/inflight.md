@@ -8,21 +8,21 @@ and an open review cycle that waits for `apply-review` is not a unit of
 work.
 
 `inflight.md` is parent-only scratch (shape: `shapes/layout.md`). Sub-agents never read or write it. Live lines go to `artifacts/sub-agents-log.txt`.
-`agent-activity.md` is the user's view of the activity. Create `inflight.md` fresh when a unit
+`activity.md` is the user's view of the activity. Create `inflight.md` fresh when a unit
 starts, overwriting any old one, and record the pipeline, the unit
 (`RU<n>`, `M<n>`, or command), the launched steps, the expected
-final file, and short working notes. Before launch, set `agent-activity.md`
-`# Next Steps` item 1 to `In progress: <pipeline> <unit>` so the user sees
+final file, and short working notes. Before launch, set `activity.md`
+the `Next:` line to `In progress: <pipeline> <unit>` so the user sees
 it. Delete it when the parent reads the final file (for a milestone, after
 the checkpoint that checks it). For `verify-plan`, delete it only after
 all / some / none is recorded, or when synthesis is `- none`. Also delete
 it when env is `blocked`. On abandon, run the steps below first.
-Then refresh `# Next Steps`.
+Then refresh `Next:`.
 
 While a pipeline is in flight, activity files are frozen except for the
 parent's own steps of that pipeline (such as a milestone checkpoint). A
 comment pipeline also freezes the files it snapshots; ask the user not to
-edit them. The every-turn rules (skipped session start, refused keywords, allowed
+edit them. The every-turn rules (refused keywords, allowed
 reads) are the **Stops** pipeline rule.
 
 ## Pause and resume
@@ -53,7 +53,7 @@ Abandon leaves the status unchanged, so `Paused` stays until
 `comments/before/<path>` file over its working file. Do not set
 `review-comments`. Warn that a still-running editor may write a restored
 file again. Then delete `inflight.md`. Remove `In progress:` and put the
-re-run keyword in `# Next Steps`. Leave an unchecked milestone unchecked.
+re-run keyword in `Next:`. Leave an unchecked milestone unchecked.
 Do not roll back any other product code. An open review cycle stays open.
 Do not record this run's points. Abandon does not unpause.
 

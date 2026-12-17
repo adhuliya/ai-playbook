@@ -8,22 +8,7 @@ brief next and follow both.
 
 Write only your assigned files, creating directories as needed. The `log:` path is assigned. Start each result
 file with the role's H1 and no preamble; an empty section holds `- none`.
-Name a `where` as an activity-file entry (`agent-activity.md` `# …`,
-`RD<n>`, `DD<n>`, `DC<nn>`, `CONV<n>`) or a product path.
-
-Never write an activity file: `agent-activity.md`, `agent-journal.md`,
-`spec-req-def.md`, `spec-design-choices.md`, `spec-design.md`, `conventions.md`,
-`notes-by-user.md`, `reviews.md`, `references.md`, `spec-plan-outline.md`,
-`artifacts/guide-for-users.md`, `artifacts/detailed-design.md`,
-`artifacts/agent-notes.md`, `activities.md`. Never
-read `spec-req-def.md`, `spec-design-choices.md`,
-`reviews.md`, `agent-journal.md`, or `artifacts/agent-notes.md`; the parent pastes the excerpts you need or lists a packet file in `inputs`.
-Read another agent's file only when the prompt lists it as input. Never
-read a slice directory that is not yours. Never read or write
-`inflight.md`. Read `notes-by-user.md` only when the prompt sets `notes:`,
-and then read the whole file. Read `conventions.md` when the prompt gives
-its path. When your role brief says to read it in full, do that. A cited
-`CONV` id is not the limit of the rules.
+Name a `where` as an activity record ID or product path. Never write activity records. Read only the named inputs and do not follow references inside them. Never read the journal, other cycles, agent notes, inflight metadata or transcripts. Read conventions and user notes only when their paths are set in the prompt, and read them whole. A cited CONV does not restrict those rules. Read another agent's result only when the prompt names it as input.
 
 ## Conduct
 

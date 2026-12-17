@@ -1,25 +1,6 @@
 # Directory layout
 
-```text
-.dev-notes/activities/
-    activities.md
-    <slug>/
-        agent-activity.md
-        spec-plan-outline.md         # design stage on; not in the handoff
-        spec-design.md
-        agent-journal.md
-        spec-req-def.md
-        spec-design-choices.md
-        conventions.md
-        references.md
-        notes-by-user.md
-        reviews.md              # lazy
-        artifacts/              # copies flat; reserved names below
-            .gitignore          # seed body below; **Artifacts gitignore**
-            agent-notes.md      # parent scratch
-            guide-for-users.md  # create-guide only
-            detailed-design.md  # detailed-design only
-```
+Activity records live in `.dev-notes/activities/<slug>/` and follow `shapes/activity-v2.md`. The catalog is `.dev-notes/activities/activities.md`.
 
 A whole copy sits at the artifacts root as `<basename>`; an excerpt is
 `<stem>-excerpt.md` with a header that names the source and what was kept.

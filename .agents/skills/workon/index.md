@@ -7,7 +7,7 @@ its owner file. Read that file; do not restate it.
 **Match rule.** A bold name opens the file with the same name, ignoring case
 and reading a hyphen as a space. Every file ends in `.md`; the tables omit
 the extension. For example, **Update cadence** opens
-`policy/update-cadence.md`, **Milestone** opens `pipelines/milestone.md`, and
+`policy/update-cadence.md`, **Milestone** opens `policy/split-milestone.md`, and
 **Rules** matches no file name, so look it up below. When both
 `policy/<name>.md` and `shapes/<name>.md` exist, open the policy file
 unless the sentence says "shape". Then open `shapes/<name>.md`. Only names that differ
@@ -17,14 +17,14 @@ from their file name are listed.
 
 - `always.md`: Commands, Stops, Keyword gate, Guide the user, Asking, Fewer
   prompts, Background sub-agents, launch kit
-- `editing.md`: Editing the workon skill. `writing-style.md` and `repair.md`
-  have no extra names.
+- `editing.md`: Editing the workon skill.
+- `SKILL.md`: Dispatch, Version gate, Tool usage.
 
 ## `policy/`
 
 | File | Other names |
 |---|---|
-| `activity-md` | `agent-activity.md`, Milestones |
+| `activity-md` | `activity.md`, Milestones |
 | `conventions` | Rules, Setup, Isolated setup |
 | `design-choices` | Design Decisions |
 | `engineering` | Engineering while focused |
@@ -36,8 +36,8 @@ from their file name are listed.
 | `material-change` | Complete stay-on-slug, Complete sibling |
 | `paths` | Paths and readiness |
 | `paused-blocked` | Paused vs Blocked |
-| `planning-quality-bar` | draft-check, Project-fit |
-| `planning-stages` | File review |
+| `split-planning` | draft-check, Project-fit, File review, Planning stages |
+| `split-milestone` | Milestone |
 | `references` | Cited context, MCP sources, Refresh |
 | `reminders` | Optional-remind, strong model |
 | `requirement-def` | RD, Problem header |

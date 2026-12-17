@@ -10,7 +10,7 @@ files, activity records, and sub-agent reports. It does not apply to
 **All text:**
 
 - One term, one meaning. Use the same term every time. Prefer
-  `.dev-notes/vocabulary.md` terms.
+  `.dev-notes/vocabulary.md` terms if available.
 - Simple, common verbs. Active voice. Present tense.
 - Exact technical terms, paths, commands, status tokens, heading titles.
 - No invented abbreviations (`cfg`, `impl`). No filler, hedging, or
@@ -21,7 +21,7 @@ files, activity records, and sub-agent reports. It does not apply to
 - Prefer to cite entries by ID (`RD3`, `DD2`, `DC02`, `M3`) with a few
   words of gloss on first mention, and to read one entry by ID instead of
   the whole file. Recommended, not strict.
-  `spec-plan-outline.md` and `artifacts/detailed-design.md` are prose first.
+  `agent-plan.md` and `artifacts/detailed-design.md` are prose first.
   Use vocabulary terms. A sentence there still stands when the reader skips
   an ID. An ID may follow the name in parentheses.
 - Do not apply the strict STE approved-word dictionary.
@@ -29,7 +29,7 @@ files, activity records, and sub-agent reports. It does not apply to
   cohesive paragraphs that flow naturally and make the content easy 
   for the user to understand. 
 
-**Records** (activity files, journal recaps, `reviews.md`, sub-agent
+**Records** (activity files, journal recaps, review units, sub-agent
 reports): bullets and fragments. Drop articles when the line stays
 unambiguous. Pattern: `[thing] [action] [reason].` Shapes: `shapes/`.
 

@@ -25,7 +25,7 @@ every negative critic missed.
 ## Proposals
 ### <short title>
 - severity: must | should
-- where: `agent-activity.md` `# …` | `RD<n>` | `DD<n>` | `DC<nn>` | `CONV<n>` | <path>
+- where: `activity.md` | `M<n>` | `RD<n>` | `DD<n>` | `DC<nn>` | `CONV<n>` | <path>
 - change: <the edit>
 - why: <one line>
 - from: negative | synth

@@ -1,22 +1,3 @@
-# `spec-design-choices.md`
+# Design choices
 
-H1: `# Design Decisions`. Entries: `## DC<nn>: <title>`. Parent-only and
-append-only (except `fix-activity`): append when a real choice is made,
-never delete or rewrite history, and supersede with a new entry that says
-`replaces: DC<nn>`. Skip micro-choices recoverable from code. Choosing new
-code over a clear existing helper is a real choice: record a strong reason.
-Supersede a prior reinvention choice only when necessary, not as a casual
-norm. Hard max ~200 words per entry. `level` is exactly one of:
-
-- `design-choice`: a UI or software-facing contract (same coverage as RD
-  `end-user-interface` / `software-interface`). Feeds `spec-design.md`
-  (**Design document**) in full.
-- `major-implementation-detail`: internal, but individually mentioned in
-  `spec-design.md`. Test: costly if unknown, or reversal ripples across
-  components.
-- `implementation-detail`: internal; summarized (not copied) in
-  `spec-design.md`.
-
-When unsure between adjacent levels, pick the higher; the user may
-downgrade. A `DD<n>` in `spec-design.md` cites the current entry. The
-`alternatives` list is the work a milestone must not do, and why.
+Write one decision history entry in `dc/DC<nn>.md`, capped at 120 words. State the choice, real alternatives, rationale and any `replaces:` or `revised-by:`. Keep the history append-only except explicit tidy. Skip micro-choices recoverable from code. New code that overlaps a clear helper needs a strong reason. Classify as design-choice, major-implementation-detail, or implementation-detail. A current `dd/DD<n>.md` cites the relevant DC and stands alone, within 120 words. Update the design map only when a boundary or invariant changes. Read DC history only for a replan or review that needs the choice. Milestones read DD.

@@ -9,7 +9,7 @@ Remind once per phase change.
 - `approve-plan`: one-time note that planning is done; the user may drop the
   strong model. Do not recommend an execution tier.
 
-**Optional-remind** (once; do not require): `apply-review` when `reviews.md` has an
+**Optional-remind** (once; do not require): `apply-review` when the open `reviews/RU<n>.md` has an
 `open` cycle (at `approve-plan`, `start-building`, `pause-work`,
 `resume-work`); `detailed-design` at
 `mark-completed` when `spec-design.md`'s Decisions section has grown past a

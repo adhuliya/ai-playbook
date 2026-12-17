@@ -1,9 +1,14 @@
-# Repair
+# Migrate workon records to version 2
 
-Run this only when **Session start** found a legacy marker. Fix every
-marker in one pass, with batched calls (**Fewer prompts**). Do not edit
-the journal, except the filename-token rename below. Afterwards tell the
-user, in three lines or fewer, what changed.
+Run only from the migration branch of `fix-activity`. Inspect old metadata here. For a combined `agent-activity.md` record with version 1, 0, or no version, try the split preview first. If the record predates that layout, normalize the applicable legacy cases below and retry. Report missing, ambiguous, or unsupported records.
+
+An inflight pipeline must be settled before migrating. If the prior skill is available, finish there. Otherwise ask the user to abandon after its agents have stopped. Restore comment snapshots for a comment pipeline, then clear its inflight marker. Preserve status and checked work. Resume migration only on a new `fix-activity`.
+
+Run `python3 .agents/skills/workon/scripts/migrate.py <activity-directory>` for a read-only preview. Resolve reported blockers without cutting meaning. If a cap cannot be met using existing facts, ask the user to resolve scope or split the work. Repeat with `--apply` after a successful preview. The script keeps the original records under `artifacts/workon-v1/`. Verify the new header and name the keyword to retry.
+
+## Normalize historical records to version 1
+
+Apply only the relevant cases. Read older record policies as needed. Preserve status, checked milestones, and journal history. If destinations conflict or a required field is unresolved, stop before stamping the version.
 
 **Record filenames.** Do this before the other fixes. `git mv` when the
 file is tracked. If the new path already exists, do not overwrite; tell
@@ -40,11 +45,10 @@ sentences, regenerate sections, or renumber. When `kind` is missing, add
   section from `agent-activity.md`. Keep `derived-from:` as the last entry.
 - `synced` row: delete it. When `refs/workon/<slug>` exists, remove it with
   `git update-ref -d refs/workon/<slug>`.
-- `spec-plan-outline.md` missing, `stage: design`, and the status is not
-  `Complete`: draft it from `# Current Plan` and `# Milestones` (**Plan
-  outline**). Show it once with the next **File review**.
-- `spec-design.md` missing (**Design document**): skip this when `kind`
-  is `thin` (session start creates the H1 only). Otherwise create it with the `# Design`
+- `spec-plan-outline.md` missing: the splitter can derive the plan from
+  `# Current Plan` and `# Milestones`.
+- `spec-design.md` missing: skip this when `kind`
+  is `thin` (the gap pass creates the H1 only). Otherwise create it with the `# Design`
   H1. Migrate the body
   of `agent-activity.md`'s `# Current Design` section into its Current Design
   section. Synthesize Decisions as `### DD<n>:` blocks from
@@ -93,4 +97,26 @@ Skip the `reads:` fill while `stage` is `requirements`.
    When no row matches, write `reads: none`.
 3. Tell the user which milestones have `reads:` and no `DD`.
 
-Do not renumber in this pass. `fix-activity` step 7 renumbers.
+Do not renumber in this pass. the current-version audit can renumber.
+
+## Fill gaps after legacy conversions
+
+- **Missing notes file:** create it with its H1 only. `spec-req-def.md`:
+   `# Requirement Definition`. `spec-design-choices.md`: `# Design Decisions`.
+   `conventions.md`: `# Conventions` plus the empty `## Setup, build, test and
+   install notes`. `notes-by-user.md`: `# Notes by User`. `references.md`:
+   `# References`. Missing `spec-design.md` is a legacy case (above), not a
+   plain gap; do not create it here. When `kind` is `thin` and
+   `spec-design.md` is missing, create the H1 only; do not run the legacy
+   design migration.
+- **Missing `artifacts/.gitignore`:** create `artifacts/` if needed and seed
+   the standard body (**Artifacts gitignore**). Do not rewrite a file that
+   already exists.
+- **Missing row:** add its default. `continue`: `ask`. `kind`: `full` (tell the user once).
+  `conventions`: `pending` when `kind` is `thin`; otherwise `ok` when the
+  status is `Active`, `Paused`, `Blocked`, or `Complete`, else `pending`.
+  `review-comments`: `off` when `Complete`, else `on`. `base-branch`: `main`
+  (tell the user once). `stage`: `design`. A missing `status`, `slug`,
+  `branch`, `ticket`, or `notes` row has no default; ask for it.
+
+Confirm the required metadata and records for the kind and stage. Stamp the single `workon` row with `1` only after success. Report what changed and name the keyword to retry.

@@ -1,6 +1,6 @@
 # Paused vs Blocked
 
-Both record `prior: <status>` in the `agent-activity.md` `notes` row,
+Both record `prior: <status>` in the `activity.md` `notes` row,
 beside any text already there. Only `resume-work` leaves `Blocked`.
 `replan-work` may leave `Paused` when the scope itself changes. Otherwise
 only `resume-work` leaves `Paused`. `resume-work` restores that token and
@@ -18,6 +18,6 @@ while the status is `Paused` or `Blocked`, prompt `resume-work`.
 
 - `Paused`: an intentional stop via `pause-work`. Not allowed from `Blocked`.
 - `Blocked`: work cannot continue. The agent MAY set it at a checkpoint when
-  work is stuck. Add a one-line blocker to `notes`, details in `agent-activity.md`
-  `# Next Steps`, and append a `Blocked` event (**Journal policy**). Quote
+  work is stuck. Add a one-line blocker to `notes`, details in `activity.md`
+  the `Next:` line, and append a `Blocked` event (**Journal policy**). Quote
   the blocker, then prompt `resume-work`.

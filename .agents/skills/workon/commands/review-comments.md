@@ -10,7 +10,7 @@ Reads: policy/comments.md
 then sets `review-comments: on`. `remove-review-comments` trims them to
 default level, then sets `review-comments: off`.
 
-1. Resolve `base-branch` (`agent-activity.md`), else `origin/<base-branch>`.
+1. Resolve `base-branch` (`activity.md`), else `origin/<base-branch>`.
    Neither exists → say so, suggest fixing the row, stop. Empty activity
    diff → say so; stop.
 2. Read the launch kit and `pipelines/comments.md` (**Background

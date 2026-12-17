@@ -1,6 +1,3 @@
-# `notes-by-user.md`
+# Notes by user
 
-H1: `# Notes by User`. User-owned; aim for ≤ ~500 words, and when over
-budget warn once and let the user trim. Read it for intake and promote
-load-bearing bits into RD, Design Decisions, or Conventions. The agent
-never edits it, except for a short `agent:` line when asked.
+`notes-by-user.md` contains the user's own working instructions. Read it whole when explicitly on the current work path. Cap at 400 words. If it exceeds the cap ask the user how to shorten or split it. Do not rewrite their text on your own.

@@ -1,7 +1,7 @@
 # Journal policy
 
-`<slug>/agent-journal.md` is the append-only event timeline. `agent-activity.md` holds
-current state and `reviews.md` holds review detail; the journal records
+`<slug>/journal.md` is the append-only event timeline. `activity.md` holds
+current state and `reviews/RU<n>.md` holds review detail; the journal records
 each event that changes direction or status: what happened, why, and
 pointers (IDs, paths, commands). A fresh agent reads it to learn how the
 activity got here. Shapes: `shapes/journal.md`.

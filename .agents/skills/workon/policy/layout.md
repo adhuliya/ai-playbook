@@ -15,7 +15,7 @@ of the repo. A gitignored `.dev-notes/` is valid.
 regenerable build junk stay untracked. Seed the standard body from
 `shapes/layout.md` when the activity is created (`create`,
 `capture-work`, `create-sibling`), on `make-full` or `import-activity`
-when the file is missing, and as a session-start gap when missing. Do not
+when the file is missing, and during explicit migration when missing. Do not
 rewrite a customized existing file. Append a pattern when this activity
 creates new regenerable junk. Do not ignore by default the reserved
 pipeline dirs or resume-needed packets, reports, guides, notes, or cited

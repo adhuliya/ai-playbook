@@ -1,4 +1,4 @@
-# reviews.md
+# reviews/RU<n>.md
 
 Policy: **Reviews**. `status:` is required on every new cycle. `scope:`
 applies to `start-review`, `agent-review`, and fix cycles; other cycles MAY
@@ -8,9 +8,7 @@ after a fix cycle finds nothing, `- none (agent)`; after env
 `blocked`, `- none (env blocked)`.
 
 ```markdown
-# Reviews
-
-## RU1: <short topic>
+# RU1: <short topic>
 
 status: closed
 scope: milestones M1–M2 | plan
@@ -24,7 +22,12 @@ IDs added/changed, work built. 1–2 short paragraphs; deltas only.>
 - RU1.4 (user): <point> — planned → M3
 - RU1.5 (agent-review): <finding from the automated pass> — open
 
-## RU3: <short drift topic>
+```
+
+A separate fix cycle file:
+
+```markdown
+# RU3: <short drift topic>
 
 kind: fix
 status: open
@@ -36,7 +39,7 @@ state: <drift summary from `fix/drift.md`>
 - RU3.2 (user): <user edit> — open
 ```
 
-Renumber log (`fix-activity`):
+Renumber log in `journal.md` (`fix-activity`):
 
 ```markdown
 ## Renumber 1

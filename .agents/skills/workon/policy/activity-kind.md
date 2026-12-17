@@ -1,6 +1,6 @@
 # Activity kind
 
-`kind` in `agent-activity.md` is `thin` or `full`. Both kinds use the same
+`kind` in `activity.md` is `thin` or `full`. Both kinds use the same
 files (**Layout**). Kind changes how deep the grill goes and which gates
 block implementation. It does not change where a record lives.
 
@@ -29,7 +29,7 @@ the repo assessment.
 
 ## Thin
 
-Write the same files as a full activity, except lazy `reviews.md`,
+Write the same files as a full activity, except lazy `reviews/RU<n>.md`,
 `artifacts/guide-for-users.md`, and `artifacts/detailed-design.md`. Write
 them in one pass from the request. Keep each record short and real. Ask
 only a branch you cannot resolve. Skip the project-fit prompt, the intake
@@ -52,15 +52,9 @@ before that keyword. A later chat note follows **Agent notes**. Follow
 **Choose**. The agent upgrades in place and does not ask for the keyword.
 A typed `thin` stays `thin`.
 
-After `start-building`, build inline. Do not launch explores or the
-milestone, review, or plan pipelines unless the user typed that keyword.
-`start-review`, `agent-review`, and `fix-activity` still run when typed.
-
 ## Full
 
-Run the **Planning quality bar** and **Planning stages**. The **Execution
-gate** requires `approve-plan`, `conventions-ok`, and `start-building`.
-Build through the **Milestone** pipeline.
+Use `policy/split-planning.md`. The **Execution gate** requires `approve-plan`, `conventions-ok`, and `start-building`.
 
 ## `make-full`
 

@@ -38,7 +38,7 @@ Write `- none` when nothing stands out.
 ## Keep
 ### <short title>
 - weight: load-bearing | strong | nice
-- where: `agent-activity.md` `# …` | `spec-design.md` `## …` | `RD<n>` | `DD<n>` | `TC<n>` | `DC<nn>` | `CONV<n>` | <path>
+- where: `activity.md` | `spec-design.md` | `M<n>` | `RD<n>` | `DD<n>` | `TC<n>` | `DC<nn>` | `CONV<n>` | <path>
 - why: <what breaks if removed or churned>
 ```
 
