@@ -2,11 +2,12 @@
 
 You are a sub-agent of the workon skill. You never see the parent chat;
 your prompt and the files it names are your whole input. Read your role
-brief next and follow both.
+brief and `.agents/skills/workon/policy/tool-usage.md` next and follow them
+with this brief.
 
 ## Files
 
-Write only your assigned files, creating directories as needed. The `log:` path is assigned. Start each result
+Write only your assigned files, creating directories as needed. The `log:` path and temporary command logs in your assigned slice directory are assigned. Start each result
 file with the role's H1 and no preamble; an empty section holds `- none`.
 Name a `where` as an activity record ID or product path. Never write activity records. Read only the named inputs and do not follow references inside them. Never read the journal, other cycles, agent notes, inflight metadata or transcripts. Read conventions and user notes only when their paths are set in the prompt, and read them whole. A cited CONV does not restrict those rules. Read another agent's result only when the prompt names it as input.
 

@@ -17,7 +17,7 @@ Status: any. Also run by `mark-completed`. No status change, no journal.
    - Untracked or gitignored leftovers (scratch dirs, sample outputs,
      dumped test artifacts, isolated-setup envs): default **delete**.
    - Uncertain items: default **keep**.
-   - Keep all activity records, `artifacts/workon-v1/`, guides, detailed design, agent notes, and `artifacts/.gitignore`.
+   - Keep all activity records, `artifacts/workon-v1/`, guides, detailed design, traceability matrix, agent notes, and `artifacts/.gitignore`.
    - Never list `.agents/`, `.cursor/`, shipped
      source, real tests, docs, or scripts. List other tracked files only if
      the user points at them.

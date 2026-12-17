@@ -4,7 +4,8 @@ Printed by `help all`.
 
 | Group | Command | What it does |
 |---|---|---|
-| Start and plan | natural language | Create, list, switch, or show details of an activity |
+| Start and plan | natural language | Create, switch, or show details of an activity |
+| | `workon-list` | List activity slugs and their problem and scope summaries |
 | | `requirements-ok` | `stage: requirements` → `design` (requirements-first planning) |
 | | `replan-work` | Reopen in-flight scope → `Planning` |
 | | `create-sibling` | New `Planning` activity derived from this one |
@@ -29,6 +30,7 @@ Printed by `help all`.
 | | `add-ac` | Draft and append `AC<n>` acceptance criteria for RDs that lack it |
 | Output and cleanup | `create-guide` | Write `artifacts/guide-for-users.md` for humans |
 | | `detailed-design` | Write an illustrated design guide |
+| | `traceability-matrix` | Generate a dated requirement, decision, acceptance and test matrix |
 | | `delete-tmp-files` | List activity temporaries; delete on confirm |
 | Session | `user-away` | Say you are leaving; the agent takes permissions early and works to a stopping point |
 | | `help` / `help intro` / `help files` / `help all` / `help <command>` | Next steps / the basic path / the activity folder and its files / this map / explain one command |

@@ -18,7 +18,7 @@ from their file name are listed.
 - `always.md`: Commands, Stops, Keyword gate, Guide the user, Asking, Fewer
   prompts, Background sub-agents, launch kit
 - `editing.md`: Editing the workon skill.
-- `SKILL.md`: Dispatch, Version gate, Tool usage.
+- `SKILL.md`: Dispatch, Version gate.
 
 ## `policy/`
 
@@ -45,7 +45,7 @@ from their file name are listed.
 
 ## Other directories
 
-- `commands/`: one file per keyword. Exceptions: **Details** is in `list.md`,
+- `commands/`: one file per keyword. Exceptions: **Details** is in `workon-list.md`,
   **Command map** in `help-map.md`, **User away** in `user-away.md`.
   Keyword shares: `SKILL.md` step 3. `grill-me` is `policy/grill.md`.
 - `pipelines/`: `verify-plan` (plan pass of `agent-review`; also **Question gate**), `review`, `milestone`,

@@ -27,7 +27,7 @@ No other change writes the journal: notes edits, **Consistency check**,
 refreshing a cycle), `agent-review` (opening a cycle, or recording `open`
 points without closing),
 `add-review-comments`, `remove-review-comments`,
-`create-guide`, `detailed-design`, `delete-tmp-files`, list, details, `help`.
+`create-guide`, `detailed-design`, `delete-tmp-files`, `workon-list`, details, `help`.
 
 An entry is `## <Event>: <short title> (<from> → <to>)`; omit the arrow when
 the status is unchanged. Then at most three bullets: what happened, IDs /

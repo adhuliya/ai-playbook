@@ -4,7 +4,7 @@ Only after the **Execution gate**, and outside **Stops** blocks. Update
 records at checkpoints only (**Update cadence**). Apply **Test evidence**
 while building.
 
-Start from the current milestone or task. Read only the conventions, Setup commands, and record details needed for that work. **Activity summaries** provide orientation without expanding the milestone's read list. Follow **Tool usage** in `SKILL.md` for command logs and output.
+Start from the current milestone or task. Read only the conventions, Setup commands, and record details needed for that work. **Activity summaries** provide orientation without expanding the milestone's read list. Follow `policy/tool-usage.md` for command logs and output.
 
 Honor **Rules** and use the Setup commands for build and test. Where the rules are silent, the repo's
 guidelines apply: match the surrounding code (naming, idiom, error
@@ -24,7 +24,7 @@ Planning vocabulary stays out of shipped work: no **IDs**, milestone
 numbers, or the activity slug in code, comments, or identifiers. Such
 labels mean nothing outside the activity files.
 
-When you start a long command, follow the kernel log rule. Wait while it runs. Do not poll
+When you start a long command, follow the shared tool-usage log rule. Wait while it runs. Do not poll
 or launch a watcher. After about 5 minutes, one check may print CPU,
 memory, and the last 12 log lines. Repeat at most every 5 minutes.
 Matching 12 lines are a stall.

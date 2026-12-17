@@ -14,7 +14,7 @@ Delegate when available and useful for the task. Use independent work with clear
 
 A keyword is an exact workon command name typed by the user, optionally followed by arguments. Prompt for the keyword before a gated action. A reply continues a command only as that card specifies.
 
-Plain requests route to `create` (new work), `list` (browse), `build` (active engineering), or `feedback` (chat notes). For already started work outside workon, prompt `capture-work`. Read `commands/<keyword>.md`. The pairs `add-review-comments`/`remove-review-comments`, `query-work`/`no-query-work`, `auto-continue`/`ask-continue`, and the `teach-*` modes use `review-comments.md`, `query-work.md`, `continue-mode.md`, and `teach-mode.md`. `grill-me` uses `policy/grill.md`.
+Plain requests route to `create` (new work), `workon-list` (browse), `build` (active engineering), or `feedback` (chat notes). For already started work outside workon, prompt `capture-work`. Read `commands/<keyword>.md`. The pairs `add-review-comments`/`remove-review-comments`, `query-work`/`no-query-work`, `auto-continue`/`ask-continue`, and the `teach-*` modes use `review-comments.md`, `query-work.md`, `continue-mode.md`, and `teach-mode.md`. `grill-me` uses `policy/grill.md`.
 
 Hold one focused activity and announce switches. Check the requested card's status and prerequisites. With no focus, list and ask when the card needs an activity. Query mode blocks writes. With `artifacts/inflight.md`, follow **Inflight pipelines** and block unrelated writes. Under user-away, ask nothing. Use **Material-change** before durable scope changes. Journal every status or direction change (**Journal policy**). Follow **Update cadence** at checkpoints and **Engineering while focused** for long commands. Product work starts only after `start-building`.
 
@@ -22,20 +22,16 @@ Hold one focused activity and announce switches. Check the requested card's stat
 
 Current record version: **2**. Write `| workon | 2 |` in the metadata of `activity.md`; use `shapes/activity-v2.md`.
 
-Before opening a focused activity or import source, inspect just the version row in the first 16 lines of `activity.md`. A single row with the current version permits access, including query and pipeline continuations. Missing, malformed, duplicate, or different version: stop without other record reads or writes. Prompt `fix-activity` for a local activity. Only that explicit keyword enters migration. Help and list may report a slug and header issue.
+Before opening a focused activity or import source, inspect just the version row in the first 16 lines of `activity.md`. A single row with the current version permits access, including query and pipeline continuations. Missing, malformed, duplicate, or different version: stop without other record reads or writes. Prompt `fix-activity` for a local activity. Only that explicit keyword enters migration. Help and `workon-list` may report a slug and header issue.
 
 ## Load on demand
 
 Use only the relevant headings of `always.md`: **Stops** for exceptions, **Keyword gate** for continuations, **Asking** for questions, and **Background sub-agents** for launches. Apply material-change, journal, and execution rules at those steps. Follow the card's `Reads:` and open step files only when the step runs. Open a shape when writing its record. Resolve undefined bold terms in `index.md`. Reuse instructions still in context. Never bulk-read a folder. Read the launch kit only before launching a sub-agent. Briefs are for their assigned agents. Use `editing.md` only when editing this skill.
 
-On first focus or resume, after the version check, read the header and each present summary: `spec-def.md`, `spec-design.md`, and `agent-plan.md`. Follow **Activity summaries** for the read cap. Skip orientation for help, list, an inflight return, or a repair turn. Open other activity files only when the requested step needs them.
+On first focus or resume, after the version check, read the header and each present summary: `spec-def.md`, `spec-design.md`, and `agent-plan.md`. Follow **Activity summaries** for the read cap. Skip orientation for help, `workon-list`, an inflight return, or a repair turn. Open other activity files only when the requested step needs them.
 
 Keep prose short, use exact names, and give the current state and next keyword (**Guide the user** for prompts or unusual states). Use concise bullets in records and preserve the user's notes.
 
 ## Tool runs and usage
 
-- Keep each tool result to 40 lines. Batch independent reads. Use `rg`, `head`, or `tail` for excerpts. Start large diffs with `git status --short` or `git diff --stat`.
-- Batch edits that belong to one step using edit tools. Combine dependent reads or build steps where practical. Keep destructive actions separate from reads and within the confirmed set.
-- When developing a feature, reuse the project's logger and levels. Use existing logs first. Add targeted messages at key decisions, state changes, or failures when they help confirm behavior. Include the context needed to diagnose the event. Omit secrets and full payloads.
-- Use flags, log levels, or event filters to isolate the behavior under investigation. Capture noisy commands in a fresh temporary log, including both output streams. Print the saved exit status and at most 39 log lines. Search by event or error marker and expand the context only when needed.
-- Before handoff, remove temporary diagnostics. Keep messages useful in normal operation at the project's customary levels.
+Read and follow `policy/tool-usage.md` for tool runs and development diagnostics.

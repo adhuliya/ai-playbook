@@ -9,4 +9,4 @@
 - Prefer rediscovering fine-grained progress from the repo, tests, and
   evidence.
 
-The handoff is the set of durable records available to a fresh agent. Resume starts with the header and **Activity summaries** and opens other records for the current step. Keep records lean and remove stale prose on rewrite. Do not load `activities.md` on resume.
+The handoff is the set of durable records available to a fresh agent. Resume starts with the header and **Activity summaries** and opens other records for the current step. Keep records lean and remove stale prose on rewrite.

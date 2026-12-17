@@ -1,12 +1,12 @@
 # Directory layout
 
-Activity records live in `.dev-notes/activities/<slug>/` and follow `shapes/activity-v2.md`. The catalog is `.dev-notes/activities/activities.md`.
+Activity records live in `.dev-notes/activities/<slug>/` and follow `shapes/activity-v2.md`.
 
 A whole copy sits at the artifacts root as `<basename>`; an excerpt is
 `<stem>-excerpt.md` with a header that names the source and what was kept.
 The reserved directories are `verify-plan/`, `bg/`, `review/`, `comments/`,
 and `fix/`, and the reserved files are `inflight.md`, `sub-agents-log.txt`,
-`guide-for-users.md`, `detailed-design.md`, and `agent-notes.md`; never use a reserved name
+`guide-for-users.md`, `detailed-design.md`, `traceability-matrix.md`, and `agent-notes.md`; never use a reserved name
 for a cited copy. File
 roles: **Paths and readiness**. `inflight.md` is parent scratch
 (**Inflight pipelines**).
