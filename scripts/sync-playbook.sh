@@ -1912,11 +1912,16 @@ source_block_kind() {
     *zshrc|*bashrc|*profile|*.sh) echo sh ;;
     *vimrc|*.vim) echo vim ;;
     *tmux.conf) echo tmux ;;
+    *.md|*.txt) echo plain ;;
   esac
 }
 
 render_source_block() {
   local kind="$1" path="$2" c="#"
+  if [[ "$kind" == plain ]]; then
+    printf 'Always read and follow the instructions in `%s` before starting a task.\n' "$path"
+    return
+  fi
   [[ "$kind" == vim ]] && c='"'
   printf '%s >>> ai-playbook >>>\n' "$c"
   case "$kind" in
@@ -1927,6 +1932,7 @@ render_source_block() {
       printf 'endif\n'
       ;;
     tmux) printf 'source-file -q "%s"\n' "$path" ;;
+    plain) printf 'Always read and follow the instructions in `%s` before starting a task.\n' "$path" ;;
   esac
   printf '%s <<< ai-playbook <<<\n' "$c"
 }
@@ -1934,6 +1940,12 @@ render_source_block() {
 # Prints current block (markers included); returns 2 if start marker has no end.
 extract_source_block() {
   local host="$1" c="$2"
+  if [[ "$(source_block_kind "$host")" == plain ]]; then
+    awk '/^# >>> ai-playbook >>>$/ { inb = 1; next }
+         inb && /^# <<< ai-playbook <<<$/{ inb = 0; exit }
+         inb { print }' "$host"
+    return
+  fi
   awk -v s="$c >>> ai-playbook >>>" -v e="$c <<< ai-playbook <<<" '
     $0 == s { inb = 1 }
     inb { print }
@@ -2012,7 +2024,14 @@ ensure_source_block() {
   fi
 
   rc=0
-  current="$(extract_source_block "$host" "$c")" || rc=$?
+  if [[ "$kind" == plain ]]; then
+    current="$(extract_source_block "$host" "$c")" || rc=$?
+    if [[ "$rc" -eq 0 && -z "$current" ]] && grep -qxF "$block" "$host"; then
+      current="$block"
+    fi
+  else
+    current="$(extract_source_block "$host" "$c")" || rc=$?
+  fi
   if [[ "$rc" -eq 2 ]]; then
     if [[ "$STATS" -eq 1 ]]; then
       stats_add "!" "" "$host" "$label" "start marker without end marker"
@@ -2039,11 +2058,19 @@ ensure_source_block() {
   fi
   if [[ -n "$current" ]]; then
     tmp="$(mktemp)"
-    BLK="$block" awk -v s="$c >>> ai-playbook >>>" -v e="$c <<< ai-playbook <<<" '
+    if [[ "$kind" == plain ]]; then
+      BLK="$block" awk '
+        /^# >>> ai-playbook >>>$/ { print ENVIRON["BLK"]; skip = 1; next }
+        skip && /^# <<< ai-playbook <<<$/{ skip = 0; next }
+        !skip { print }
+      ' "$host" >"$tmp" && cat "$tmp" >"$host"
+    else
+      BLK="$block" awk -v s="$c >>> ai-playbook >>>" -v e="$c <<< ai-playbook <<<" '
       $0 == s { print ENVIRON["BLK"]; skip = 1; next }
       skip && $0 == e { skip = 0; next }
       !skip { print }
-    ' "$host" >"$tmp" && cat "$tmp" >"$host"
+      ' "$host" >"$tmp" && cat "$tmp" >"$host"
+    fi
     rm -f "$tmp"
     SOURCE_BLOCKS+=("$host (updated)")
   else
@@ -2052,6 +2079,7 @@ ensure_source_block() {
       printf '\n' >>"$host"
     fi
     printf '%s\n' "$block" >>"$host"
+    [[ "$kind" != plain ]] || printf '\n' >>"$host"
     SOURCE_BLOCKS+=("$host (appended)")
   fi
 }

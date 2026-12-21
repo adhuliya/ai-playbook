@@ -1,0 +1,10 @@
+# Personal configs are installed under ~/.playbook and sourced by host configs.
+configs/vimrc:/Users/anshumandhuliya/.playbook/vimrc:/Users/anshumandhuliya/.vimrc
+configs/zshrc:/Users/anshumandhuliya/.playbook/zshrc:/Users/anshumandhuliya/.zshrc
+configs/tmux.conf:/Users/anshumandhuliya/.playbook/tmux.conf:/Users/anshumandhuliya/.tmux.conf
+
+# Shared agent instructions plus plain-language pointers for each installed tool.
+configs/AGENTS.md:/Users/anshumandhuliya/.playbook/AGENTS.md
+configs/AGENTS.md:/Users/anshumandhuliya/.playbook/AGENTS.md:/Users/anshumandhuliya/.codex/AGENTS.md
+configs/AGENTS.md:/Users/anshumandhuliya/.playbook/AGENTS.md:/Users/anshumandhuliya/.cursor/AGENTS.md
+configs/AGENTS.md:/Users/anshumandhuliya/.playbook/AGENTS.md:/Users/anshumandhuliya/.claude/CLAUDE.md
