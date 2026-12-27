@@ -14,7 +14,7 @@ curriculum and tutor planning live in `tutor.md` once tutor-me is confirmed.
   or source-alignment rules; otherwise leave the stub.
 - **Project Lab (when applicable)**: binding kind; user-chosen path; seed
   `relevant-paths`; plan guide spine; no absolute paths in `learning.md`.
-- Grill vague input; use `grill-me` when attached or for a fuller design grill.
+- Grill vague input; use `dev-grill` when attached or for a fuller design grill.
 - Define resources vs distilled `knowledge/`.
 - Plan projection strategy; self-review for gaps and missing basics ties.
 

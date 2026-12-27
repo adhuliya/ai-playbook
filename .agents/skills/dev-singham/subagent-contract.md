@@ -1,4 +1,4 @@
-# Sub-agent contract (singham)
+# Sub-agent contract (dev-singham)
 
 Parent pastes a **self-contained** sub-agent prompt. The verifier does not see the
 parent chat. Return **only** the structured result below — no preamble.
@@ -8,13 +8,17 @@ parent chat. Return **only** the structured result below — no preamble.
 - Work only the claims in the package; do not invent new acceptance criteria
 - Prefer the check hint on each claim; otherwise choose the minimal observation
   that would confirm or refute Expected
-- **Allowed commands:** file reads, code search, `ls` / `test` / `rg` / similar
-  read-only inspection always OK. Also run the **exact** build/test/make (or
-  equivalent) a claim asserts. No commit, push, delete, or other writes. Do not
-  invent extra test suites beyond the claim
-- PASS only when Actual matches Expected with cited Evidence
-- If you cannot decide without user policy input, mark **BLOCKED** and state
-  what question the parent should ask — do not guess PASS/FAIL
+- Inspect asserted build/test commands and their side effects before running;
+  prefer a safe isolated location when it preserves the claim. Read-only
+  inspection is allowed. Do not commit, push, delete, edit source or make
+  unrelated writes. If a check is unsafe or cannot preserve the claim, mark it
+  BLOCKED; report generated outputs and changed conditions.
+- PASS only when evidence matches Expected; FAIL only when evidence establishes
+  a mismatch. If setup, access or other uncertainty prevents a conclusion,
+  mark BLOCKED unless that condition itself disproves the exact claim.
+- Investigate a suitable check in the repo and context. If still unable to find
+  one, mark BLOCKED, report what was tried and suggest a specific question for
+  the parent to ask the user about the method or setup.
 - Suggest in-line edits for each FAIL; do not apply them
 - Parallelize independent checks when safe
 
@@ -41,9 +45,9 @@ Kind is exactly one of: `agent` | `user` | `file`.
 ## Initial sub-agent prompt skeleton
 
 ```text
-You are the Singham verifier. Read and follow the singham subagent contract
+You are the Singham verifier. Read and follow the dev-singham subagent contract
 rules in this prompt. Verify every claim against the live workspace. Do not
-write files. Do not ask the user questions — mark BLOCKED instead.
+edit source files. Do not ask the user questions — mark BLOCKED instead.
 
 Repo root: <absolute path>
 Working directory for commands: <absolute path>
@@ -97,7 +101,7 @@ resume, launch one fresh verifier with the initial prompt plus this payload):
 ```text
 Singham resume — clarifications from the user. Re-check only BLOCKED claims
 (and any claim whose Expected changed). Update the Verifier result. Still no
-file writes. Still no user questions — leftover ambiguity stays BLOCKED.
+source edits. Still no user questions — leftover ambiguity stays BLOCKED.
 
 ### Clarifications
 | Claim # | User answer | Updated Expected (if any) |
