@@ -114,7 +114,7 @@ analogy, or catchphrase — memory tools serve the model, never decoration.
 - **Dated progress.** Journal and milestone/quiz completions carry dates.
 - **Portable core.** `learning.md` + track files + `journal.md` hand off to a
   fresh agent. `knowledge/` is the durable library
-  ([`knowledge`](../knowledge/SKILL.md)).
+  ([`dev-knowledge`](../dev-knowledge/SKILL.md)).
 - **One focused learning activity per chat** (memory only; no focus file).
 - **Save the learner's work.** Archive sessions with verbatim answers.
 - **Answer worksheets.** Before graded answers in `learn-session` / `quiz-me`,
@@ -227,7 +227,7 @@ root. Resolve before listing, creating, or opening any activity:
 - Ambiguous slug: list matches and ask; never guess.
 - Commit the learning root and `skillup.dir.txt` when present; learner owns lab
   submodule / ignore choices.
-- Browse knowledge via [`knowledge`](../knowledge/SKILL.md) `serve-knowledge`.
+- Browse knowledge via [`dev-knowledge`](../dev-knowledge/SKILL.md) `serve-knowledge`.
 
 ## Activity conventions (`conventions.md`)
 

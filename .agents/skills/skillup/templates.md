@@ -20,7 +20,7 @@ Default learning root: `.dev-notes/learning/`. If
         topics.list                # order source of truth
         preview/report-browser.md  # stitched MD for HTML preview
         scripts/build.sh
-    knowledge/                 # see `knowledge` skill + skillup Knowledge library
+    knowledge/                 # see `dev-knowledge` skill + skillup Knowledge library
         knowledge.md           # root index
         essentials.md            # skillup: daily-use 20%
         lab-maps/                # optional; Project Lab breadcrumbs
@@ -298,7 +298,7 @@ attribution (learner: / agent:) when it helps.>
 
 ## knowledge/knowledge.md
 
-Root index for the tree (per [`knowledge`](../knowledge/SKILL.md) skill): heading,
+Root index for the tree (per [`dev-knowledge`](../dev-knowledge/SKILL.md) skill): heading,
 fluid body (skillup sections below are conventional, not required by `knowledge`),
 trailing `## Index` (Name | Description | Link).
 
@@ -328,7 +328,7 @@ Browse map for the whole subject. Start here.
 - Multi-chapter reference: `../docs/` (PDF via `docs/scripts/build.sh`; registry in `../doc.md`)
 
 ## How to browse
-Run `serve-knowledge` ([`knowledge`](../knowledge/SKILL.md) skill), then open the printed URL.
+Run `serve-knowledge` ([`dev-knowledge`](../dev-knowledge/SKILL.md) skill), then open the printed URL.
 
 ## Index
 
@@ -403,7 +403,7 @@ Source: `artifacts/resources/<file-or-link>`
 
 ## knowledge/<topic>/knowledge.md (subtree index)
 
-Per-folder index per [`knowledge`](../knowledge/SKILL.md): fluid body + trailing Index.
+Per-folder index per [`dev-knowledge`](../dev-knowledge/SKILL.md): fluid body + trailing Index.
 
 ```markdown
 # <Topic>

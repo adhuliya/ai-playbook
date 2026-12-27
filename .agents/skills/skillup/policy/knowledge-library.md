@@ -1,7 +1,7 @@
 # Knowledge library (skillup add-ons)
 
-**Layout / navigate / serve:** [`knowledge`](../../knowledge/SKILL.md) (MUST).
-**Create / maintain / restructure:** [`curate-knowledge`](../../curate-knowledge/SKILL.md)
+**Layout / navigate / serve:** [`dev-knowledge`](../../dev-knowledge/SKILL.md) (MUST).
+**Create / maintain / restructure:** [`dev-knowledge`](../../dev-knowledge/SKILL.md)
 exclusively (`add-knowledge`, `refine-structure`).
 
 Skillup add-ons:

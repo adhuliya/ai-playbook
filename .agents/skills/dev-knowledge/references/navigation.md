@@ -1,17 +1,4 @@
----
-name: knowledge
-description: >-
-  Navigate any `knowledge/` tree under `.dev-notes/` (repo) or the skillup
-  learning root: each folder has `knowledge.md` (heading, fluid body, trailing
-  Index table), one `knowledge/artifacts/` at the tree root, atomic
-  cross-linked markdown notes. Serve a browsable HTML view via `serve-knowledge`.
-  Use when locating domain knowledge, exploring `.dev-notes/**/knowledge/` or
-  skillup learning trees, following links between notes and artifacts, or when
-  the user asks to browse/serve knowledge. For creating or restructuring notes,
-  use `curate-knowledge`; sibling skills add their own extras on top.
----
-
-# Knowledge (navigation)
+# Layout and navigation
 
 ## Tree shape
 
@@ -31,7 +18,7 @@ knowledge/
 
 ### `artifacts/ingest/` — out of scope (MUST)
 
-Do **not** read, search, Index-link, or otherwise treat `knowledge/artifacts/ingest/` as part of navigation. That subtree is owned exclusively by [`curate-knowledge`](../curate-knowledge/SKILL.md). If an Index row points there, ignore it for browse/answer paths and use notes + `resources/` instead.
+Do **not** read, search, Index-link, or otherwise treat `knowledge/artifacts/ingest/` as part of navigation. That subtree is reserved for curation and ingestion. If an Index row points there, ignore it for browse/answer paths and use notes + `resources/` instead.
 
 ## `knowledge.md` contract (MUST)
 
@@ -56,18 +43,17 @@ Rules:
 1. **`## Index` is always last** (even if only a few rows, or one “none yet” row).
 2. Rows MAY point at notes, child `knowledge.md` folders, `artifacts/resources/` (or other non-ingest artifact paths), or terms (term → note).
 3. Do **not** inline large artifact contents — links + one-liners only.
-4. Do **not** put `artifacts/ingest/` links in Indexes for navigation; resume/staging is `curate-knowledge`’s concern.
+4. Do **not** put `artifacts/ingest/` links in Indexes for navigation; resume/staging is the ingestion workflow’s concern.
 
 ## Where trees live
 
 | Parent | Path |
 |--------|------|
 | Repo | `.dev-notes/knowledge/` |
-| Learning | `<learning-root>/<slug>/knowledge/` (default `.dev-notes/learning/`; if `.dev-notes/learning/skillup.dir.txt` exists, resolve per [`skillup`](../skillup/SKILL.md)) |
+| Learning | `<learning-root>/<slug>/knowledge/` (default `.dev-notes/learning/`; if `.dev-notes/learning/skillup.dir.txt` exists, resolve per [`skillup`](../../skillup/SKILL.md)) |
 
 `skillup` and other skills **MAY** keep a `knowledge/` folder. If that folder
-exists, layout and navigation follow this skill; writes follow
-[`curate-knowledge`](../curate-knowledge/SKILL.md).
+exists, layout and navigation follow this skill; writes follow this skill’s curation guidance.
 
 ## Navigate (MUST)
 
@@ -83,12 +69,12 @@ When the user asks to serve/browse knowledge, run the local server and tell them
 
 ```bash
 # One knowledge tree (home = knowledge.md)
-python3 .agents/skills/knowledge/scripts/serve.py path/to/knowledge
+python3 .agents/skills/dev-knowledge/scripts/serve.py path/to/knowledge
 
 # Learning root: global index of all learning activities
 # Resolve per skillup first; if you pass .dev-notes/learning and
 # skillup.dir.txt is present, serve.py follows it.
-python3 .agents/skills/knowledge/scripts/serve.py .dev-notes/learning
+python3 .agents/skills/dev-knowledge/scripts/serve.py .dev-notes/learning
 ```
 
-Stdlib only. Auto-detects learning-root vs single `knowledge/` folder. See [`scripts/serve.py`](scripts/serve.py).
+Stdlib only. Auto-detects learning-root vs single `knowledge/` folder. See [`../scripts/serve.py`](../scripts/serve.py).

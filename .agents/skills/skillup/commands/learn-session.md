@@ -29,5 +29,5 @@ Fixed shape (rough budget):
    in `tutor.md` (evidence-gated). Restate Level 0 / Foundations map (principle 5 Apply).
 5. **Record** — dated journal (covered, scores, weak/strong, E2E close, next);
    graded transcript under `knowledge/artifacts/sessions/`; capture model in
-   `tutor.md` `# Mental Models`; `curate-knowledge` for durable notes; grow
+   `tutor.md` `# Mental Models`; `dev-knowledge` for durable notes; grow
    lab-maps / essentials when warranted; fix only factual guide staleness.

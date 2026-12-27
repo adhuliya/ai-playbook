@@ -1,4 +1,4 @@
-# Sub-agent contract (curate-knowledge)
+# Sub-agent contract (dev-knowledge)
 
 Parent must paste a **self-contained** sub-agent prompt; specialists do not see the parent chat. Return **only** the structured fragment for the role — no preamble.
 
