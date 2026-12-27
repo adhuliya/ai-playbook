@@ -1,23 +1,13 @@
----
-name: dev-view-md
-description: >-
-  Quickly view a markdown file that contains mermaid diagrams as a browsable
-  HTML page, and/or extract its mermaid diagrams to standalone .mmd/.svg/.png
-  files for outside use. Use when the user asks to preview, view, render, or
-  open a markdown file (especially one with mermaid/diagrams), convert it to
-  HTML, or extract/export its diagrams.
----
+# Markdown view and diagram extraction
 
-# dev-view-md
-
-Two scripts in `scripts/`, runnable on macOS or Linux. Both degrade
+Run these commands from the `dev-doc` skill root. The scripts in `markdown/scripts/`, runnable on macOS or Linux. Both degrade
 gracefully (clear error + install hint, or a text fallback) instead of
 hard-failing when an optional tool is missing.
 
 ## 1. HTML quick view (browser, link or local path)
 
 ```bash
-scripts/view_html.sh FILE.md [--serve] [--remote] [--port N] [--no-open] [--out FILE.html]
+markdown/scripts/view_html.sh FILE.md [--serve] [--remote] [--port N] [--no-open] [--out FILE.html]
 ```
 
 - Default: writes `FILE.html` next to `FILE.md` (self-contained; vendored
@@ -39,20 +29,20 @@ scripts/view_html.sh FILE.md [--serve] [--remote] [--port N] [--no-open] [--out 
 ## 2. Extract/convert diagrams for outside use
 
 ```bash
-scripts/extract_diagrams.py FILE.md [--out-dir DIR] [--formats mmd,svg,png] [--no-install]
+markdown/scripts/extract_diagrams.py FILE.md [--out-dir DIR] [--formats mmd,svg,png] [--no-install]
 ```
 
 Writes `<name>_diagram<N>.<ext>` per mermaid block into `<md_basename>_diagrams/`
-(or `--out-dir`). Raw `.mmd` source is always written; `.svg`/`.png` are
+(or `--out-dir`). Raw `.mmd` source is written when `mmd` is selected (the default); `.svg`/`.png` are
 rendered via `mmdc` (mermaid-cli) when available. If `mmdc` is missing and
 `npm` exists, it is auto-installed (`npm install -g @mermaid-js/mermaid-cli`).
 Use `--formats mmd` to skip rendering entirely.
 
 ## Notes
 
-- Both scripts share `scripts/mermaid_common.py` (mermaid fence parsing, mmdc
+- Both scripts share `markdown/scripts/mermaid_common.py` (mermaid fence parsing, mmdc
   discovery/auto-install/render).
-- `scripts/vendor/mermaid.min.js` is the vendored mermaid.js used by the HTML
+- `markdown/scripts/vendor/mermaid.min.js` is the vendored mermaid.js used by the HTML
   view. If missing, `build_html.py` falls back to loading it from a CDN.
 - Install hints printed on failure:
   - macOS: `brew install pandoc`, `brew install node`

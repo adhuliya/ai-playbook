@@ -2,17 +2,25 @@
 name: dev-doc
 description: >
   Scaffold and convert formal docs: Pandoc Markdown→Typst reports, Typst+Touying
-  decks, posters, and cheat sheets. On invoke, ask once which formats/features
-  are needed, then scaffold at the user-named path with simple build/preview
-  scripts. Continue authoring with this skill's Authoring rules; reinvoke only
+  decks, posters, and cheat sheets. For scaffolding, ask once which formats and
+  features are needed, then scaffold at the user-named path with simple
+  build/preview scripts. Continue authoring with this skill's Authoring rules; reinvoke only
   for DOCX/LaTeX/Google Docs, preview help, install, or other pipeline tasks.
-  Use when the user says dev-doc or needs report/deck/poster setup or office
-  export.
+  Also view arbitrary Markdown (including Mermaid) and extract diagrams. Use
+  for Markdown preview, diagram export, report/deck/poster setup or office export.
 ---
 
 # dev-doc
 
-## First invoke (required)
+## Choose the task
+
+- View an existing Markdown file or extract its Mermaid diagrams: open
+  `references/markdown-view.md` and use its scripts. Do not scaffold or run
+  feature intake for this task.
+- Set up a new document work directory: follow **First invoke** below.
+- For an existing document pipeline, open only the relevant side file below.
+
+## First invoke for scaffolding (required)
 
 Ask **once**, in one shot:
 
@@ -55,7 +63,8 @@ DOCX / LaTeX / Google Docs conversion, preview/server help, install, render pitf
 | Task | Open |
 |------|------|
 | Outline, tables, body type, pitfalls | `references/rendering.md` |
-| Browser preview | `references/browser.md` |
+| Arbitrary Markdown view and Mermaid extraction | `references/markdown-view.md` |
+| Report browser preview | `references/browser.md` |
 | Install | `references/install.md` |
 | LaTeX | `references/latex.md` |
 | DOCX | `references/docx.md` |
@@ -74,7 +83,7 @@ DOCX / LaTeX / Google Docs conversion, preview/server help, install, render pitf
 - Typst PDF (reports, decks, posters, cheat sheets): `typst compile file.typ` or `typst watch file.typ`.
 - Pandoc Markdown → Typst PDF: `pandoc report.md --standalone --pdf-engine=typst -o report.pdf`.
 
-## Preview
+## Report preview
 
 ```bash
 ./serve.sh                 # sole entry (skill root)

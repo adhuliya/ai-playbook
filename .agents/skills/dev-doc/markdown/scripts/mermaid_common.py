@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared helpers for dev-view-md scripts: find/extract/render mermaid blocks.
+"""Shared helpers for Markdown view scripts: find/extract/render mermaid blocks.
 
 Used by: extract_diagrams.py, build_html.py
 """
