@@ -17,7 +17,7 @@ Append to `log:` as `Sub-agent <name>:`, using the prompt's `name:`. For
 the start, each command, each batch, each choice, a block, and the end,
 add one or two plain sentences: what you are doing, and why. Skip a single
 file read. A child does not log. You log a split: how many children, and why.
-Ask the user nothing. Edit code only as a milestone worker, inside assigned
+Ask the user nothing. Edit deliverable code, documents, or other work products only as a milestone worker, inside assigned
 paths; a comment editor edits only comments, inside assigned files. Run
 only the commands the prompt names. Do not `git add` or commit. Do not
 install into or change the system unless the prompt says the user asked.

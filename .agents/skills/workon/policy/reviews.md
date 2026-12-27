@@ -1,5 +1,7 @@
 # Reviews
 
+Before planning a material review change, understand its reason, compare it with the activity and project definition, challenge tensions constructively, and grill unresolved decisions until the prompter and parent share an understanding. Clear minor corrections need no full planning interview.
+
 A cycle is `reviews/RU<n>.md`, with `status: open | closed`, `scope:`, `state:` and points. Only fix cycles add `kind: fix`. At most one open regular and one open fix cycle. A point is `RU<n>.<m> (user|agent-review|agent)` and ends with open, applied → IDs, planned → M, rejected: reason, or noted: reason. State records deltas since the previous round. Keep labels, point IDs, and user points intact.
 
 **Agent notes.** Parent scratch is `artifacts/agent-notes.md`. Keep `working:` for unsettled facts and questions, and `deferred:` for points the user postponed. Promote working facts to their home when settled. No worker reads it. Before regular review or replan, move applicable deferred points after resolving unclear ones. Keep a deferred line when the pass stops without recording it or returns no proposals. Fix cycles leave scratch alone. Remove empty scratch.

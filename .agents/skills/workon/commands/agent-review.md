@@ -1,6 +1,6 @@
 # `agent-review`
 
-Status: any. Optional, explicit keyword only. Never offer it unasked. Preserve product code and checked milestones. Journal only if plan review closes a cycle.
+Status: any. Optional, explicit keyword only. Recommend it when a concrete risk merits independent review, naming scope and reason; launch only on explicit request. Preserve product code and checked milestones. Journal only if plan review closes a cycle.
 
 ## Select pass and depth
 

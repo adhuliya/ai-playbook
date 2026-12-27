@@ -11,7 +11,9 @@
 | `Planning`, `kind: thin` | Review the short files (start with `agent-plan.md`). A same-Goal note follows **Agent notes**. Then `start-building`. |
 | `Planning` | Answer open questions. Review the files, starting with `agent-plan.md`. Feedback follows **Agent notes**. Then `approve-plan` (it offers to accept the conventions if `pending`). |
 | `Approved` | `conventions-ok` if `pending`; then `start-building`. |
-| `Active` | `continue` when that row is `ask` or missing. When `auto`, the next building turn starts the remaining work. This help reply does not. `mark-completed` when the milestones and the e2e pass. `pause-work` to stop. |
+| Any status with `checkpoint: awaiting-review M<n>` | Review the findings and answer the pending question; the reply resumes the checkpoint. |
+| `Active` with `checkpoint: awaiting-start` | `start-building` resumes after the reviewed planning checkpoint. |
+| `Active` | `continue` when that row is `ask` or missing. When `auto`, the next building turn starts the remaining work. This help reply does not. `mark-completed` when the milestones and their final evidence pass. `pause-work` to stop. |
 | `Paused` | `resume-work`. |
 | `Blocked` | Resolve the blocker in `notes` (quote it); then `resume-work`. |
 | `Complete` | `create-guide` if `artifacts/guide-for-users.md` is missing. Otherwise the status is `Complete`. `start-review` for a bug fix or other minor in-scope point. `resume-work` reopens this slug. `create-sibling` for major new work. |

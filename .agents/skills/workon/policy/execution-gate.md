@@ -1,7 +1,6 @@
 # Execution gate
 
-`kind` is `thin` or `full` (**Activity kind**). No product engineering
-before `start-building`.
+`kind` is `thin` or `full` (**Activity kind**). No activity execution, including research, writing, or review work, before `start-building`; planning and review of the plan remain allowed.
 
 On `thin`, `approve-plan` and `conventions-ok` are not required.
 `conventions: pending` does not block. `start-building` runs from

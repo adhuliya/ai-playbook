@@ -65,17 +65,16 @@ wrong.
 Negative: each RD entry met / partial / unmet / untestable; RD vs design vs
 plan vs milestones vs conventions; unclear intent; cheaper design;
 `reinvention` (plan invents what the cited tree already has, or lacks a
-strong-reason DC/DD for bypassing it); resume holes; missing unit or
-integration tests, last-milestone e2e, or `software-interface` fake. Hunt
+strong-reason DC/DD for bypassing it); resume holes; missing activity-appropriate verification; for implementation, missing unit or integration tests, last-milestone e2e, or `software-interface` fake where needed. Hunt
 reuse harder than the parent's planning pass. Positive: testable,
 correctly kinded RD; Design Decisions with real alternatives; MECE
-milestones, named e2e, resume-safe Next Steps, real invariants; clear
+milestones, appropriate final evidence, resume-safe Next Steps, real invariants; clear
 reuse targets.
 
 **`review`** (input: plan packet, `env.md`, test reports; MAY Read the
 scoped changed paths). Negative: false done, plan vs evidence, missing
 tests, env or setup drift, ignored conventions, resume holes, over- or
-under-scope, claimed completion without e2e, joins with earlier
+under-scope, claimed completion without appropriate final evidence, joins with earlier
 milestones, comments below the `review-comments` level; `reinvention` and
 `redundant` in the scoped changed code and tests. With `scope: drift`,
 judge whether the activity files still match the drifted repo. Positive:

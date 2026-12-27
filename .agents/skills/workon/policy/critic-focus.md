@@ -1,30 +1,6 @@
 # Critic focus
 
-Assign one `focus` to each critic. Every critic gets the full packet.
-
-## Negative
-
-Milestones share a group when one outcome feeds the next, or they
-implement the same requirement. Never split a related group. Other
-milestones are separate groups.
-
-On review, assign one negative per group in this run's scope.
-
-On `verify-plan`, assign one negative for requirements when entries
-exist. Assign one for design choices when entries exist. That focus
-includes Design Decisions. Assign one per milestone group.
-
-Do not assign one critic per requirement, file, or test.
-
-## Positive
-
-Assign one positive when there are one or two negative focuses. Its
-focus is the whole set.
-
-Assign two positives when there are three or more negative focuses.
-Order the focuses as requirements, design choices, then milestone
-groups. Give the first half, rounded up, to one positive. Give the
-rest to the other. Never assign a third positive.
+Choose an economical set of specialized positive and negative critics for the selected scope, at least one per side. Give each a clear focus; consult the prompter when a consequential allocation is unclear. Keep related joins in scope. Consider complexity, reuse, conventions, modularity, redundancy, resource use, documentation and alignment; for writing or research consider evidence, clarity, audience and claims. Select only relevant lenses. Every critic gets the full packet.
 
 ## Launch
 

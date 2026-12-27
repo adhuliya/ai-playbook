@@ -1,6 +1,6 @@
 # Command map
 
-Printed by `help all`.
+Printed by `help-all`.
 
 | Group | Command | What it does |
 |---|---|---|
@@ -33,7 +33,8 @@ Printed by `help all`.
 | | `traceability-matrix` | Generate a dated requirement, decision, acceptance and test matrix |
 | | `delete-tmp-files` | List activity temporaries; delete on confirm |
 | Session | `user-away` | Say you are leaving; the agent takes permissions early and works to a stopping point |
-| | `help` / `help intro` / `help files` / `help all` / `help <command>` | Next steps / the basic path / the activity folder and its files / this map / explain one command |
+| | `help-next` / `help-intro` / `help-files` / `help-all` / `help-command <command>` | Activity summary and possible commands / basic path / activity files / full map / explain a command |
+| Output | `review-guide` | Create or refresh a guide for reviewing this activity |
 | | `query-work` / `no-query-work` | Read-only session on / off |
 | | `teach-off` / `teach-brief` / `teach-deep` | How much the agent teaches the task's design and code; default `teach-off` |
 | | `grill me` / `grill-me` | Interview open decision branches, one question at a time |

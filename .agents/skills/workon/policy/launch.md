@@ -15,7 +15,7 @@ notes: <path>
 inputs: <paths this role may read>
 ```
 
-Use side, pipeline and focus only for critics and synthesizers as applicable. Give conventions when needed and always to a worker or collator; only those two get notes. Pass explicit write paths and commands where needed. Milestone worker inputs are the milestone's allowed files. Paste evidence or scoped excerpts only when a particular role calls for them. Avoid journal, memory and transcripts.
+Use side, pipeline and focus only for critics and synthesizers as applicable. Give the optional activity worker-guidance path to workers when present. Give conventions when needed and always to a worker or collator; only those two get notes. Pass explicit write paths, commands, and artifact/source inputs for non-command checks where needed. Milestone worker inputs are the milestone's allowed files. Paste evidence or scoped excerpts only when a particular role calls for them. Avoid journal, memory and transcripts.
 
 ## Plan packet
 

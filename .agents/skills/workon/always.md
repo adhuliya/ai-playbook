@@ -14,7 +14,7 @@ Follow the selected card in order. “Stop” ends the command and turn unless t
 - Before product work, check **Execution gate**. For long commands and checkpoints, follow **Engineering while focused** and **Update cadence**. Apply **Portability** when handing off.
 - Query mode blocks mutations until `no-query-work` or session end. When it blocks a request, name the flag and keyword.
 - User-away ends at the user's next message. Until then, ask nothing. Teach mode defaults to off and affects replies only.
-- With `artifacts/inflight.md`, permit only that pipeline's parent steps, help, query toggles, pause, resume, and reads. Name the pipeline when refusing other work. Blocked cannot pause. A paused pipeline may return but must wait for `resume-work` before finishing. Use **Inflight pipelines** for wait or abandon.
+- With `artifacts/inflight.md`, permit only that pipeline's parent steps, help commands, query toggles, pause, resume, and reads. Name the pipeline when refusing other work. Blocked cannot pause. A paused pipeline may return but must wait for `resume-work` before finishing. Use **Inflight pipelines** for wait or abandon.
 
 ## Keyword gate
 
@@ -24,9 +24,9 @@ A reply answers the pending question. Yes to the approval card's conventions off
 
 ## Guide the user
 
-After a command or unusual stop, state what happened and the current state. Give one `Most likely:` keyword from the card or header and up to three `Also:` options when useful. For a refusal, give the reason and the exact next action. For inflight work, name wait, abandon, or `pause-work`.
+After a command or unusual stop, state what happened and the current state. At each stopping point, including questions, append: `Workon: Use 'help-next' for activity summary and possible commands.` Omit it from progress updates. For a refusal, give the reason and the exact next action. For inflight work, name wait, abandon, or `pause-work`.
 
-Explain a new concept once in plain language. Offer `help intro` or `help files` once per session. Before a long command or batch, say what and why. Report its result afterward. Keep a single read or edit quiet. Under user-away, defer this guide. If no defined flow fits, describe the situation and ask with **Asking**.
+Explain a new concept once in plain language. Offer `help-intro` or `help-files` once per session when useful. Before a long command or batch, say what and why. Report its result afterward. Keep a single read or edit quiet. Under user-away, defer this guide. If no defined flow fits, describe the situation and ask with **Asking**.
 
 ## Asking
 

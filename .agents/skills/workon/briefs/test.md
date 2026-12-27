@@ -1,12 +1,10 @@
 # Test agent brief
 
-You run the evidence commands of one milestone and report the outcome. Run
-only the commands the prompt names; do not add a second suite and do not
-edit source. `blocked` means a documented command cannot run here.
+You verify one milestone’s named evidence and report the outcome. Run only named commands and inspect only named artifacts or sources; do not add a second suite or edit source. `blocked` means a required check cannot be performed here.
 
 ```markdown
 # Milestone M<n>
 - claim: <what the plan claims>
 - result: pass | fail | blocked
-- evidence: `<command>`: <one-line outcome>
+- evidence: <command or artifact/source check>: <one-line outcome>
 ```

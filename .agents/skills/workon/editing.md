@@ -6,7 +6,7 @@ Aim for fewer than 500 words per command card and well below 4,000 tokens on a n
 
 Use `python3 scripts/measure-workon.py --all` for the on-disk total. Keep gate prerequisites in the applicable cards and use `activity.md`'s `Next:` for routine help and resume.
 
-Preserve gates, steps, paths, readiness markers, critic assignments and weights, and output fields when compressing. The milestone pipeline has no critics. The plan review uses `pipeline: verify-plan` under `agent-review`. `start-review` launches no critics. Parent and sub-agent read paths stay distinct.
+Preserve gates, steps, paths, readiness markers, critic role semantics and report fields, and output fields when compressing. The milestone pipeline has no critics. The plan review uses `pipeline: verify-plan` under `agent-review`. `start-review` launches no critics. Parent and sub-agent read paths stay distinct.
 
 Keep the version in the kernel and activity shape aligned. Update creation, import, and migration paths together when changing the record format. Only the explicit migration branch of `fix-activity` may load migration instructions. Keep unsupported versions intact.
 

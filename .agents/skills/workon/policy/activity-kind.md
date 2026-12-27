@@ -37,7 +37,7 @@ prompt, and the rest of the grill. Skip the strong-model reminder.
 
 Do not invent entries to fill a template. Write an RD for each stated
 requirement. Write a `DC` only when a choice was made. Keep the test plan
-to checks the user named. The e2e name follows **Test evidence**. One
+to checks the user named. For implementation, the e2e name follows **Test evidence**; other work names suitable final evidence. One
 milestone is enough for one outcome.
 
 `approve-plan` does not run on a thin activity. Follow **Choose**. Prompt

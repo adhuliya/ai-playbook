@@ -12,8 +12,8 @@ Write one entry per event, in the same turn:
 |---|---|
 | `Created` | create, `create-sibling` (in the new activity), `import-activity`, `capture-work` |
 | `Requirements` | `requirements-ok` |
-| `Approved` / `Building` | `approve-plan` / `start-building` |
-| `Milestone` | checkpoint that checks a milestone |
+| `Approved` / `Building` | `approve-plan` / `start-building` (including same-status checkpoint restart) |
+| `Milestone` | checkpoint that checks a milestone, including reviewed planning checkpoints |
 | `Review` | every `RU<n>` cycle close (`apply-review`, the `agent-review` plan pass, `fix-activity` inline) |
 | `Replan` | `replan-work` |
 | `Make-full` | `make-full` |
@@ -27,7 +27,7 @@ No other change writes the journal: notes edits, **Consistency check**,
 refreshing a cycle), `agent-review` (opening a cycle, or recording `open`
 points without closing),
 `add-review-comments`, `remove-review-comments`,
-`create-guide`, `detailed-design`, `delete-tmp-files`, `workon-list`, details, `help`.
+`create-guide`, `detailed-design`, `delete-tmp-files`, `workon-list`, details, help commands, `review-guide`.
 
 An entry is `## <Event>: <short title> (<from> → <to>)`; omit the arrow when
 the status is unchanged. Then at most three bullets: what happened, IDs /
