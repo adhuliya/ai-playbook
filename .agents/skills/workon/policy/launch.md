@@ -1,6 +1,6 @@
 # Launch
 
-Use a general-purpose sub-agent with the parent's model. Launch independent jobs together in the background. Keep writes disjoint. After local work ends, yield. One optional host check may wait for each assigned ready marker without reading the body. Do not poll or run a watcher agent. A worker may use foreground children one level deep. Give each launch a unique name and log start and stop in `artifacts/sub-agents-log.txt`. Truncate that log only on the first launch and show the user its `tail -f` command once.
+For each role, choose the least costly available agent capable of the job, including iterative tool and investigation work, without sacrificing quality. Honor explicit user agent or model choices and host restrictions; work inline when delegation is not useful or permitted. Apply the same choice to worker children. Launch independent jobs together in the background. Keep writes disjoint. After local work ends, yield. One optional host check may wait for each assigned ready marker without reading the body. Do not poll or run a watcher agent. A worker may use foreground children one level deep. Give each launch a unique name and log start and stop in `artifacts/sub-agents-log.txt`. Truncate that log only on the first launch and show the user its `tail -f` command once.
 
 ## Prompt shape
 
