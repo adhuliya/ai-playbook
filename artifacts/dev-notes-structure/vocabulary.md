@@ -4,5 +4,5 @@
 |------|-------------|
 | | |
 
-Build or refresh this table with the `build-vocabulary` skill. Terms may be phrases.
+Build or refresh this table with the `dev-vocab` skill. Terms may be phrases.
 Put meaning, also-called, and not-confused-with detail in **Description**.

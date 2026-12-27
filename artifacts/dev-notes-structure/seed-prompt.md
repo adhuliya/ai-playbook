@@ -9,4 +9,4 @@ to re-create it.
 The finished seed must be **self-contained**: the user can copy this file alone
 into another agent and leave the entire project behind.
 
-Use the `seed-prompt` skill to author or refresh this file.
+Use the `dev-seed` skill to author or refresh this file.

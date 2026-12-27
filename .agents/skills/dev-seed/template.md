@@ -22,6 +22,12 @@ Paste into a fresh empty repo / agent session. Goal: <one sentence — what “d
 <2–4 sentences: product vs tooling, who it is for, what problem it solves.
 Include vision/scope/terms here—do not point at an external definition doc.>
 
+## Distinctive features and enabling core
+
+<Identify what makes the system stand apart, the components, invariants and
+flows enabling those features, and observable examples. State any excluded
+distinctive features.>
+
 ## Stack and constraints
 
 - **Runtime / toolchain:** <languages, versions, OS assumptions if any>

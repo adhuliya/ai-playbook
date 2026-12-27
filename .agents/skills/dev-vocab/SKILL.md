@@ -1,14 +1,14 @@
 ---
-name: build-vocabulary
+name: dev-vocab
 description: >-
   Creates and maintains `.dev-notes/vocabulary.md`, a two-column glossary of
   project terms and phrases so agents speak in domain-specific language. Use
   when the user asks to build, refresh, or update vocabulary, domain language,
-  a term glossary, or invokes build-vocabulary.
+  a term glossary, or invokes dev-vocab.
 disable-model-invocation: true
 ---
 
-# build-vocabulary
+# dev-vocab
 
 Maintain **`.dev-notes/vocabulary.md`** in the **target git repo** (project root).
 Day-to-day **reading and use** is governed by `.agents/rules/dev-main.md`; this skill only

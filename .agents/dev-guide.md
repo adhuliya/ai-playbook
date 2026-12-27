@@ -9,7 +9,7 @@ ai-playbook sync; edit them in the playbook, not in a target repo.
   every `.agents/rules/*.md`. They apply to all work in this repo.
 - **Skills:** each `.agents/skills/<name>/SKILL.md` starts with `name` and
   `description` frontmatter. When a task matches a description, or the user
-  names a skill (e.g. "iloop", "workon"), read that `SKILL.md` and follow it.
+  names a skill (e.g. "dev-review", "workon"), read that `SKILL.md` and follow it.
   Cursor and Codex list these natively; other agents read them on demand.
 - Paths inside a skill (templates, `scripts/`) resolve from that skill's folder.
 - Subagents: `.claude/agents/*.md` (Claude Code, Cursor) and
