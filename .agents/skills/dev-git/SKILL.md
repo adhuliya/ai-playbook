@@ -14,7 +14,7 @@ Apply when the user asks to commit.
 1. **Author:** Current user (repo/global git identity). Never agent as author/co-author.
 2. **Title:** One line, ~50 chars. Prefix 1–3 module tags in `[brackets]` from the diff (e.g. `[build]`, `[clang]`). General area names; no fixed global list.
 3. **Body:** Short paragraph or two (what/why). Target ≤200 words; hard limit 30–250. Cover all changes concisely; bullets when appropriate. Prefer brevity over exhaustive detail.
-4. **Gate:** After staging, list staged files and stop. Commit only on `approve-commit`. Until then: restage per user; no commit.
+4. **Gate (MUST):** After staging, show the staged files and draft message, then stop and ask the user to type `approve-commit`. A request such as “commit these changes” starts this workflow; it does not itself satisfy the gate. Run `git commit` only after the user types `approve-commit` in a subsequent reply to that staged proposal. If staging or the draft changes afterward, show the updated proposal and obtain `approve-commit` again. Until then, do not commit.
 
 ## Session temporary files
 
