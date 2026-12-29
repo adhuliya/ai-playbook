@@ -1,0 +1,11 @@
+# Collate M1
+- result: pass
+- claim: Scaffold repo-root `docs/` with dev-doc formats report+html only; build/preview scripts present; smoke report build succeeds.
+- job: `.dev-notes/activities/seed-draft/artifacts/bg/M1/scaffold.md` — result `done`
+- case: unit scaffold: formats-report-html-only: pass — starters `docs/report.md` + `docs/preview/`; no deck/poster/cheatsheet/docx/latex starters
+- case: unit scaffold: build-scripts-present: pass — `docs/scripts/build.sh` and `docs/scripts/serve-preview.sh` executable; `BUILD.md` names both
+- case: integration docs-scaffold: report-build-smoke: pass — `cd docs && ./scripts/build.sh report` exit 0; `docs/report.pdf` present
+- evidence: `ls docs`: `BUILD.md`, `report.md`, `preview/`, `scripts/`, `report.pdf` present
+- evidence: `cd docs && ./scripts/build.sh report`: exit 0; wrote/kept `docs/report.pdf`
+- joins: none — single job `m1-scaffold-worker`; tree matches CONV1 report+html only
+- next: none

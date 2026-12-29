@@ -1,0 +1,15 @@
+# Job m5-extend-worker
+- result: done
+- changed: `docs/report.md`, `docs/preview/report-browser.md`, `docs/report.pdf`
+- tests: `cd docs && ./scripts/build.sh report`: exit 0; PDF 9 pages (252266 bytes). HTML preview: refreshed `preview/report-browser.md` from `report.md`; in-process serve smoke HTTP 200 on `/preview/index.html`, `/preview/report-browser.md`, `/report.pdf`
+- case: unit draft: mlir-profile-bolt: pass
+- case: unit draft: pass-structure: pass
+- case: unit draft: clang-driver-stages: pass
+- case: unit draft: llvm-mc-mentioned: pass
+- case: unit draft: lto-lld: pass
+- case: unit draft: phase-entry-exit-under-driver: pass
+- case: unit draft: cpu-attrs: pass
+- case: unit draft: elf-tools: pass
+- case: unit draft: spine-sections-present: pass
+- case: e2e docs: report-pdf-and-html: pass
+- notes: Spine H1s kept; added ELF H1 plus H2/H3 under tools/phases/lowering. Growth ~+2 pages (7→9). No children. Pin unchanged. refs.bib untouched.

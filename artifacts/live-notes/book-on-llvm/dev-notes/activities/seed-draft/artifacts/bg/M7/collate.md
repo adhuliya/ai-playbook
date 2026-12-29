@@ -1,0 +1,13 @@
+# Collate M7
+- result: pass
+- evidence: `rg -n "disassembles it to \`MCInst\` lists" docs/report.md`: exit 0; BOLT paragraph disassembles a linked ELF into MCInst lists
+- evidence: `rg -n "CodeGenPGO|PGOInstrumentationGen" docs/report.md`: exit 0; Clang CodeGen and LLVM IR insertion homes both present
+- evidence: `rg -n "caption: \[" docs/report.md`: exit 0; five captions (pipeline, IR ladder, profile loop, containers, lowering fork); `rg -c "#figure\(" docs/report.md` prints 5
+- evidence: `rg -n "\[Clang AST\]|\[LLVM IR at emit\]|\[LLVM IR just before codegen\]|\[MIR\]|\[MC\]|\[RISC-V assembly\]" docs/report.md`: exit 0; AST, two LLVM IR stages, MIR, MC, and RISC-V assembly present
+- evidence: `rg -n "^fontsize: 8pt$" docs/report.md`: exit 0; body font stays 8pt
+- evidence: `rg -n "outset" docs/style-overrides.typ`: no match (exit 1); inline-code box has no vertical outset
+- evidence: `rg -n "^# Day-to-day tools$|^# Core mental model and phase map$|^# LLVM IR overview$|^# Lowering and RISCV$|^# Try from the CLI$|^# Revision " docs/report.md`: exit 0; spine headings present
+- evidence: `git diff -- docs/ir-pass-manager.md`: exit 0; empty diff
+- evidence: `cd docs && ./scripts/build.sh report`: exit 0; wrote docs/report.pdf
+- joins: none
+- next: none
