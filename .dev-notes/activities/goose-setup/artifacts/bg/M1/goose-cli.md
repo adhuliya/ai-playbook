@@ -1,0 +1,11 @@
+# Job m1-goose-cli
+- result: done
+- changed: `.dev-notes/activities/goose-setup/artifacts/bg/M1/goose-cli.md`; `.dev-notes/activities/goose-setup/artifacts/bg/M1/goose-cli/evidence.md`; Homebrew keg `block-goose-cli` 1.63.0 on this Mac
+- tests: `command -v goose`: `/opt/homebrew/bin/goose`
+- tests: `goose --version`: `1.63.0`
+- tests: Desktop install check: not installed. `brew list --cask` is `basictex` and `ngrok`. No `Goose.app` in `/Applications` or `~/Applications`
+- case: none. This job installs the Goose CLI. Milestone cases `unit model gate: size under ceiling` and `integration runtime: pinned context` belong to the Ollama gate job
+- notes: Pre-install PATH had no `goose`. `command -v goose` exited 1. Homebrew had no keg for `block-goose-cli`, `goose`, or `goose-lang`. Formula `block-goose-cli` conflicts with `goose` and `goose-lang` because both install a `goose` binary. No collision. Did not uninstall anything
+- notes: Installed with `brew install block-goose-cli`. Bottle `block-goose-cli` 1.63.0. Cellar `/opt/homebrew/Cellar/block-goose-cli/1.63.0`. `/opt/homebrew/bin/goose` links to that keg
+- notes: Did not install Goose Desktop. Did not configure a provider. Did not pull models. Did not change Ollama. Did not write under `tools/goose-setup/`. Did not edit activity records
+- notes: Evidence file: `.dev-notes/activities/goose-setup/artifacts/bg/M1/goose-cli/evidence.md`

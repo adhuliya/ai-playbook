@@ -1,0 +1,4 @@
+# REF2: SandVault 2 upstream README
+
+- source: https://github.com/webcoyote/sandvault
+- establishes: upstream docs confirm `brew install sandvault` installs `sv` and `sv2`; setup uses `sv2 host install`; `--write-scope=project` limits writes to the current repository without changing read access; repeatable `--write-dir` options add writable directories inside the profile workspace; `sv2` refuses to start outside that workspace. Custom policies control sandbox read/network/device rules, and can grant access to an outside path only when its OS permissions also allow it. `sv2 host uninstall` and `brew uninstall sandvault` are documented cleanup paths. On this Mac, `sv2 0.12.0` lists Goose as a custom agent and the registered wrapper connects Goose to llama.cpp. The default policy reads broadly outside other homes, `/Volumes`, and protected keychains, and allows network access.

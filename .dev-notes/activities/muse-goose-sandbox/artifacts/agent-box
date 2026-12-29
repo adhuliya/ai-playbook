@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+# usage: agent-box codex --full-auto
+# usage: agent-box goose session
+
+set -euo pipefail
+
+WORKDIR="$(pwd -P)"
+
+exec sandbox-exec -D WORKDIR="$WORKDIR" -D HOME="$HOME" -p '
+(version 1)
+(allow default)
+
+;; 1. Block reading sensitive secrets across $HOME
+(deny file-read*
+  (subpath (string-append (param "HOME") "/.ssh"))
+  (subpath (string-append (param "HOME") "/.aws"))
+  (subpath (string-append (param "HOME") "/.gnupg"))
+  (subpath (string-append (param "HOME") "/Library/Keychains")))
+
+;; 2. Deny ALL writes everywhere by default
+(deny file-write*)
+
+;; 3. Re-allow writes ONLY to current working directory, /tmp, and agent state
+(allow file-write*
+  (subpath (param "WORKDIR"))
+  (subpath "/tmp")
+  (subpath "/private/tmp")
+  (subpath "/var/folders")
+  (subpath "/private/var/folders")
+  (subpath (string-append (param "HOME") "/.codex"))
+  (subpath (string-append (param "HOME") "/.claude"))
+  (subpath (string-append (param "HOME") "/.config/goose")))
+' "$@"

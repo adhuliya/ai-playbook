@@ -1,0 +1,42 @@
+# References
+
+- REF1: Ollama context length
+  - source: https://docs.ollama.com/context-length
+  - kept: context-only
+  - learned: Default context is 256k at 48 GiB VRAM or more, and 32k from 24 to 48 GiB. Agents should use at least 64000 tokens. This Mac must pin the context and confirm it with `ollama ps`.
+- REF2: Ollama local FAQ
+  - source: https://docs.ollama.com/faq
+  - kept: context-only
+  - learned: On the macOS app, set environment variables with `launchctl setenv` and restart Ollama. A quantized KV cache needs Flash Attention. `q8_0` uses about half the `f16` cache memory.
+- REF3: Goose install docs
+  - source: https://goose-docs.ai/docs/getting-started/installation/
+  - kept: context-only
+  - learned: The CLI can be installed with `brew install block-goose-cli` or the official download script. Desktop is a separate install.
+- REF4: gemma4:26b library page
+  - source: https://ollama.com/library/gemma4:26b
+  - kept: context-only
+  - learned: The library lists `gemma4:26b` at about 16-19 GB on disk, with a 256K context and tool use. That size is not a loaded measurement on this Mac.
+- REF5: Goose built-in web-search skill
+  - source: https://goose-docs.ai/docs/guides/context-engineering/using-skills/
+  - kept: context-only
+  - learned: Goose documents a built-in `web-search` skill. It searches with DuckDuckGo and no API key, and it can also use Tavily or SearXNG. The DuckDuckGo path needs `uvx`. Skills use the built-in Skills platform, which the docs say is enabled by default. `goose skills list` lists available skills.
+- REF6: Goose CLI commands
+  - source: https://goose-docs.ai/docs/guides/goose-cli-commands/
+  - kept: context-only
+  - learned: Daily CLI commands include `goose configure`, `goose session`, `goose session --resume`, `goose run -t`, `goose info`, `goose info -v`, and `goose skills list`. `goose run --no-session` runs without storing a session. `--provider` and `--model` override the provider for one run.
+- REF7: Goose config files
+  - source: https://goose-docs.ai/docs/guides/config-files/
+  - kept: context-only
+  - learned: On macOS the main config is `~/.config/goose/config.yaml`. Provider settings use `active_provider` and `providers`. `goose configure` and `goose info -v` are the CLI ways to change and check settings. Environment variables override the config file. Provider keys do not belong in `config.yaml`.
+- REF8: Goose environment variables
+  - source: https://goose-docs.ai/docs/guides/environment-variables/
+  - kept: context-only
+  - learned: `GOOSE_PROVIDER` and `GOOSE_MODEL` select the provider and model. `GOOSE_INPUT_LIMIT` maps to Ollama `num_ctx`. `GOOSE_CONTEXT_LIMIT` overrides the model context limit. `GOOSE_MODE` is `auto`, `approve`, or `smart_approve`.
+- REF9: Goose Ollama provider
+  - source: https://goose-docs.ai/docs/getting-started/providers/
+  - kept: context-only
+  - learned: Configure Ollama with `goose configure`, then Configure Providers, then Ollama. If no host is given, Goose uses `localhost:11434`. Locally installed models appear in the model list. Goose needs a model that supports tool calling.
+- REF10: Goose hints
+  - source: https://goose-docs.ai/docs/guides/context-engineering/using-goosehints/
+  - kept: context-only
+  - learned: Global hints live in `~/.config/goose/.goosehints`. Local hints live in a project `.goosehints`. Hints need the Developer extension. Keep hints short, because they use context tokens.
