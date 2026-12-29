@@ -1,5 +1,5 @@
 ---
-name: journal
+name: dev-journal
 description: >-
   Append a one-line entry to the project-global .dev-notes/journal.md for a major
   change. No dates/times. Use only when the user explicitly asks to journal or
