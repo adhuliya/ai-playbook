@@ -180,7 +180,7 @@ endfunction
 function! s:RunAgent(mode, prompt) abort
   let runner = s:Runner()
   if !filereadable(runner)
-    call s:Warn('runner not found: ' . runner . ' (sync configs/vim-agent-run.sh)')
+    call s:Warn('runner not found: ' . runner . ' (sync scripts/vim-agent-run.sh)')
     return ''
   endif
   if !executable(runner) && !filereadable(runner)

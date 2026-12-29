@@ -9,7 +9,7 @@ Classic Vim helpers for Cursor **`agent`** (ask + rewrite with review). Loaded f
 3. Reload: `:source ~/.vimrc` or restart Vim.
 4. Check load: `:echo exists('g:loaded_vim_agent')` → `1`.
 
-Repo copies: `configs/vim-agent.vim`, `configs/vim-agent-run.sh` → `~/.playbook/` via syncmap.
+Repo copies: `configs/vim-agent.vim`, `scripts/vim-agent-run.sh` → `~/.playbook/` via syncmap.
 
 ## Leader
 
@@ -80,5 +80,5 @@ bash ~/.playbook/vim-agent-run.sh ask /tmp/prompt.txt /tmp/out.json
 
 ## More detail
 
-- Implementation: `configs/vim-agent.vim`, `configs/vim-agent-run.sh`
+- Implementation: `configs/vim-agent.vim`, `scripts/vim-agent-run.sh`
 - Activity handoff: `.dev-notes/activities/vim-agent/activity.md`

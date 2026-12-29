@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RUNNER="$ROOT/configs/vim-agent-run.sh"
+RUNNER="$ROOT/scripts/vim-agent-run.sh"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/vim-agent-smoke.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
