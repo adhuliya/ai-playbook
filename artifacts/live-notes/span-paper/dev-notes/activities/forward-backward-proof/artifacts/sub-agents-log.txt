@@ -1,0 +1,23 @@
+Sub-agent fbp-neg-m1-proof: start. Verify fbproof.tex consistency as negative critic.
+Parent: started fbp-neg-requirements (critic negative) — requirements
+Parent: started fbp-neg-design (critic negative) — design choices
+Parent: started fbp-neg-m1-proof (critic negative) — M1 proof consistency
+Parent: started fbp-pos-req-design (critic positive) — requirements and design
+Parent: started fbp-pos-m1 (critic positive) — M1
+Sub-agent fbp-pos-req-design: start. Positive critic on RD1-RD6 and DC/DD choices; reading packet and fbproof.tex to check what to keep.
+Sub-agent fbp-pos-m1: start. Read briefs, packet, conventions, notes, fbproof.tex; judging M1 strengths to keep (positive critic).
+Sub-agent fbp-pos-m1: end. Wrote critic-positive-2.md with 7 Keep items (4 load-bearing, 2 strong... see file); no edits elsewhere.
+Sub-agent fbp-pos-req-design: end. Wrote critic-positive-1.md with 7 Keep items (RD1-RD6, DD1-DD5).
+Sub-agent fbp-neg-design: start. Read briefs, packet, conventions, notes, fbproof.tex, span-facts-excerpt.md; judging DC1-DC10 and DD1-DD5 against fbproof.tex as negative critic.
+Sub-agent fbp-neg-design: choice. Checked sv.tex algo:sv.pta once to confirm a pointee view over an empty d[y] returns the empty view; this decides the main must finding.
+Sub-agent fbp-neg-design: end. Wrote critic-negative-2.md with 1 must (empty pointee view on purged pointer breaks F4/step lemma) and 5 should; no edits elsewhere.
+Sub-agent fbp-neg-requirements: start. Negative critic on RD1-RD6 vs fbproof.tex; reading briefs, packet, conventions, notes, fbproof.tex and the facts excerpt.
+Sub-agent fbp-neg-requirements: check. Grepped main.tex, proof.tex, sv.tex, policy.tex for hook labels and the eq:sv.sound direction; no commands run otherwise.
+Sub-agent fbp-neg-requirements: end. Wrote critic-negative-1.md with 6 must findings, 6 should findings and RD verdicts; no other files edited.
+Sub-agent fbp-neg-m1-proof: read fbproof.tex in full plus sv.tex, policy.tex, theta.tex, proof.tex, main.tex, sty to cross-check labels and notation.
+Sub-agent fbp-neg-m1-proof: end. Wrote critic-negative-3.md with 4 must findings (PTA empty view, LV policy empty pass-through, x=T semantics, PTA value domain) and 6 should findings.
+Parent: started fbp-synthesizer (synthesizer) — reconcile five critics
+Sub-agent fbp-synthesizer: start. Read common and synthesizer briefs, packet, conventions, notes and the five critics; will spot-check fbproof.tex before reconciling.
+Sub-agent fbp-synthesizer: end. Wrote verify-plan/synthesis.md with 15 proposals (9 must) and 6 questions; spot-checked pi_LV list and PTA instance in fbproof.tex and algo:sv.pta in sv.tex. No synth slice files needed.
+Sub-agent fbp-synthesizer: correction: synthesis.md holds 16 proposals (9 must, 7 should) and 6 questions.
+Parent: stopped fbp-synthesizer — synthesis read; all 16 proposals accepted
