@@ -16,7 +16,7 @@
 # ask once per folder (domain or syncmap dir): .dev-notes/ (non-activities)
 # [p]/[t]/[s]kip all/[f]ile-by-file; asset dirs and --machine [y]/[N]/[f].
 # Project dev-guide.md and activities-only .dev-notes/: numbered list — pick
-# indices to take from target; rest playbook → target; s=skip all. Any
+# indices to take from target; rest skipped; p=playbook for all. Any
 # non-activity .dev-notes/ conflict ⇒ one top-level decision for the whole tree
 # (no activities prompt). File-by-file only when the user chooses [f] on a
 # folder prompt. --force ⇒ playbook for the whole folder.
@@ -52,7 +52,7 @@ Flags:
   --ignore-submodules  Skip dev-guide.md under nested .git (no prompts).
   --force           On content conflict, playbook wins without prompting (re-link dest).
                     Otherwise: project dev-guide.md and (activities-only) .dev-notes/
-                    conflicts list indices to take from target (rest pushed; s=skip);
+                    conflicts list indices to take from target (rest skipped; p=playbook);
                     any non-activity .dev-notes/ conflict ⇒ one top-level [p]/[t]/[s]/[f]
                     for the whole .dev-notes/ tree (no separate activities prompt);
                     asset dirs and --machine playbook-only [y/N/f]. [f] opts into
@@ -733,12 +733,25 @@ hardlink_to() {
 }
 
 relink_over() {
-  # keep's inode/content survives; replace is removed then hard-linked to keep
-  local keep="$1" replace="$2" rel_full="$3" err
-  rm -f "$replace"
-  err="$(hardlink_to "$keep" "$replace")" && return 0
-  FAILURES+=("$rel_full ($err)")
-  return 1
+  # Create the replacement before removing the old path, so a failed link
+  # cannot destroy the version the user is trying to resolve.
+  local keep="$1" replace="$2" rel_full="$3" err tmp
+  tmp="$(mktemp "${replace}.sync-playbook.XXXXXXXX")" || {
+    FAILURES+=("$rel_full (could not create temporary file)")
+    return 1
+  }
+  rm -f "$tmp"
+  if ! err="$(hardlink_to "$keep" "$tmp")"; then
+    FAILURES+=("$rel_full ($err)")
+    rm -f "$tmp"
+    return 1
+  fi
+  if ! mv -f "$tmp" "$replace"; then
+    FAILURES+=("$rel_full (could not replace destination)")
+    rm -f "$tmp"
+    return 1
+  fi
+  return 0
 }
 
 folder_policy_get() {
@@ -839,7 +852,7 @@ folder_policy_set_all() {
   done
 }
 
-# Index prompt: numbered items → take listed from target; rest playbook→target; s=skip all.
+# Index prompt: numbered items → take listed from target; leave the rest unresolved.
 # $1 = human label for the prompt; remaining = policy keys (and display names via keys).
 # Display name is the part after the last ":" if present, else the key itself.
 ensure_indexed_pull_policies() {
@@ -864,7 +877,7 @@ ensure_indexed_pull_policies() {
     return 0
   fi
 
-  printf "Conflicts among %s (%d). Enter indices to take from target (rest: playbook → target; s=skip all).\n" \
+  printf "Conflicts among %s (%d). Enter indices to take from target (rest remain unresolved); p=playbook for all.\n" \
     "$kind_label" "$n" >&2
   i=0
   while [[ "$i" -lt "$n" ]]; do
@@ -873,10 +886,14 @@ ensure_indexed_pull_policies() {
     printf "  %d) %s\n" "$((i + 1))" "$display" >&2
     i=$((i + 1))
   done
-  printf "Indices (comma/space, empty=none, all=all, s=skip): " >&2
+  printf "Indices (comma/space, all=all, p=playbook, empty=skip): " >&2
   read_tty ans
 
   case "$ans" in
+    [pP]|[pP][lL][aA][yY][bB][oO][oO][kK])
+      folder_policy_set_all "p" "${keys[@]}"
+      return 0
+      ;;
     [sS]|[sS][kK][iI][pP])
       folder_policy_set_all "s" "${keys[@]}"
       return 0
@@ -887,7 +904,7 @@ ensure_indexed_pull_policies() {
   local flags=()
   i=0
   while [[ "$i" -lt "$n" ]]; do
-    flags+=("p")
+    flags+=("s")
     i=$((i + 1))
   done
   while IFS= read -r idx; do
@@ -1783,6 +1800,7 @@ print_report() {
 
 sync_one_target() {
   local project="$1" target="$2"
+  printf '\n=== project: %s @ %s ===\n' "$project" "$target" >&2
   PROJECT="$project"
   TARGET_ROOT="$target"
   LIVE_NOTES="$PLAYBOOK_ROOT/artifacts/live-notes/$PROJECT/dev-notes"

@@ -1,4 +1,6 @@
 # Personal configs are installed under ~/.playbook and sourced by host configs.
+configs/vim-agent.vim:/Users/anshumandhuliya/.playbook/vim-agent.vim
+scripts/vim-agent-run.sh:/Users/anshumandhuliya/.playbook/vim-agent-run.sh
 configs/vimrc:/Users/anshumandhuliya/.playbook/vimrc:/Users/anshumandhuliya/.vimrc
 configs/zshrc:/Users/anshumandhuliya/.playbook/zshrc:/Users/anshumandhuliya/.zshrc
 configs/tmux.conf:/Users/anshumandhuliya/.playbook/tmux.conf:/Users/anshumandhuliya/.tmux.conf
