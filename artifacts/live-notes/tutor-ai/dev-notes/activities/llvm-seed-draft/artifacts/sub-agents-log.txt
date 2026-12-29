@@ -1,0 +1,11 @@
+Parent: started m8-report (worker) — Clang target selection and --precompile in the seed report
+Sub-agent m8-report: replacing the one-line Clang RISC-V fragment with the driver role split, and adding a two-command --precompile example beside the CPU listing, because RU5 belongs in those two spots only.
+Sub-agent m8-report: running rg and git diff self-checks for the four milestone cases, and not the PDF build.
+Sub-agent m8-report: four self-checks passed. Target role split and --precompile example are in learning/llvm/docs/report.md. Pass-manager prose and the spine headings are unchanged.
+Worker: m8-report — done
+Parent: stopped m8-report — done
+Parent: started m8-collator (collator) — join M8 and run evidence
+Sub-agent m8-collator: running the named rg checks, git diff, report build, and preview probe, because the M8 verdict needs those outcomes.
+Sub-agent m8-collator: rg hits, empty pass-manager diff, report PDF exit 0, and preview HTTP 200 all succeeded. Job m8-report is done, so the milestone verdict is pass.
+Collator: m8-collator — pass
+Parent: stopped m8-collator — pass

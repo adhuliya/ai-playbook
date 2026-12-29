@@ -1,0 +1,12 @@
+# Job m7-report
+- result: done
+- changed: learning/llvm/docs/report.md
+- tests: `rg` on `learning/llvm/docs/report.md` plus `git diff -- learning/llvm/docs/ir-pass-manager.md`: font stays `fontsize: 8pt`; five figure captions; BOLT names a linked-ELF disassembly into `MCInst`; `CodeGenPGO` and `PGOInstrumentationGen` both present; excerpt labels Clang AST, LLVM IR at emit, LLVM IR just before codegen, MIR, MC, RISC-V assembly; original spine headings present; pass-manager diff empty
+- case: bolt-mc-from-elf: pass
+- case: profile-two-homes: pass
+- case: quick-reference-diagrams: pass
+- case: ir-ladder-excerpts: pass
+- case: font-stays-8pt: pass
+- case: spine-sections-present: pass
+- case: pass-manager-prose-untouched: pass
+- notes: Host `clang` (Apple clang 21) dumped the AST and the unoptimized IR shape. It has no riscv64 target, and `llc` is not on PATH. Emit IR keeps that shape and adds pin `signext` from `check_int` in `clang/test/Driver/riscv64-toolchain.c`. The `-O2` rung is `llvm.abs`, which that clang emitted and which `InstCombineSelect` forms on the pin. MIR and assembly follow `abs32` / RV64I in `llvm/test/CodeGen/RISCV/iabs.ll` (`sraiw`, `xor`, `subw`). MC lines follow `MCInst::dump_pretty` with primary names `x10` / `x11`; opcode numbers are omitted. A seed-only Typst compile to `/tmp` succeeded. Full `learning/llvm/docs/scripts/build.sh report` was not run. `learning/llvm/docs/report.md` and `learning/llvm/docs/ir-pass-manager.md` are untracked, so `git diff` is empty; this worker did not write the pass-manager file.

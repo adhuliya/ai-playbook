@@ -1,0 +1,12 @@
+# Collate M2
+- result: pass
+- claim: Research packs for tools, phases/model, IR, and lowering/RISCV exist under activity artifacts with candidate path+symbol anchors.
+- job: `.dev-notes/activities/seed-draft/artifacts/bg/M2/tools.md` — result `done`
+- job: `.dev-notes/activities/seed-draft/artifacts/bg/M2/phases.md` — result `done`
+- job: `.dev-notes/activities/seed-draft/artifacts/bg/M2/ir.md` — result `done`
+- job: `.dev-notes/activities/seed-draft/artifacts/bg/M2/lowering.md` — result `done`
+- case: unit research: packs-cover-spine: pass — four packs present; each has anchors heading with path+symbol candidates
+- evidence: `ls …/artifacts/research-{tools,phases,ir,lowering-riscv}.md`: all four files present
+- evidence: `rg '^## .*[Aa]nchor' …/research-*.md`: tools `## Candidate citation anchors`; phases `## Phase entry / exit anchors`; ir `## Candidate anchors (sparse)`; lowering `## Candidate anchors (sparse)`
+- joins: none — MECE packs (tools / phases-model / IR / lowering-RISCV); no interface mismatch; IR defers lowering to sibling; lowering omits TableGen deep dive per DC01
+- next: none
