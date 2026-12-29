@@ -1,0 +1,11 @@
+# table-layout-proof
+- result: pass
+- pdf: `.dev-notes/activities/dev-doc-skill/artifacts/bg/M9/verify/table-layout-proof.pdf`
+- size: 39741
+- pages: 1 (A4)
+- extract: `table-layout-proof.layout.txt` (`pdftotext -layout`)
+- theme: `templates/style-overrides.typ` via `pandoc-before.typ` + `pandoc-page.typ`
+- tokens: long C-like ids present with ZWSP break + line wrap (`riscv_platform_init_early_boot_stage`, `plic_claim_complete_hart0_helper`, `very_long_c_identifier_token_over_twenty`, `netdev_register_queue_napi_poll_callback`, `kernel_entry_trampoline_riscv64`)
+- short cells stay compact: `path_join`, `ok`, `Short`
+- columns: Markdown pipe table + Typst `#table(columns: (auto, 1.2fr, 2fr), …)`
+- note: PDF binary embeds ZWSP as UTF-16BE; layout extract shows in-cell wrap, no page spill

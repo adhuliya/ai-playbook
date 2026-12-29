@@ -1,0 +1,14 @@
+# Job m9-verify
+- result: done
+- changed: `.agents/skills/dev-doc/scripts/verify.sh`; `.agents/skills/dev-doc/sample/*` binaries via regenerate; `.dev-notes/activities/dev-doc-skill/artifacts/bg/M9/verify/`
+- tests: `cd .agents/skills/dev-doc && ./scripts/verify.sh m9`: VERIFY OK; `./scripts/verify.sh all`: VERIFY OK
+- case: outline-hierarchy: pass
+- case: ascii-headings: pass
+- case: table-header-style: pass
+- case: inline-code-no-y-outset: pass
+- case: report-fontsize-8pt: pass
+- case: table-column-wrap: pass
+- case: skill-lean-notes: pass
+- case: sample-regenerate: pass
+- case: table-layout-proof: pass
+- notes: polled ~135s until m9-theme + m9-skill-docs landings; m9 asserts reject navy-bold header + `outset: (y:`; proof PDF evidence `artifacts/bg/M9/verify/table-layout-proof-evidence.md`

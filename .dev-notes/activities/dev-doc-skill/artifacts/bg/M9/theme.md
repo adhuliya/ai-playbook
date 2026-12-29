@@ -1,0 +1,11 @@
+# Job m9-theme
+- result: done
+- changed: `.agents/skills/dev-doc/templates/style-overrides.typ`, `.agents/skills/dev-doc/templates/theme/tokens.typ`, `.agents/skills/dev-doc/templates/report.md` (compile also synced `sample/report.md` + `sample/report.pdf`)
+- tests: `rg` static asserts on style-overrides/report.md/tokens: pass; `./scripts/compile.sh report`: pass
+- case: inline-code-no-y-outset: pass
+- case: table-header-style: pass
+- case: report-fontsize-8pt: pass
+- case: table-column-wrap: pass
+- case: ascii-headings: pass
+- case: outline-hierarchy: pass
+- notes: sample/report.md not same inode as templates/report.md; compile.sh copies template → sample. Table wrap via cell/raw `sym.zws` on 20+ char tokens; headers use ink bold + surface fill (not navy). Deck `deck-text-size` unchanged at 20pt. Authoring knob for custom column fractions documented in `style-overrides.typ` comment.
