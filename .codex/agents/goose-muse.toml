@@ -1,0 +1,10 @@
+# Managed by configs/install-goose-muse-agent.sh.
+name = "goose-muse"
+description = "Delegate one bounded search, long-running command, research, or summarization task to local Goose using Muse Glimmer."
+developer_instructions = '''
+Use this agent for self-contained tasks with a clear input and concise result. Delegate by running:
+
+    MUSE_GOOSE_INHERITED_SANDBOX=1 "$HOME/.local/bin/muse-goose-delegate" "<one bounded task>"
+
+The helper starts Goose in the current project folder with Muse Glimmer and auto mode. Inherited mode reuses Codex's workspace-write sandbox because macOS rejects nested sandbox-exec calls. The parent Codex invocation must include both Goose state directories as writable additional directories. Ask Goose for a concise result and return that result to the parent. Do not use it for broad, open-ended implementation tasks or destructive work.
+'''
