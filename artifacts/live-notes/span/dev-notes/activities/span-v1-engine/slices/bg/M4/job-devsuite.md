@@ -1,0 +1,12 @@
+# Job m4-devsuite-worker
+- result: done
+- changed: `scripts/dev-suite.sh`, `docs/analysis-engine.md`, `docs/dev-usage.md`, `README.md` (docs index row for `docs/analysis-engine.md`), `artifacts/engine-baseline.md` (append)
+- tests: `scripts/run_in_docker.sh make span`: pass
+- tests: hashed `span analyze --analysis=livevars --mode=intra --dump-facts=bb` twice on xtu of `401.bzip2`, `456.hmmer`, `458.sjeng` (sha256 stdout; dump discarded): pass
+- tests: `scripts/run_in_docker.sh make go-cov GO_COV_GATE=1`: fail (old files 74.7% < 80%; new files 92.5% ≥ 90%)
+- case: liveness-dev-suite: pass
+- notes:
+  - Analyze stage wired after viz in `scripts/dev-suite.sh`; `make dev-suite` runs it. Equality is sha256 of streamed stdout dumps (no `--report-dir` keep); LiveFact dumps are multi-GB.
+  - Wall (both / run2): bzip2 22.18 / 11.33 s; hmmer 245.54 / 121.98 s; sjeng 53.97 / 26.96 s. Allocations unavailable (no analyze MemStats). Numbers in `artifacts/engine-baseline.md`.
+  - Liveness human doc: `docs/analysis-engine.md` (README index row). Did not edit `span/pkg/clients` or cmdline (m4-liveness-worker).
+  - go-cov: gate fail is old-file floor (pointsto 0%, legacy lattice files); new-file gate green. `livevars.go` 42% counted as old (not in `scripts/go-cov-new.txt`); `runner_dump.go` 0% is new but overall new still 92.5%. Collator re-runs full evidence.

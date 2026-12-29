@@ -1,0 +1,30 @@
+probe value pass-start round=0 pass=1 contexts=0
+probe value shared=7915 funcs=121 calls=759
+probe value t=12 enters=200 contexts=28 news=200 hits=245 max_slots=2 heap_mb=183 diff_avg=25 diff_max=289 hot=420478988 hot_n=52
+probe value t=26 enters=400 contexts=30 news=400 hits=260 max_slots=3 heap_mb=209 diff_avg=33 diff_max=647 hot=420478988 hot_n=132
+probe value t=29 enters=600 contexts=30 news=600 hits=277 max_slots=3 heap_mb=191 diff_avg=30 diff_max=647 hot=402653226 hot_n=212
+probe value t=29 enters=800 contexts=105 news=800 hits=286 max_slots=61 heap_mb=192 diff_avg=33 diff_max=879 hot=402653226 hot_n=232
+probe value t=30 enters=1000 contexts=109 news=1000 hits=290 max_slots=65 heap_mb=216 diff_avg=31 diff_max=879 hot=402653241 hot_n=337
+probe value t=30 enters=1200 contexts=112 news=1200 hits=295 max_slots=68 heap_mb=240 diff_avg=29 diff_max=879 hot=402653241 hot_n=535
+probe value t=30 enters=1400 contexts=117 news=1400 hits=301 max_slots=70 heap_mb=268 diff_avg=28 diff_max=879 hot=402653241 hot_n=730
+probe value t=30 enters=1600 contexts=117 news=1600 hits=307 max_slots=70 heap_mb=168 diff_avg=27 diff_max=879 hot=402653241 hot_n=915
+probe value t=35 enters=1800 contexts=120 news=1800 hits=329 max_slots=70 heap_mb=243 diff_avg=30 diff_max=991 hot=402653241 hot_n=1024
+probe value t=39 enters=2000 contexts=120 news=2000 hits=356 max_slots=70 heap_mb=444 diff_avg=31 diff_max=1027 hot=402653241 hot_n=1150
+probe value t=44 enters=2200 contexts=119 news=2200 hits=381 max_slots=70 heap_mb=392 diff_avg=31 diff_max=1050 hot=402653241 hot_n=1277
+probe value t=48 enters=2400 contexts=119 news=2400 hits=403 max_slots=70 heap_mb=443 diff_avg=33 diff_max=1069 hot=402653241 hot_n=1407
+probe value t=52 enters=2600 contexts=120 news=2600 hits=425 max_slots=70 heap_mb=450 diff_avg=36 diff_max=1116 hot=402653241 hot_n=1533
+probe value t=57 enters=2800 contexts=125 news=2800 hits=684 max_slots=70 heap_mb=307 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1537
+probe value t=63 enters=3000 contexts=125 news=3000 hits=700 max_slots=70 heap_mb=318 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1537
+probe value t=64 enters=3200 contexts=125 news=3200 hits=716 max_slots=70 heap_mb=423 diff_avg=38 diff_max=1189 hot=402653241 hot_n=1537
+probe value t=74 enters=3400 contexts=124 news=3400 hits=983 max_slots=70 heap_mb=336 diff_avg=40 diff_max=1189 hot=402653241 hot_n=1540
+probe value t=89 enters=3600 contexts=124 news=3600 hits=1000 max_slots=70 heap_mb=517 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1540
+probe value t=92 enters=3800 contexts=124 news=3800 hits=1016 max_slots=70 heap_mb=556 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1540
+probe value t=101 enters=4000 contexts=127 news=4000 hits=1270 max_slots=70 heap_mb=488 diff_avg=40 diff_max=1189 hot=402653241 hot_n=1543
+probe value t=115 enters=4200 contexts=127 news=4200 hits=1296 max_slots=70 heap_mb=452 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1543
+probe value t=121 enters=4400 contexts=127 news=4400 hits=1313 max_slots=70 heap_mb=407 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1543
+probe value t=126 enters=4600 contexts=126 news=4600 hits=1468 max_slots=70 heap_mb=510 diff_avg=40 diff_max=1189 hot=402653241 hot_n=1546
+probe value t=142 enters=4800 contexts=126 news=4800 hits=1597 max_slots=70 heap_mb=437 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1546
+probe value t=150 enters=5000 contexts=126 news=5000 hits=1614 max_slots=70 heap_mb=472 diff_avg=39 diff_max=1189 hot=402653241 hot_n=1546
+probe value t=153 enters=5200 contexts=130 news=5200 hits=1659 max_slots=70 heap_mb=347 diff_avg=40 diff_max=1189 hot=402653241 hot_n=1549
+probe value t=169 enters=5400 contexts=128 news=5400 hits=1894 max_slots=70 heap_mb=315 diff_avg=40 diff_max=1189 hot=402653241 hot_n=1549
+probe value t=179 enters=5600 contexts=128 news=5600 hits=1909 max_slots=70 heap_mb=524 diff_avg=40 diff_max=1189 hot=402653241 hot_n=1549

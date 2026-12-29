@@ -1,0 +1,14 @@
+# Job m4-liveness-worker
+- result: done
+- changed: `span/pkg/clients/livevars.go`, `span/pkg/clients/livevars_test.go`, `span/pkg/clients/registry.go`, `span/pkg/analysis/runner_dump.go`, `span/pkg/cmdline/analyze.go`, `scripts/go-cov-new.txt`, `span/test/analyze/livevars_intra.analyze.c`, `span/test/analyze/livevars_branch.analyze.c`, `span/test/analyze/livevars_programs.analyze.c`
+- tests: `scripts/run_in_docker.sh bash -lc 'cd span && go test ./pkg/clients/ ./pkg/analysis/ ./pkg/cmdline/ -count=1'`: pass
+- tests: `scripts/run_in_docker.sh bash -lc 'make span && cd span/test && python3 run-tests.py --filter "botbot_smoke|livevars_|pointsto_intra|waveA_inter"'`: pass
+- case: intra-liveness: pass
+- case: liveness-programs: pass
+- case: liveness-dev-suite: skip (owned by m4-devsuite-worker)
+- notes:
+  - LiveVars Spec[LiveFact] over `lattice.BitSet`; dense `LiveIndex` per function; `liveVarsRunner` binds TU into Spec for Boundary.
+  - Field/array uses base (and index); escaped locals via Toolkit shared + sound stub `HavocSharedEntities` / `UnknownResult`.
+  - Boundary marks `ReturnCell` live so lowered `ret := o` keeps return operands live.
+  - `span analyze` intra uses Spec Runner for botbot and livevars (`WriteRunnerFactDump`); pointsto stays on IntraPAN; inter still uses `NewAnalysis` (livevars Analysis adapter for waveA IPA).
+  - Did not rewrite runner/toolkit/call_protocol/lattice; appended `runner_dump.go` to `scripts/go-cov-new.txt`.

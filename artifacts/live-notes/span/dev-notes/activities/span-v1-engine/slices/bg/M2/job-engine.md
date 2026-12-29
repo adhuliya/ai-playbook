@@ -1,0 +1,22 @@
+# Job m2-engine-worker
+- result: done
+- changed: `span/pkg/analysis/spec.go`, `span/pkg/analysis/runner.go`, `span/pkg/analysis/tb_fact.go`, `span/pkg/analysis/runner_test.go`, `span/pkg/analysis/value_path_bench_test.go`, `span/pkg/analysis/span.go`, `span/pkg/analysis/lerners.go`, `span/pkg/analysis/cascading.go`, `.dev-notes/activities/span-v1-engine/artifacts/engine-baseline.md` (append value-path section)
+- tests: `scripts/run_in_docker.sh bash -lc 'cd span && go test ./pkg/analysis/...'`: pass
+- case: spec-capabilities: pass (owned)
+- case: compound-product-spec: pass (owned)
+- case: botbot-two-successor: pass (owned; OD25 repro on IntraPAN + Spec runner fix)
+- case: edge-fact-pair: pass (owned)
+- case: fixed-point-idempotent: pass (owned)
+- case: deterministic-facts: pass (owned)
+- case: widening-terminates: pass (owned)
+- case: graph-only-body-skipped: pass (owned)
+- case: backward-fixed-point: pass (owned)
+- case: insn-fact-on-demand: pass (owned)
+- case: engine-spir-boundary: skip (owned by m2-botbot-worker)
+- case: botbot lit / `botbot_smoke` extend: skip (owned by m2-botbot-worker)
+- notes:
+  - Spec[F] + optional caps (`EdgeTransfer`, `Widener`, `BlockTransfer`, `FrameOps`, `StmtViewer`, `StmtGraph`, `Rewrite`) via `FindCaps`; non-generic `Runner` from `NewRunner[F]`.
+  - IntraPAN / old `Analysis` left working for livevars/pointsto; OD25 assert at `analyze.go` ~447 still on that path — Spec/botbot must not use IntraPAN for two-successor.
+  - `run_ipa.go`, `callstrings.go` untouched (already compile); `span.go` / `lerners.go` / `cascading.go` gained Spec aliases only (DC11).
+  - Value path: concrete facts + Spec[F] API; see `engine-baseline.md` Value-path spike.
+  - CONV8: no tracked deletes; graph-only skip via `ErrNoInsnList`.

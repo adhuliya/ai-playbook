@@ -1,0 +1,4 @@
+probe value shared=7915 funcs=121
+probe value enters=500 contexts=500 hits=163 misses=500 heap_mb=241 far_len_sum=50890 far_len_max=1061 maps=16200
+probe value enters=1000 contexts=560 hits=768 misses=560 heap_mb=214 far_len_sum=53698 far_len_max=1061 maps=18616
+probe value enters=1500 contexts=560 hits=1447 misses=560 heap_mb=265 far_len_sum=53698 far_len_max=1061 maps=18616

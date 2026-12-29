@@ -1,0 +1,13 @@
+# Job m4-dump-worker
+- result: done
+- changed: `span/pkg/analysis/spec_value_dump.go`, `span/pkg/analysis/spec_value_dump_test.go`, `scripts/go-cov-new.txt`
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... ./pkg/clients/..."`: first run exit 1; nil `*TB` String panic in a hand-built key. After the nil-pointer skip, exit 0; analysis, lattice, and clients ok. `TestSpecValueFactDump` is in that package run.
+- notes: cmdline dump function is `WriteSpecValueFactDump`. Result type is `SpecValueTUResult`.
+- notes: `EraseSpecValueContexts` copies `RunSpecValueContexts` results and hides the fact type.
+- notes: each context key is `VC(entry=<fact> exit=<fact>)`. A side that is not part of the key prints `-`.
+- notes: key text uses `String` when the fact has it. A fact with no `String` method uses a form with no pointer address and with map keys sorted.
+- notes: two equal forward runs and two equal backward runs printed the same `## function` key lines.
+- notes: dump prints `mode: inter`, the analysis name, the value-context key, and the Spec block-fact lines.
+- notes: call-string dump still prints `CS(`. Intra dump still prints `mode: intra`.
+- notes: `valuectx-programs` was not run. This job does not own that case.
+- notes: did not edit `spec_value.go`, `spec_inter_dump.go`, clients, cmdline, lit tests, or docs. Did not add or commit.

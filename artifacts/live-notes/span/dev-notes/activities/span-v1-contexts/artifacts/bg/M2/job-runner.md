@@ -1,0 +1,17 @@
+# Job m2-runner-worker
+- result: done
+- changed: `span/pkg/analysis/spec_inter.go`, `span/pkg/analysis/spec_inter_test.go`, `scripts/go-cov-new.txt`
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/..."`: exit 0; `pkg/analysis` and `pkg/analysis/lattice` ok
+- case: spec-inter-direct-call: pass
+- notes:
+  - Pre-fix run failed to build. `RunSpecInterTU` was absent. Expected.
+  - Post-fix run of the named case passed. Evidence command then exited 0.
+  - `RunSpecInterTU` is a context-insensitive Spec inter run. A direct call with a body enters the callee. Forward sequence: `BuildCalleeEntryForward`, run the callee, `ReturnSitesFromResult`, `ProtocolForward`. Backward sequence: `BuildCalleeExitBackward`, run the callee, `ProtocolBackward`.
+  - The handoff does not use the return cell. Intra return lowering in `runner.go` is unchanged.
+  - An indirect call, and a callee with no body, use `SoundStub`. The engine does not resolve call targets.
+  - No call-string keys, value-context keys, or CLI flags. Intra CLI path unchanged. Legacy IPA files untouched.
+  - `ContextInsensitiveRun` stays the protocol test driver. It applies a stored summary and does not enter the callee at the call. The new runner owns that entry.
+  - A recursive call already on the stack uses the stored summary. A cycle that no root reaches is entered from its boundary.
+  - Backward entry Meets the callee boundary when the call result made the exit seed differ from shared caller state. Intra transfer still lowers a return to the return cell, so that cell must be live for the lowered return to keep the return operand live.
+  - Named case seeds Bot on a literal assignment. Callee entry holds the bound formal. Caller exit holds the return copy, keeps the caller private, and does not havoc the untouched global. Those facts were derived by hand.
+  - Did not edit `call_protocol.go`, `call_protocol_test.go`, runner, toolkit, clients, cmdline, or docs. Did not add or commit.

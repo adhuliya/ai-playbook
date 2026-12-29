@@ -1,0 +1,16 @@
+# Job m3-repair-live
+- result: done
+- changed: `span/pkg/clients/livevars.go`, `span/pkg/clients/livevars_test.go`, `span/test/analyze/kcs_programs.analyze.c`, `docs/test-inventory.md`
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... ./pkg/clients/... ./pkg/cmdline/..."`: exit 0; analysis, lattice, clients, and cmdline ok
+- tests: `scripts/run_in_docker.sh make span`: exit 0; `span/bin/span` built
+- tests: `scripts/run_in_docker.sh bash -lc "cd span/test && python3 run-tests.py --filter kcs_programs"`: exit 0; `kcs_programs` PASS
+- tests: `scripts/run_in_docker.sh bash -lc "cd span/test && python3 run-tests.py --filter waveA_inter"`: exit 0; `waveA_inter` PASS
+- case: `kcs-extend-merge`: pass
+- case: `kcs-four-analyses`: pass
+- case: `kcs-programs`: pass
+- notes: a TU bind alone did not name the callee formal. The caller live index omitted that formal, so the used call left `x` dead at left entry.
+- notes: a bound livevars Spec now shares one TU index. `checkKCSLiveVars` uses `NewLiveVarsSpecForTU`, the same Spec the driver already builds. The hand fact stays: left entry keeps `x` live, and one `id` context keeps `p` live.
+- notes: `kcs_programs` now checks that `f:hold` has a non-empty entry live set. `hold` returns its parameter, and `main` uses that result.
+- notes: `docs/test-inventory.md` analyze purpose line now names `waveA_inter` and `kcs_programs`.
+- notes: driver Spec was already `NewLiveVarsSpecForTU`. `analyze.go`, `spec_inter.go`, and `call_protocol.go` were not changed. Intended call exit and sound stub stay. No `--context`. No value contexts.
+- notes: no git add or commit

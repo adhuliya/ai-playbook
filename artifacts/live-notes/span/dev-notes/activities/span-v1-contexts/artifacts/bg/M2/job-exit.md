@@ -1,0 +1,21 @@
+# Job m2-exit-worker
+- result: done
+- changed: `span/pkg/analysis/call_protocol.go`, `span/pkg/analysis/call_protocol_test.go`
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/..."`: exit 0; `pkg/analysis` and `pkg/analysis/lattice` ok
+- case: intended-call-exit-forward: pass
+- case: intended-call-exit-backward: pass
+- notes:
+  - Pre-fix run of `TestIntendedCallExitForward` and `TestIntendedCallExitBackward` failed to build. Helpers were absent. Expected.
+  - Post-fix run of those two tests passed. Evidence command then exited 0.
+  - `TestCallProtocolForward` asserted the return-cell bind. Updated to copy the return operand onto the call result.
+  - `TestCallProtocolBackward` asserted the return cell live. Updated so a live call result makes the return operand live.
+  - Intra `LowerReturn` in `runner.go` is unchanged. The new handoff is only in the protocol helpers.
+  - Formal bind stays in `BuildCalleeEntryForward`. The exit helpers do not rebind formals.
+  - `ProtocolForward` now takes `[]ReturnSite[F]` in place of the merged callee exit. `BuildCalleeExitBackward` now takes the return operands. A nil operand slice reads operands from the callee body.
+  - `ContextInsensitiveRun` now passes return sites and return operands so the existing protocol tests still compile. This is not the inter runner.
+  - Runner call sequence for a direct call with a body: `BuildCalleeEntryForward`, run the callee, `ReturnSitesFromResult`, then `ProtocolForward`. Backward: `BuildCalleeExitBackward`, run the callee, then `ProtocolBackward`.
+  - Helpers the later runner should call: `BuildCalleeEntryForward`, `ReturnOperand`, `FunctionReturns`, `ReturnOperands`, `ReturnSitesFromResult`, `BindReturnResult`, `MeetForwardReturns`, `DropCalleeLocals`, `ProtocolForward`, `BuildCalleeExitBackward`, `ProtocolBackward`, `SoundStub`.
+  - `ProtocolForward` and `ProtocolBackward` call `SoundStub` when `FrameOps` is missing, the callee is nil, or the callee has no body.
+  - Copying the met call result onto the caller fact uses `InjectEntity`. The four Spec clients already implement that hook.
+  - `DropCalleeLocals` drops callee-private variables and the return cell. Shared entities stay.
+  - Did not edit runner, toolkit, clients, cmdline, docs, or scripts. Did not add or commit.

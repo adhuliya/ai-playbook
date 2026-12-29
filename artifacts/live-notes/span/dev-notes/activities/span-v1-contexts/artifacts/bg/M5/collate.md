@@ -1,0 +1,25 @@
+# Collate M5
+- result: fail
+- evidence: `scripts/run_in_docker.sh make test go-cov GO_COV_GATE=1`: exit 0. `make test` green: Go unit packages ok, slang lit 156/156, span lit 1041/1041, e2e 9 pass and 1 expected fail (`multi_file_cross_call`). `make go-cov GO_COV_GATE=1` printed `gate: passed`. New files 90.3%. Old files 88.6%. Case `coverage-target-met` holds on this re-run.
+- evidence: `scripts/run_in_docker.sh make contexts-dev-suite`: exit 2. Case `contexts-dev-suite` fail. Timeout stayed 600. Overall wall 7730.8s. Six method lines FAIL. No accepted deferral.
+  - PASS pairs: `401.bzip2` callstring livevars 538.0s both, interval 32.0s both; `401.bzip2` value livevars 527.7s both, interval 23.7s both. Two dump sha256 values equal on each of those four pairs.
+  - FAIL `401.bzip2` callstring reachingdefs: run1 timeout 600s.
+  - FAIL `401.bzip2` callstring pointsto: run1 timeout 600s.
+  - FAIL `401.bzip2` value reachingdefs: run1 killed at 74.9s. stderr empty.
+  - FAIL `401.bzip2` value pointsto: run1 killed at 61.3s. stderr empty.
+  - FAIL `456.hmmer` callstring livevars, reachingdefs, interval, pointsto: each run1 timeout 600s.
+  - FAIL `456.hmmer` value livevars: run1 timeout 600s.
+  - FAIL `456.hmmer` value reachingdefs: run1 killed at 54.7s. stderr empty.
+  - FAIL `456.hmmer` value interval: run1 timeout 600s.
+  - FAIL `456.hmmer` value pointsto: run1 killed at 46.4s. stderr empty.
+  - FAIL `458.sjeng` callstring livevars: run1 timeout 600s.
+  - FAIL `458.sjeng` callstring reachingdefs, interval, pointsto: each run1 killed. Walls 72.0s, 34.5s, 52.5s. stderr empty.
+  - FAIL `458.sjeng` value livevars: run1 timeout 600s.
+  - FAIL `458.sjeng` value reachingdefs, interval, pointsto: each run1 killed. Walls 71.1s, 47.6s, 93.0s. stderr empty.
+  - Method walls: `401.bzip2` callstring 1770.1s, value 687.6s; `456.hmmer` callstring 2400.5s, value 1301.3s; `458.sjeng` callstring 759.0s, value 811.8s.
+- evidence: `scripts/check_repo_hygiene.sh`: exit 1. `docs/test-inventory.md` does not state `515 test functions in 88 files`. The file still says `492 test functions in 84 files`.
+- evidence: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/cmdline/... -count=1 -v"`: exit 0. `make test` printed `ok` for `pkg/cmdline` and hid the subtest. Verbose re-run: `TestAnalyzeConfig_DefaultsAndFlagOverrides/analyze-context-flag` PASS. Subtest in `span/pkg/cmdline/analyze_test.go` parses `--context=callstring` and `--context=value`, treats a missing or empty `--context` as callstring, and rejects `wide`.
+- evidence: docs check: `docs/analysis-engine.md` and `docs/analysis-quirks.md` describe the shipped inter path for livevars, reachingdefs, interval, and pointsto, including `--context=callstring|value`, default callstring, `--k` 1..4 default 2, and `make contexts-dev-suite`.
+- evidence: `git status --short`: unstaged product paths `Makefile`, `docs/analysis-engine.md`, `docs/analysis-quirks.md`, `docs/dev-usage.md`, `scripts/dev-guide.md`, `span/pkg/analysis/dev-guide.md`, `span/pkg/cmdline/analyze_test.go`, plus untracked `scripts/contexts-dev-suite.sh`. User unstaged `docs/xtu.md` and `misc/notes.txt` stay outside the milestone. No tracked path holds benchmark sources or suite outputs.
+- joins: Flag job result done. Docs job result done. Suite job result partial, so this collate is fail. Write paths do not overlap. Flag owns `span/pkg/cmdline/analyze_test.go`. Docs own the two human docs and `span/pkg/analysis/dev-guide.md`. Suite owns `scripts/contexts-dev-suite.sh`, `Makefile`, `docs/dev-usage.md`, and `scripts/dev-guide.md`. `--context` already lived in `span/pkg/cmdline/analyze.go` from the prior driver change. Flag tests, docs, and the suite script agree: missing `--context` is callstring, call-string runs use `--k=2`, value runs use `--context=value`. Gap: no M5 job owns `docs/test-inventory.md`, and hygiene fails on the Go count.
+- next: Suite job must reach result done and `contexts-dev-suite` must pass at timeout 600. A killed or timed-out run stays fail. Inventory must state the hygiene count `515 test functions in 88 files`. Do not raise the suite timeout.

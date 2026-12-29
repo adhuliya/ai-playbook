@@ -1,0 +1,20 @@
+# Job m4-value-worker
+- result: done
+- changed: `span/pkg/analysis/spec_value.go`, `span/pkg/analysis/spec_value_test.go`, `scripts/go-cov-new.txt`
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... -run 'TestValueCtx|TestSpecValue|TestValueContext' -count=1"` before the fix: build failed, value-context entry absent
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... -run 'TestValueCtx|TestSpecValue|TestValueContext' -count=1 -v"` after the fix: `valuectx-key`, `valuectx-reuse`, and `valuectx-scc` PASS
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... ./pkg/clients/..."`: exit 0; analysis, lattice, and clients ok
+- case: `valuectx-key`: pass
+- case: `valuectx-reuse`: pass
+- case: `valuectx-scc`: pass
+- notes: value-context entry is `RunSpecValueContexts`; collapsed view is `RunSpecValueTU`
+- notes: call-string path stays the default inter method on `RunSpecInterTU` and `RunSpecInterContexts`
+- notes: forward key is the callee entry fact after the prologue; backward key is the exit seed; `ValueContext` can hold both facts and compares them with Spec Equal
+- notes: equal keys share one callee analysis and are reused at later call sites; the outer loop reanalyzes until the fixed point
+- notes: call stack holds the active function; a callee already on that stack uses the recursion summary and does not open a new precise context
+- notes: SCC case: escaped local of recursive `rec` is a summary local; a later write of Top leaves a private copy at Bot; a private local takes the later strong write and becomes Top
+- notes: a self-call exit would drop caller locals because caller and callee share entity ids; the value run restores those private values from the fact before the call and keeps the call result
+- notes: direct call with a body uses the intended call exit; indirect calls and callees with no body use the sound stub
+- notes: call-exit application is copied in the value run; `spec_inter.go` was left unchanged because the call-string helpers sit on that runner state
+- notes: `valuectx-four-analyses` and `valuectx-programs` were not run; those cases belong to later jobs
+- notes: did not edit clients, cmdline, lit tests, `callstrings.go`, `run_ipa.go`, or docs; did not add `--context`; did not add or commit

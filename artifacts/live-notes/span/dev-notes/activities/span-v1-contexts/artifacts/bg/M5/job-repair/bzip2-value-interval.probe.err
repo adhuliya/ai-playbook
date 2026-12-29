@@ -1,0 +1,19 @@
+probe value enters=2000 contexts=221 stack=7
+probe value enters=4000 contexts=253 stack=6
+probe value enters=6000 contexts=485 stack=10
+probe value enters=8000 contexts=530 stack=7
+probe value enters=10000 contexts=530 stack=4
+probe value round=1 enters=11113 contexts=560
+probe value enters=12000 contexts=560 stack=7
+probe value enters=14000 contexts=560 stack=7
+probe value enters=16000 contexts=560 stack=8
+probe value enters=18000 contexts=560 stack=8
+probe value enters=20000 contexts=560 stack=8
+probe value enters=22000 contexts=560 stack=11
+probe value round=2 enters=22226 contexts=560
+probe value enters=24000 contexts=560 stack=9
+probe value enters=26000 contexts=560 stack=6
+probe value enters=28000 contexts=560 stack=9
+probe value enters=30000 contexts=560 stack=8
+probe value enters=32000 contexts=560 stack=8
+probe value done rounds=3 enters=33339 contexts=560

@@ -1,0 +1,15 @@
+# Job m3-clients-worker
+- result: partial
+- changed: `span/pkg/clients/livevars_test.go`, `span/pkg/clients/reachingdefs_test.go`, `span/pkg/clients/interval_test.go`, `span/pkg/clients/pointsto_test.go`
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... ./pkg/clients/..."` before the fact assertions: exit 0; analysis, lattice, and clients ok
+- tests: `scripts/run_in_docker.sh bash -lc "cd span && go test ./pkg/analysis/... ./pkg/clients/..."` after the fact assertions: exit 1; `TestKCSFourAnalyses/kcs-four-analyses` fails in livevars
+- case: `kcs-four-analyses`: fail
+- notes: reaching definitions, interval, and points-to checks run before the livevars check and do not fail; each of those runs also matches a second run
+- notes: livevars hand fact is that the used call keeps the callee argument live at the caller entry; the run leaves that entry with no live names
+- notes: the same callee analyzed alone with a TU-bound spec does mark that argument live; the inter call-string run does not
+- notes: `NewLiveVarsSpec` leaves the TU unbound, so the root live index holds only parameters and the return cell; a callee seed keeps the caller index, and the callee argument is not in that index
+- notes: a diagnostic with the TU-bound livevars spec still left the callee block facts empty, so the missing live fact is not only the unbound constructor
+- notes: production client files, analysis files, the driver, lit tests, and docs were not edited
+- notes: `kcs-extend-merge` and `kcs-programs` were not marked as this job's pass
+- notes: value contexts and CLI flags were not added
+- notes: no git add or commit
