@@ -1,0 +1,43 @@
+# Notes by user
+
+- Improve `dev-parent` for specific development and maintenance use cases while keeping it modular.
+- Consider parent repair/migration for new versions, first-child onboarding, on-demand branch setup, child build/rebase/commit/push/review/follow-up, and final parent integration.
+- Suggest useful missing cases and command names or natural-language entry points; grill unresolved decisions.
+- Clarification: focus on (1) unambiguous child selection, (2) largely automatable feature branch setup and merging, and (3) coordinating branches when an aggregate contains exclusive parents and project repos.
+- For work started at an aggregate, use the aggregate's `.dev-notes/` even when only one child is involved.
+- A parent's feature branch may need a durable record of the branches it is working with across three or more repositories.
+- Child references should be convenient natural phrases, with a canonical path/role resolution shown before actions; challenge ambiguous verbs such as “pull.”
+- Consider common branch prefixes or suffixes so related repository branches are easy to recognize.
+- The child-reference convention should work even when the agent does not invoke `dev-parent`; root `AGENTS.md` is a candidate always-on location.
+- The aggregate should own workon activity notes even for single-descendant work; this conflicts with current `dev-workon` routing and may require updating that skill.
+- Align `dev-workon`: aggregate-owned activity notes remain the default for work started at the aggregate; it can suggest considering the exclusive parent without redirecting.
+- Keep vanilla root `AGENTS.md` minimal. Seed parent-specific global guidance on first parent initialization, with a place for parent-local customizations; preserve existing content.
+- Seed the parent guidance once, then leave it owner-maintained. Preserve the one or two vanilla guidance lines and state that owners should retain them for context.
+- Use a common branch prefix or work identifier to make related branches easy to recognize.
+- Explore `.gitmodules` as a source of module topology, while the coordination record explicitly lists participating top-level and nested repos and their feature branches.
+- The coordination record may include feature name/short description, participant modules and submodules, and timestamped additions/removals. Each participant's purpose is optional and can be blank at first.
+- The record's contents can be verified or applied to `.gitmodules` to start or modify the workspace; add scaffolding if it helps maintain this reliably.
+- Store one workset file per aggregate parent feature branch under `.dev-notes/branches/`; make the current checkout branch clear in the filename and record the exact branch/worktree inside. `dev-workon` can refer to the relevant file.
+- Keep feature participation additions/removals distinct from permanent workspace membership additions/removals; only the latter change `.gitmodules`/gitlinks.
+- `dev-workon` should record the current branch of the activity home and refer to the branch workset for the participating repos' branches.
+- Applying a reviewed workset can be one explicit step for the full safe change set, with per-repo outcomes reported if part of it fails.
+- Completion can preflight/preview bottom-up branch merges and gitlink updates, then apply the reviewed safe set in one explicit step and stop on conflicts.
+- A child commit must be published or completed through its child integration workflow before a parent gitlink points to it.
+- Keep PR/MR creation, review feedback, and follow-up fixes in each repo's existing workflow; dev-parent coordinates branch and gitlink dependencies.
+- Use the same full `work/<id>/<topic>` branch name in participating repos where possible; record exceptions per repo.
+- Always ask before using the shared default branch naming scheme; users may supply per-repo names to follow project conventions.
+- Preflight should detect branches that already exist in participating repos before creating or switching anything.
+- If a requested branch exists, show its local/remote state and ask whether to reuse or choose another name; stop on dirty or divergent state.
+- Modules outside the participant set remain on their default/baseline branches or commits; do not create branches or move their gitlinks.
+- Each repo's new feature branch base comes from that repo's branch/commit being branched off. For a submodule, record its exact parent-pinned commit and preferably its default branch it follows.
+- By convention, each parent repo's `.gitmodules` names the default branch followed by each direct submodule. A submodule's current checkout may differ from that default.
+- For a missing default-branch declaration, detect the remote default and ask the user to confirm it; if detection fails, ask the user to name the branch.
+- A clean submodule may be on its parent-pinned commit instead of the declared default; branch setup can switch to the confirmed default after preview, while dirty/divergent state must stop.
+- Query-only work can stay on main. Other work, including a resumed activity or a sibling, should use a fresh feature branch/workset to set up modules as needed and keep parent main clean.
+- Keep branch creation out of the workon lifecycle: for resumed or sibling non-query work, workon tells the user to use `dev-parent` to create the fresh feature branch/workset.
+- Workon guidance may refer to a matching `.dev-notes/branches/` file if present, but workon must work without a workset; do not add a workset field to activity records.
+- Use one staged `start-feature` flow: draft workset, resolve participants and branches, preview, then apply after confirmation.
+- When a nested repo participates, include each ancestor parent through the aggregate as a gitlink-only participant where needed.
+- On activity resume, seed a new workset from prior participants/purposes as a draft, then revalidate; create fresh branch mappings.
+- A sibling activity starts a fresh workset with an empty participant list.
+- Removing a participant after setup is only a timestamped workset change; leave its branch, checkout, and gitlink as-is unless a separate change is requested.

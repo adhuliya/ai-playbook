@@ -1,0 +1,9 @@
+# Design map
+
+The feature spans four boundaries. Root `AGENTS.md` supplies a short, always-on rule for resolving natural child references to a canonical path and role; parent initialization adds owner-maintained context without replacing existing guidance. `dev-parent` owns marker validation, parent kind and membership, submodule defaults, and all branch coordination. Its thin `SKILL.md` routes to command cards, with reusable checks and detailed procedures loaded on demand.
+
+In an aggregate parent, one Markdown workset under `.dev-notes/branches/` represents that aggregate feature branch. It stores the exact aggregate checkout/worktree identity, feature summary, participants by aggregate-relative path and role, each repo's branch/base and observed checkout/gitlink, and membership history. A staged command drafts and validates intent before an explicit apply. Git remains the source of observed branch, commit, worktree, `.gitmodules`, and gitlink state. Repository-local branches and bottom-up gitlink integration stay independent at every layer. Resuming uses the existing prior branch; replacement is allowed only after confirmed merge and deletion.
+
+`dev-workon` owns activity placement and lifecycle only. It keeps activity records independent of worksets and remains usable in ordinary repositories. Only in a validated aggregate parent may it mention optional workset context or route branch coordination to `dev-parent`; it does not discover workset filenames or operate on branches.
+
+The invariants are: parent membership comes from `.gitmodules`; child paths stay under `modules/<name>`; aggregates contain exclusive-parent children; parent pointers identify commits rather than child branches; user confirmation precedes multi-repo mutation; and unselected or unsafe repositories remain untouched.

@@ -29,6 +29,8 @@ Resolve the current Git root before looking for, creating, listing, importing, o
 5. In the vanilla playbook (root `playbook/AGENTS.md` and `playbook/.dev-notes/` exist, but `playbook/parent/PARENT.md` does not), use `playbook/.dev-notes/activities/`.
 6. Otherwise use root `.dev-notes/activities/`.
 
+Only validated aggregate-parent commands may load `policy/parent-branch-context.md`; other layouts do not assume branch worksets or `dev-parent`.
+
 After selecting the home, apply the normal activity version gate to `activity.md`. All other paths and artifact rules are relative to that activity directory. When replanning broadens a child activity across projects, leave the original activity in place, recommend a new aggregate activity, and recommend deleting the original only after the new one is up; never move or rewrite it automatically.
 
 ## Version gate

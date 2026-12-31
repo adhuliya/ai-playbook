@@ -54,8 +54,12 @@ mkdir -p "$EXCLUSIVE/.dev-notes" "$EXCLUSIVE/modules" "$EXCLUSIVE/playbook/paren
 write_manifest "$EXCLUSIVE" exclusive 1
 git -C "$EXCLUSIVE" add .gitignore playbook/parent/PARENT.md .dev-notes modules
 git -C "$EXCLUSIVE" commit -qm 'initialize exclusive parent'
-git -C "$EXCLUSIVE" -c protocol.file.allow=always submodule add "$PROJECT" modules/project >/dev/null
-python3 "$CHECKER" --root "$EXCLUSIVE" | grep -q 'OK: parent layout is valid' || fail 'exclusive parent check'
+git -C "$EXCLUSIVE" -c protocol.file.allow=always submodule add --name project "$PROJECT" modules/project >/dev/null
+PROJECT_BRANCH="$(git -C "$PROJECT" branch --show-current)"
+git -C "$EXCLUSIVE" config -f .gitmodules submodule.project.branch "$PROJECT_BRANCH"
+exclusive_status=0
+exclusive_check="$(python3 "$CHECKER" --root "$EXCLUSIVE" 2>&1)" || exclusive_status=$?
+[[ "$exclusive_status" -eq 0 && "$exclusive_check" == *'OK: parent layout is valid'* ]] || { printf '%s\n' "$exclusive_check"; fail 'exclusive parent check'; }
 git -C "$EXCLUSIVE" submodule status | grep -q 'modules/project' || fail 'exclusive project child missing'
 git -C "$EXCLUSIVE" add .gitmodules modules/project
 git -C "$EXCLUSIVE" commit -qm 'add project child'
@@ -69,12 +73,38 @@ mkdir -p "$AGGREGATE/.dev-notes" "$AGGREGATE/modules" "$AGGREGATE/playbook/paren
 write_manifest "$AGGREGATE" aggregate 1
 git -C "$AGGREGATE" add .gitignore playbook/parent/PARENT.md .dev-notes modules
 git -C "$AGGREGATE" commit -qm 'initialize aggregate parent'
-git -C "$AGGREGATE" -c protocol.file.allow=always submodule add "$EXCLUSIVE" modules/exclusive >/dev/null
+git -C "$AGGREGATE" -c protocol.file.allow=always submodule add --name exclusive "$EXCLUSIVE" modules/exclusive >/dev/null
+EXCLUSIVE_BRANCH="$(git -C "$EXCLUSIVE" branch --show-current)"
+git -C "$AGGREGATE" config -f .gitmodules submodule.exclusive.branch "$EXCLUSIVE_BRANCH"
 git -C "$AGGREGATE" -c protocol.file.allow=always submodule update --init --recursive >/dev/null
-python3 "$CHECKER" --root "$AGGREGATE" | grep -q 'OK: parent layout is valid' || fail 'aggregate parent check'
+aggregate_status=0
+aggregate_check="$(python3 "$CHECKER" --root "$AGGREGATE" 2>&1)" || aggregate_status=$?
+[[ "$aggregate_status" -eq 0 && "$aggregate_check" == *'OK: parent layout is valid'* ]] || { printf '%s\n' "$aggregate_check"; fail 'aggregate parent check'; }
 git -C "$AGGREGATE" submodule status | grep -q 'modules/exclusive' || fail 'aggregate exclusive child missing'
 test -f "$AGGREGATE/modules/exclusive/modules/project/source.txt" || fail 'nested project not reachable'
 pass 'aggregate parent contains exclusive parent and nested project'
+
+EXCLUSIVE_CHILD="$AGGREGATE/modules/exclusive"
+git -C "$EXCLUSIVE_CHILD" config -f .gitmodules --unset-all submodule.project.branch
+set +e
+missing_branch="$(python3 "$CHECKER" --root "$AGGREGATE" 2>&1)"
+missing_branch_status=$?
+set -e
+[[ "$missing_branch_status" -ne 0 ]] || fail 'missing nested child branch declaration was accepted'
+[[ "$missing_branch" == *'expected exactly one submodule.project.branch declaration; found 0'* ]] || \
+  fail 'missing nested child branch declaration was not reported'
+git -C "$EXCLUSIVE_CHILD" config -f .gitmodules submodule.project.branch "$PROJECT_BRANCH"
+
+git -C "$EXCLUSIVE_CHILD" config -f .gitmodules submodule.project.branch 'bad..branch'
+set +e
+invalid_branch="$(python3 "$CHECKER" --root "$AGGREGATE" 2>&1)"
+invalid_branch_status=$?
+set -e
+[[ "$invalid_branch_status" -ne 0 ]] || fail 'invalid nested child branch declaration was accepted'
+[[ "$invalid_branch" == *"invalid submodule.project.branch declaration: 'bad..branch'"* ]] || \
+  fail 'invalid nested child branch declaration was not reported'
+git -C "$EXCLUSIVE_CHILD" config -f .gitmodules submodule.project.branch "$PROJECT_BRANCH"
+pass 'nested parent checks require valid child default branches'
 
 child_status_before="$(git -C "$AGGREGATE/modules/exclusive" status --porcelain)"
 write_manifest "$AGGREGATE" aggregate 2

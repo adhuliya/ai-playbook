@@ -49,25 +49,87 @@ def parent_kind(path: Path) -> tuple[str | None, str | None]:
     return kind, None
 
 
-def child_paths(root: Path) -> tuple[list[str], str | None]:
+def child_entries(root: Path) -> tuple[list[tuple[str, str, list[str]]], str | None]:
     config = root / ".gitmodules"
     if not config.exists():
         return [], None
+
+    def rows(suffix: str) -> tuple[dict[str, list[str]], str | None]:
+        result = subprocess.run(
+            ["git", "config", "--file", str(config), "--get-regexp", rf"^submodule\..*\.{suffix}$"],
+            text=True, capture_output=True,
+        )
+        if result.returncode == 1 and not result.stdout.strip():
+            return {}, None
+        if result.returncode:
+            return {}, result.stderr.strip() or f"could not read .gitmodules {suffix} rows"
+        values: dict[str, list[str]] = {}
+        for line in result.stdout.splitlines():
+            pieces = line.split(None, 1)
+            if len(pieces) != 2 or not pieces[0].startswith("submodule.") or not pieces[0].endswith(f".{suffix}"):
+                return {}, f"malformed .gitmodules {suffix} row: {line}"
+            name = pieces[0][len("submodule."):-len(f".{suffix}")]
+            values.setdefault(name, []).append(pieces[1])
+        return values, None
+
+    paths, error = rows("path")
+    if error:
+        return [], error
+    branches, error = rows("branch")
+    if error:
+        return [], error
+    entries: list[tuple[str, str, list[str]]] = []
+    for name, values in paths.items():
+        if len(values) != 1:
+            return [], f"expected exactly one submodule.{name}.path declaration; found {len(values)}"
+        entries.append((name, values[0], branches.get(name, [])))
+    for name in branches.keys() - paths.keys():
+        return [], f"submodule {name!r} declares a branch without a path"
+    return entries, None
+
+
+def valid_branch(root: Path, branch: str) -> bool:
+    if not branch or branch == ".":
+        return False
     result = subprocess.run(
-        ["git", "config", "--file", str(config), "--get-regexp", r"^submodule\..*\.path$"],
-        text=True, capture_output=True,
+        ["git", "check-ref-format", "--branch", branch],
+        cwd=root, text=True, capture_output=True,
     )
-    if result.returncode == 1 and not result.stdout.strip():
-        return [], None
-    if result.returncode:
-        return [], result.stderr.strip() or "could not read .gitmodules"
-    paths = []
-    for line in result.stdout.splitlines():
-        pieces = line.split(None, 1)
-        if len(pieces) != 2:
-            return [], f"malformed .gitmodules path row: {line}"
-        paths.append(pieces[1])
-    return paths, None
+    return result.returncode == 0
+
+
+def inspect_children(root: Path, kind: str, errors: list[str], warnings: list[str]) -> None:
+    entries, error = child_entries(root)
+    if error:
+        errors.append(error)
+        return
+    seen_paths: set[str] = set()
+    for name, value, declared_branches in entries:
+        rel = PurePosixPath(value)
+        if len(rel.parts) != 2 or rel.parts[0] != "modules" or rel.is_absolute() or ".." in rel.parts:
+            errors.append(f"child path must be modules/<name>: {value}")
+            continue
+        if value in seen_paths:
+            errors.append(f"duplicate child path: {value}")
+            continue
+        seen_paths.add(value)
+        if len(declared_branches) != 1:
+            errors.append(f"expected exactly one submodule.{name}.branch declaration; found {len(declared_branches)}")
+        elif not valid_branch(root, declared_branches[0]):
+            errors.append(f"invalid submodule.{name}.branch declaration: {declared_branches[0]!r}")
+
+        child = root / value
+        if not child.is_dir() or git_root(child) != child.resolve():
+            warnings.append(f"uninitialized child: {value}")
+            continue
+        if kind == "aggregate":
+            child_kind, child_error = parent_kind(child)
+            if child_error:
+                errors.append(f"aggregate child {value}: {child_error}")
+            elif child_kind != "exclusive":
+                errors.append(f"aggregate child {value} has kind {child_kind!r}; expected 'exclusive'")
+            else:
+                inspect_children(child, child_kind, errors, warnings)
 
 
 def main() -> int:
@@ -94,33 +156,12 @@ def main() -> int:
         if not (root / name).is_dir():
             errors.append(f"missing required directory {name}/")
 
-    paths, error = child_paths(root)
-    if error:
-        errors.append(error)
-    seen: set[str] = set()
-    for value in paths:
-        rel = PurePosixPath(value)
-        if len(rel.parts) != 2 or rel.parts[0] != "modules" or rel.is_absolute() or ".." in rel.parts:
-            errors.append(f"child path must be modules/<name>: {value}")
-            continue
-        if value in seen:
-            errors.append(f"duplicate child path: {value}")
-            continue
-        seen.add(value)
-        child = root / value
-        if not child.is_dir() or git_root(child) != child.resolve():
-            warnings.append(f"uninitialized child: {value}")
-            continue
-        if kind == "aggregate":
-            child_kind, child_error = parent_kind(child)
-            if child_error:
-                errors.append(f"aggregate child {value}: {child_error}")
-            elif child_kind != "exclusive":
-                errors.append(f"aggregate child {value} has kind {child_kind!r}; expected 'exclusive'")
+    inspect_children(root, kind, errors, warnings)
 
     print(f"Parent: {root} ({kind}, dev-parent v{VERSION})")
-    if paths:
-        print(f"Children: {len(paths)} (.gitmodules)")
+    entries, _ = child_entries(root)
+    if entries:
+        print(f"Children: {len(entries)} (.gitmodules)")
     else:
         print("Children: none (.gitmodules)")
     for warning in warnings:

@@ -7,7 +7,7 @@ description: Create and manage exclusive or aggregate parent repositories and th
 
 Use the current Git repository root as the parent root. Parent workspaces are clones, forks, or branches of the playbook; this skill creates the parent-specific layer and manages its children. Do not add parent files to a project child repository.
 
-This is the sole skill for parent and child management: parent markers, child membership, lifecycle commands, validation, and repair. Other skills may select an activity home from a valid parent layout, but must not duplicate these commands or repair flows.
+This is the sole skill for parent and child management: parent markers, child membership, feature worksets, branch coordination, validation, and repair. Other skills may select an activity home from a valid parent layout, but must not duplicate these commands or repair flows.
 
 ## Parent marker and version gate
 
@@ -26,7 +26,7 @@ A branch's ordinary Git history determines which `.gitmodules` entries and submo
 
 ## Commands
 
-Read only the selected command card:
+Read only the selected command card and its named `Reads:` files:
 
 - `init-parent` — [`commands/init-parent.md`](commands/init-parent.md)
 - `add-child` — [`commands/add-child.md`](commands/add-child.md)
@@ -35,5 +35,9 @@ Read only the selected command card:
 - `list-children` — [`commands/list-children.md`](commands/list-children.md)
 - `check-parent` — [`commands/check-parent.md`](commands/check-parent.md)
 - `fix-parent` — [`commands/fix-parent.md`](commands/fix-parent.md)
+- `start-feature` — [`commands/start-feature.md`](commands/start-feature.md)
+- `verify-feature` — [`commands/verify-feature.md`](commands/verify-feature.md)
+- `update-membership` — [`commands/update-membership.md`](commands/update-membership.md)
+- `integrate-feature` — [`commands/integrate-feature.md`](commands/integrate-feature.md)
 
 `fix-parent` is never automatic. It writes only in the current parent. Inspect child repositories read-only and offer a separate child-scoped repair when needed.
