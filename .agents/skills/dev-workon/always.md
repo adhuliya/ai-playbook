@@ -14,7 +14,7 @@ Follow the selected card in order. “Stop” ends the command and turn unless t
 - Before product work, check **Execution gate**. For long commands and checkpoints, follow **Engineering while focused** and **Update cadence**. Apply **Portability** when handing off.
 - Query mode blocks mutations until `no-query-work` or session end. When it blocks a request, name the flag and keyword.
 - User-away ends at the user's next message. Until then, ask nothing. Teach mode defaults to off and affects replies only.
-- With `artifacts/inflight.md`, permit only that pipeline's parent steps, help commands, query toggles, pause, resume, and reads. Name the pipeline when refusing other work. Blocked cannot pause. A paused pipeline may return but must wait for `resume-work` before finishing. Use **Inflight pipelines** for wait or abandon.
+- With `artifacts/inflight.md`, permit only that pipeline's parent steps, help commands, query toggles, `god-speed`, pause, resume, and reads. Name the pipeline when refusing other work. Blocked cannot pause. A paused pipeline may return but must wait for `resume-work` before finishing. Use **Inflight pipelines** for wait or abandon.
 
 ## Keyword gate
 
@@ -30,7 +30,7 @@ Explain a new concept once in plain language. Offer `help-intro` or `help-files`
 
 ## Asking
 
-Explore first. Ask for an unknown fact in plain chat with a proposed default. For choices use the harness's structured question tool, or lettered options in chat.
+Explore first. Ask for an unknown fact in plain chat with a proposed default. Use numbered choices, including in structured question tools.
 
 - Give 2–4 options. Put the recommendation first and label it `(Recommended)`. State unclear consequences. Offer free text without an “Other” option.
 - Grill one question at a time. Batch independent confirmations. A yes/no/mods gate offers Yes, No, and Modify with the appropriate recommendation.

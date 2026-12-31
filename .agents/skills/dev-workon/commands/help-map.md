@@ -37,5 +37,6 @@ Printed by `help-all`.
 | Output | `review-guide` | Create or refresh a guide for reviewing this activity |
 | | `query-work` / `no-query-work` | Read-only session on / off |
 | | `teach-off` / `teach-brief` / `teach-deep` | How much the agent teaches the task's design and code; default `teach-off` |
-| | `grill me` / `grill-me` | Interview open decision branches, one question at a time |
+| | `grill me` / `grill-me` | Interview open branches, one question at a time |
+| | `god-speed` | Decide independently for this cycle; preserve gates |
 | | `auto-continue` / `ask-continue` | After a milestone, start the next one, or wait for `continue` |

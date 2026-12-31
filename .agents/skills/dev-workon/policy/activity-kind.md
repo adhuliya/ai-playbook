@@ -31,9 +31,8 @@ the repo assessment.
 
 Write the same files as a full activity, except lazy `reviews/RU<n>.md`,
 `artifacts/guide-for-users.md`, and `artifacts/detailed-design.md`. Write
-them in one pass from the request. Keep each record short and real. Ask
-only a branch you cannot resolve. Skip the project-fit prompt, the intake
-prompt, and the rest of the grill. Skip the strong-model reminder.
+them in one pass after intake. Keep records short and real. Skip the
+project-fit prompt and strong-model reminder; follow **Grill**.
 
 Do not invent entries to fill a template. Write an RD for each stated
 requirement. Write a `DC` only when a choice was made. Keep the test plan

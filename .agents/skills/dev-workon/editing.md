@@ -11,3 +11,5 @@ Preserve gates, steps, paths, readiness markers, critic role semantics and repor
 Keep the version in the kernel and activity shape aligned. Update creation, import, and migration paths together when changing the record format. Only the explicit migration branch of `fix-activity` may load migration instructions. Keep unsupported versions intact.
 
 Before finishing, check referenced paths, dispatch aliases, help, and the instruction load for changed routes.
+
+For protected `.agents` writes in Codex, request an approved permission change or use a custom profile extending `:workspace` with an explicit `.agents` write rule; keep `.git` read-only. [Codex permissions](https://developers.openai.com/codex/permissions) describes beta profiles. Scripts inherit sandbox limits; approved escalation changes permissions.

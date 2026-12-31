@@ -9,7 +9,7 @@ Status: any; read-only; no focused activity needed. On incompatible metadata, sh
   `help-all`, then the **Guide the user** footer.
 - `help-intro`: teach the basic path in ≤ 8 lines, and no other commands.
   1. Describe the work in plain words (e.g. `workon add CSV export`).
-     A clear small request stays a short plan: short files, no grill.
+     Discuss the work before drafting a short plan.
   2. Review the files. A small clear plan: `start-building`. A deeper plan: `approve-plan`, then `yes` if asked, then `start-building`. Requirements: `requirements-ok`. The agent deepens a thin requirements plan before that.
   3. Reply `continue` to keep building.
   4. `mark-completed` closes the work when the tests pass.

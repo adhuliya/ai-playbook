@@ -7,12 +7,11 @@ tightening of the plan, design, or conventions on the same Goal is not
 material. A checkpoint refresh of Goal and Scope so they match RD is not
 material. Do that refresh.
 
-On a material change, prompt the matching choice; do not rewrite scope
-first.
+During initial Planning, update scope directly before the plan gate (`approve-plan` for full, `start-building` for thin). When uncertain, inspect `journal.md` for an Approved or Building event; compaction preserves transitions. An imported activity with unverified history counts as past the gate. After that gate, prompt the matching choice before rewriting scope.
 
 | Status | Keyword |
 |---|---|
-| In flight (`Planning` / `Approved` / `Active` / `Paused`) | `replan-work` (same slug) or `create-sibling` |
+| After the plan gate (`Planning` / `Approved` / `Active` / `Paused`) | `replan-work` (same slug) or `create-sibling` |
 | `Blocked` | `resume-work` before `replan-work`. `create-sibling` keeps the parent `Blocked` |
 | `Complete` | stay-on-slug (minor) or `create-sibling` (major). Never `replan-work` |
 
