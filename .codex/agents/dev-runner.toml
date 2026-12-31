@@ -1,0 +1,5 @@
+name = "dev-runner"
+description = "Runs small and heavy tools and report their status"
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = "Run the specified tools, collects the relevant information and gives a short report back."

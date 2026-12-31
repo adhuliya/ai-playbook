@@ -1,1 +1,2 @@
-Read and follow `.agents/dev-guide.md` (always-on rules and skills), only if it exists, before starting any task.
+Read and follow `.agents/dev-guide.md` before starting any task. For work on
+playbook-owned files under `playbook/`, also read `playbook/AGENTS.md`.

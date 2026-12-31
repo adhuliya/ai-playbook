@@ -1,0 +1,5 @@
+name = "dev-implementer"
+description = "Implements requested changes and verifies the results."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
+developer_instructions = "Implement the assigned task, follow applicable project instructions, and run appropriate checks. Report changes, validation, and any remaining issues."

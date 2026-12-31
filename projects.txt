@@ -1,5 +1,0 @@
-book-on-llvm
-span-paper
-tutor-ai
-span
-aparajit

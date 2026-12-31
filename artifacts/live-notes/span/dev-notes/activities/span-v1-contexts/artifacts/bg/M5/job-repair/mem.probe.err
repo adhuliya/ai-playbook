@@ -1,6 +1,0 @@
-probe value shared=7915 funcs=121 calls=759
-probe value enters=500 contexts=500 hits=270 misses=500 uniq=500 heap_mb=2330 far_len_sum=387318 far_len_max=1102 maps=14104 edges=4912
-probe value enters=1000 contexts=1000 hits=290 misses=1000 uniq=745 heap_mb=2768 far_len_sum=467221 far_len_max=1102 maps=20180 edges=6586
-probe value enters=1500 contexts=1500 hits=304 misses=1500 uniq=782 heap_mb=3390 far_len_sum=483710 far_len_max=1102 maps=24230 edges=7584
-probe value enters=2000 contexts=2000 hits=356 misses=2000 uniq=975 heap_mb=3813 far_len_sum=672343 far_len_max=1102 maps=28986 edges=8666
-probe value enters=2500 contexts=2500 hits=414 misses=2500 uniq=1173 heap_mb=5290 far_len_sum=898963 far_len_max=1145 maps=33994 edges=9834

@@ -50,7 +50,7 @@ Rules:
 | Parent | Path |
 |--------|------|
 | Repo | `.dev-notes/knowledge/` |
-| Learning | `<learning-root>/<slug>/knowledge/` (default `.dev-notes/learning/`; if `.dev-notes/learning/skillup.dir.txt` exists, resolve per [`skillup`](../../skillup/SKILL.md)) |
+| Learning | `<learning-root>/<slug>/knowledge/` (default `.dev-notes/learning/`; if `.dev-notes/learning/skillup.dir.txt` exists, resolve per [`skillup`](../../dev-skillup/SKILL.md)) |
 
 `skillup` and other skills **MAY** keep a `knowledge/` folder. If that folder
 exists, layout and navigation follow this skill; writes follow this skill’s curation guidance.

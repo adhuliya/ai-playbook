@@ -1,5 +1,5 @@
-# Keep playbook source assets trackable even if core.excludesFile
-# ignores agent dirs, .dev-notes/, or AGENTS.md globally.
+# Keep root shared assets and playbook content trackable even if global rules
+# ignore agent directories, AGENTS.md, or .dev-notes/.
 
 !.agents/
 !.agents/**
@@ -10,9 +10,15 @@
 !.codex/**
 !.cursor/
 !.cursor/**
+!PARENT.md
 !.dev-notes/
 !.dev-notes/**
-!dev-guide.md
+!modules/
+!modules/**
+!playbook/
+!playbook/**
+!playbook/.dev-notes/
+!playbook/.dev-notes/**
 
 __pycache__/
 *.pyc
