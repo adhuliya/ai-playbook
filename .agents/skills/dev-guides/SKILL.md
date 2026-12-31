@@ -12,8 +12,14 @@ Create and maintain lean orientation guides for developers and agents. Run from
 the target repository root. The live project is the source of truth; inspect it
 and relevant existing guides before making changes. Do not invent policy.
 
-Place each guide at `dev-guide.md` in the directory it describes, including the
-repository root. Guides are sparse: create one when a meaningful work-entry
+Store guides under the owning root's `.dev-notes/dev-guides/`. Put the root
+guide at `.dev-notes/dev-guides/dev-guide.md`; mirror descendant paths, e.g.
+`src/api/` uses `.dev-notes/dev-guides/src/api/dev-guide.md`. Parent and module
+guide homes can coexist. Use `scripts/find-guides.sh PATH...` from this skill
+to find the nearest applicable guide; it searches ancestor homes to filesystem
+root and prints each guide once with its covered paths. Existing directories
+are searched as directories; other paths are treated as files, including paths
+that do not yet exist. Guides are sparse: create one when a meaningful work-entry
 directory has enough important, specific context to justify it. Otherwise rely
 on the nearest ancestor guide. Skip generated output, caches, empty and trivial
 leaf directories unless a meaningful exception warrants a guide.

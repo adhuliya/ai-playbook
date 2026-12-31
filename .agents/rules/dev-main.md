@@ -38,7 +38,7 @@ Open guides yourself — never invoke `dev-guides` only to read.
 
 **Trigger (MUST):** Before you modify or add files under project path `P`, read the deepest matching `dev-guide.md` for `P` if one exists. Trivial single-file lookup does not require this.
 
-**Find for path `P`:** `<P>/dev-guide.md`, else walk up (`a/b/c` → `a/b` → `a`), else repo-root `dev-guide.md`. Sparse is normal. Do not auto-open root/siblings. Re-open when the subtree changes and needs its guide.
+**Find:** Run `bash <dev-guides-skill-dir>/scripts/find-guides.sh P...` using the available skill directory (user install: `~/.agents/skills/dev-guides`). It prints the nearest guide content per path. Repeat when entering another subtree.
 
 ### Live tree wins
 

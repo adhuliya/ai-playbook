@@ -61,9 +61,8 @@ Ask once if unclear which mode the user wants.
 ## From scratch (extensive read)
 
 1. Read `.dev-notes/definition.md` (terms only as domain speech, not infra dump).
-2. Read repo-root `dev-guide.md`; for each major subtree you investigate, read the
-   **deepest** `dev-guide.md` on the ancestor chain (do not bulk-read every nested
-   guide unless terms point there).
+2. Use the guide lookup in `dev-main.md` for the repository root and each major
+   subtree you investigate; do not bulk-read unrelated guides.
 3. Skim `.dev-notes/knowledge/` if present (headings and term-heavy passages).
 4. Honor **user-named paths** as the only roots when given.
 5. Pull terms from code signals: package/dir names, public APIs, READMEs, prominent

@@ -90,7 +90,7 @@ tutor planning (major change = `replan-learning`).
 - resources: see `knowledge/artifacts/resources/`
 - knowledge: `knowledge/knowledge.md`
 - conventions: `conventions.md` (skill defaults unless customized)
-- project lab: see `# Project Lab` (guides live in the lab repo as `dev-guide.md`)
+- project lab: see `# Project Lab` (guides live under the lab’s `.dev-notes/dev-guides/`)
 - tracks: `doc.md` (topic-doc), `tutor.md` (tutor-me)
 - <docs, courses, related slugs>
 ```
@@ -351,7 +351,7 @@ Learning-relevant orientation. Guides in the lab repo are authoritative for layo
 
 | Path / symbol | Why it matters | → note | Lab guide |
 |---|---|---|---|
-| `lib/Foo.cpp` / `Foo::bar` | <one line> | [concept](../topic/x.md) | `lib/dev-guide.md` |
+| `lib/Foo.cpp` / `Foo::bar` | <one line> | [concept](../topic/x.md) | `.dev-notes/dev-guides/lib/dev-guide.md` |
 
 Tours:
 1. <file:symbol> → <file:symbol> — <what to notice>

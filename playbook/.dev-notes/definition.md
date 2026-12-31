@@ -1,7 +1,7 @@
 # ai-playbook — definition
 
 Vision, scope, and terms for the shared agent and configuration source.
-Repository structure lives in `dev-guide.md` at the repository root.
+Playbook structure lives in `.dev-notes/dev-guides/dev-guide.md`.
 
 ## Vision
 

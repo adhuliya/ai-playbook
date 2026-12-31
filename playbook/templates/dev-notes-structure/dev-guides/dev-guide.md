@@ -1,6 +1,6 @@
 # repository root -- Dev-Guide
 
-Hub seed for a synced project’s repo-root guide (materializes as target `dev-guide.md`).
+Seed for a project’s root guide at `.dev-notes/dev-guides/dev-guide.md`.
 
 ## Notes
 
@@ -11,4 +11,4 @@ Hub seed for a synced project’s repo-root guide (materializes as target `dev-g
 
 | Name | Description |
 |------|-------------|
-| `dev-guide.md` | Repo-root index (this file’s target path after sync) |
+| `.dev-notes/dev-guides/dev-guide.md` | Root orientation guide |

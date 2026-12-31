@@ -3,7 +3,7 @@
 Optional codebase teaching. Bind a real project tree so lessons can navigate
 files/symbols, use learning-relevant `dev-guide.md` files, and optionally patch
 on a lesson branch with an oracle. Durable notes stay under the activity
-`knowledge/`; guides live in the lab repo ([`dev-guides`](../../dev-guides/SKILL.md)).
+`knowledge/`; guides live under the lab’s `.dev-notes/dev-guides/` ([`dev-guides`](../../dev-guides/SKILL.md)).
 
 Natural language: attach / change / detach (no keyword). Full `replan-learning`
 only if goals/foundations change because of the lab.
