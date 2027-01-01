@@ -1,15 +1,17 @@
 # Vim agent cheat sheet
 
-Classic Vim helpers for Cursor **`agent`** (ask + rewrite with review). Loaded from `~/.playbook/vim-agent.vim` when `~/.playbook/vimrc` sources it.
+Classic Vim helpers for Codex, Claude, or Cursor (ask + rewrite with review). Loaded from `~/.playbook/vim/vim-agent.vim` when `~/.playbook/vim/vimrc` sources it.
 
 ## Setup
 
 1. Sync playbook machine configs: `./playbook/scripts/sync-playbook.sh` from repo root.
-2. Ensure **`agent`** is on `PATH` (same concern as GUI Vim vs terminal PATH).
+2. Ensure your selected agent CLI is on `PATH` (same concern as GUI Vim vs terminal PATH).
 3. Reload: `:source ~/.vimrc` or restart Vim.
 4. Check load: `:echo exists('g:loaded_vim_agent')` → `1`.
 
-Repo copies: `playbook/configs/vim-agent.vim`, `playbook/scripts/vim-agent-run.sh` → `~/.playbook/` via syncmap.
+Select `AGENT_PROVIDER=codex`, `claude`, or `cursor`; without it the first available provider is chosen in that order. Set `AGENT_MODEL` only to a model supported by the selected provider.
+
+Repo copies: `playbook/configs/vim/vim-agent.vim`, `playbook/scripts/vim-agent-run.sh` → `~/.playbook/` via syncmap.
 
 ## Leader
 
@@ -56,20 +58,20 @@ Tip: focus **`agent-new`**, edit, then `<leader>ay`. Use `do`/`dp` only if you p
 
 | Variable | Default | Effect |
 |----------|---------|--------|
-| `AGENT_MODEL` | `auto` | Passed to `agent --model` (shared with `~/.playbook/agent.zshrc.sh`) |
+| `AGENT_MODEL` | provider default | Passed as the selected provider’s model (shared with `~/.playbook/zsh/agent.zshrc.sh`) |
 | `AGENT_TIMEOUT` | `180` | Seconds for runner (`timeout` / `gtimeout` when available) |
 
 ## If something fails
 
 - `:messages` — look for lines starting with **`agent:`** (warnings, scope, review hints).
 - **Runner missing:** sync `vim-agent-run.sh` to `~/.playbook/`.
-- **Timeout / empty answer:** run `agent` in a shell with the same flags; increase `AGENT_TIMEOUT`.
+- **Timeout / empty answer:** run the shared runner with the selected provider; increase `AGENT_TIMEOUT`.
 
 ### Quick tests
 
 ```bash
 # From ai-playbook root (mock agent + sync paths)
-./tests/smoke-test-vim-agent.sh
+bash playbook/tests/smoke-test-vim-agent.sh
 ```
 
 ```bash
@@ -80,5 +82,5 @@ bash ~/.playbook/vim-agent-run.sh ask /tmp/prompt.txt /tmp/out.json
 
 ## More detail
 
-- Implementation: `playbook/configs/vim-agent.vim`, `playbook/scripts/vim-agent-run.sh`
+- Implementation: `playbook/configs/vim/vim-agent.vim`, `playbook/scripts/vim-agent-run.sh`
 - Activity handoff: `.dev-notes/activities/vim-agent/activity.md`

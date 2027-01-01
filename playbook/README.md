@@ -25,11 +25,12 @@ maps a playbook path to an absolute destination, with an optional third path for
 a local config file that should source the destination:
 
 ```text
-configs/zshrc:/Users/me/.playbook/zshrc:/Users/me/.zshrc
+configs/zsh:/Users/me/.playbook/zsh
+configs/zsh/zshrc:/Users/me/.playbook/zsh/zshrc:/Users/me/.zshrc
 configs/AGENTS.md:/Users/me/.playbook/AGENTS.md:/Users/me/.codex/AGENTS.md
 ```
 
-Changed destinations are kept unless `--force` is supplied. `--yes` skips
+The selected profile owns `~/.playbook`: changed files are updated and files no longer selected are removed. Profile inputs are validated before cleanup. Changed destinations outside that directory are kept unless `--force` is supplied. `--yes` skips
 conflicts without prompting. Source blocks in shell, Vim, tmux, and plain text
 host files are appended once and updated in place. The global `AGENTS.md` is a
 normal mapped config file.

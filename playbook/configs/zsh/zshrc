@@ -130,5 +130,5 @@ env_list_append() {
 
 
 # Load after bindkey -v so Ctrl-G / Ctrl-O bindings are not reset.
-[[ -f ~/.playbook/agent.zshrc.sh ]] && source ~/.playbook/agent.zshrc.sh
+[[ -f ~/.playbook/zsh/agent.zshrc.sh ]] && source ~/.playbook/zsh/agent.zshrc.sh
 

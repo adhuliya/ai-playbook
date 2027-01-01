@@ -1,18 +1,17 @@
-# ~/.playbook/agent.zshrc.sh - Cursor Agent terminal shortcuts
+# ~/.playbook/agent.zshrc.sh - Agent terminal shortcuts
 #
 # Ctrl-G  agent> on the line → Enter generates a shell command (command only).
 # Ctrl-O  agent> on the line → Enter runs a one-shot ask (no persistent session).
 # Ctrl-C  cancel agent mode and restore any partial command.
 
 [[ -t 0 ]] || return 0
-command -v agent >/dev/null 2>&1 || return 0
 
 typeset -g _AGENT_PREFIX='agent> '
 typeset -gi zsh_agent_prompt_mode=0   # 0=off, 1=command, 2=ask
 typeset -g _agent_context_cmd=''
 typeset -g _agent_buffer_prefix=''
 
-# Model comes from AGENT_MODEL at call time (default: auto). Shared with Vim agent helpers.
+# AGENT_PROVIDER selects codex, claude, or cursor; AGENT_MODEL optionally selects a model.
 
 _agent_trim() {
   local text="$1"
@@ -103,8 +102,8 @@ _agent_show_progress() {
 _agent_run_print() {
   local outfile=$1 timeout=$2
   shift 2
-
-  ( command agent --print --output-format json --trust --model "${AGENT_MODEL:-auto}" "$@" >"$outfile" 2>/dev/null ) &
+  [[ "$1" == --mode ]] && shift 2
+  ( print -r -- "$1" | bash "$HOME/.playbook/agent-request.sh" >"$outfile" ) &
   local pid=$!
   _agent_show_progress "$pid" "Agent working..." "$timeout"
 }
@@ -139,8 +138,7 @@ $question"
 }
 
 _agent_parse_result() {
-  local file=$1
-  python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("result",""), end="")' "$file" 2>/dev/null
+  cat -- "$1"
 }
 
 agent-prompt-cancel() {

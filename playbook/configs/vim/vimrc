@@ -2,6 +2,8 @@
 
 set encoding=utf-8
 set nocompatible
+let g:blamer_enabled = 1
+execute "set packpath^=" . fnameescape(expand("~/.playbook/vim"))
 let mapleader = " "
 let maplocalleader= "-"
 
@@ -170,8 +172,8 @@ nnoremap <F6> :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar><CR>
 """"""""""""""""""""""""""""""""
 "" Cursor agent (ask / rewrite)
 """"""""""""""""""""""""""""""""
-if filereadable(expand('~/.playbook/vim-agent.vim'))
-  execute 'source' fnameescape(expand('~/.playbook/vim-agent.vim'))
+if filereadable(expand('~/.playbook/vim/vim-agent.vim'))
+  execute 'source' fnameescape(expand('~/.playbook/vim/vim-agent.vim'))
 endif
 """"""""""""""""""""""""""""""""
 

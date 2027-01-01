@@ -119,7 +119,7 @@ render_source_block() {
 }
 
 ensure_source_block() {
-  local host="$1" dest="$2" source="$3" kind comment='#' block tmp answer
+  local host="$1" dest="$2" source="$3" kind comment='#' block tmp block_file answer
   kind="$(source_block_kind "$host")"
   [[ -n "$kind" ]] || { echo "warning: unsupported host file type: $host" >&2; return 0; }
   [[ "$host" != "$dest" ]] || { echo "error: host and destination are the same file: $host" >&2; return 1; }
@@ -151,8 +151,12 @@ ensure_source_block() {
     if grep -qxF "$block" "$host"; then return 0; fi
     if grep -qF 'Always read and follow the instructions in `' "$host"; then
       tmp="$host.sync-playbook.tmp.$$"
-      awk -v block="$block" '/^Always read and follow the instructions in `/ { print block; next } { print }' "$host" >"$tmp"
-      mv -f "$tmp" "$host"
+      if ! awk -v block="$block" '/^Always read and follow the instructions in `/ { print block; next } { print }' "$host" >"$tmp"; then
+        rm -f "$tmp"
+        echo "error: failed to update source pointer: $host" >&2
+        return 1
+      fi
+      mv -f "$tmp" "$host" || return 1
       echo "updated source pointer: $host"
       return 0
     fi
@@ -166,12 +170,23 @@ ensure_source_block() {
       return 1
     fi
     tmp="$host.sync-playbook.tmp.$$"
-    awk -v start="$comment >>> ai-playbook >>>" -v end="$comment <<< ai-playbook <<<" -v block="$block" '
-      $0 == start { print block; skip = 1; next }
+    block_file="$tmp.block"
+    if ! printf '%s\n' "$block" >"$block_file"; then
+      rm -f "$tmp" "$block_file"
+      echo "error: failed to prepare source block: $host" >&2
+      return 1
+    fi
+    if ! awk -v start="$comment >>> ai-playbook >>>" -v end="$comment <<< ai-playbook <<<" -v blockfile="$block_file" '
+      $0 == start { while ((getline line < blockfile) > 0) print line; close(blockfile); skip = 1; next }
       skip && $0 == end { skip = 0; next }
       !skip { print }
-    ' "$host" >"$tmp"
-    mv -f "$tmp" "$host"
+    ' "$host" >"$tmp"; then
+      rm -f "$tmp" "$block_file"
+      echo "error: failed to update source block: $host" >&2
+      return 1
+    fi
+    rm -f "$block_file"
+    mv -f "$tmp" "$host" || return 1
     echo "updated source block: $host"
   else
     [[ ! -s "$host" ]] || { [[ -z "$(tail -c 1 "$host")" ]] || printf '\n' >>"$host"; printf '\n' >>"$host"; }
@@ -185,6 +200,7 @@ sync_machine_profile() {
   [[ "$MACHINE_NAME" != */* && "$MACHINE_NAME" != '.' && "$MACHINE_NAME" != '..' ]] || fail "machine profile name must be one path component: $MACHINE_NAME"
   [[ -f "$profile" ]] || fail "no machine profile '$MACHINE_NAME' ($profile)"
   echo "machine profile: $MACHINE_NAME"
+  python3 "$SCRIPT_DIR/reconcile-machine.py" "$PLAYBOOK_DIR" "$profile" "$HOME/.playbook" || return 1
   while IFS=: read -r src dest host || [[ -n "${src:-}" ]]; do
     [[ -z "${src:-}" || "$src" == \#* ]] && continue
     if [[ -z "${dest:-}" || "$src" == /* || "$src" == *../* || "$dest" != /* ]]; then

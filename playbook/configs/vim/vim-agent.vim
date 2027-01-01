@@ -1,5 +1,5 @@
-" vim-agent.vim — Cursor agent ask/rewrite helpers for classic Vim
-" Requires: agent on PATH; optional companion ~/.playbook/vim-agent-run.sh
+" vim-agent.vim — Agent ask/rewrite helpers for classic Vim
+" Requires: a supported CLI on PATH and ~/.playbook/vim-agent-run.sh
 "
 " Keys (leader defaults to <Space> from vimrc):
 "   <leader>aa  Ask about buffer (normal) or selection (visual)
@@ -25,7 +25,7 @@ let s:runner = expand('~/.playbook/vim-agent-run.sh')
 let s:review = {}
 
 function! s:Model() abort
-  return $AGENT_MODEL !=# '' ? $AGENT_MODEL : 'auto'
+  return $AGENT_MODEL !=# '' ? $AGENT_MODEL : 'provider default'
 endfunction
 
 function! s:Runner() abort
