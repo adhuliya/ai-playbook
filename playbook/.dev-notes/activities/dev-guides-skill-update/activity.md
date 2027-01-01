@@ -3,7 +3,7 @@
 | Key | Value |
 |---|---|
 | workon | 2 |
-| status | Active |
+| status | Complete |
 | kind | full |
 | stage | design |
 | conventions | ok |
@@ -17,4 +17,4 @@
 
 Goal: Store guides under .dev-notes/dev-guides and make nearest-guide content easy for agents to retrieve.
 Current milestone: none
-Next: mark-completed
+Next: resume-work

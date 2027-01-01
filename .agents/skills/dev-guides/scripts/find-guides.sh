@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
 # Print the closest applicable guide for each path, grouping shared guides.
-if [ "$#" -eq 0 ]; then
-  printf 'Usage: %s PATH [PATH ...]\n' "${0##*/}" >&2
-  exit 2
-fi
+verbose=0 trace=0
+inputs=()
+while [ "$#" -gt 0 ]; do
+  case $1 in
+    -v) verbose=1 ;;
+    --trace) trace=1 ;;
+    --help)
+      printf 'Usage: %s [-v] [--trace] [--] [PATH ...]\n' "${0##*/}"
+      printf 'Find the nearest guide for each path (default: .).\n  -v       Show absolute guide locations.\n  --trace  Show lookup attempts and access issues.\n  --help   Show this help.\n  --       Treat remaining arguments as paths.\n'
+      exit 0 ;;
+    --) shift; while [ "$#" -gt 0 ]; do inputs[${#inputs[@]}]=$1; shift; done; break ;;
+    -*) printf 'Unknown option: %s. Use --help for options.\n' "$1"; exit 0 ;;
+    *) inputs[${#inputs[@]}]=$1 ;;
+  esac
+  shift
+done
+if [ "${#inputs[@]}" -eq 0 ]; then inputs[0]=.; fi
 
 # Normalize lexically without requiring the final path to exist.
 normalize_path() {
@@ -19,8 +32,20 @@ normalize_path() {
   NORMALIZED=${result:-/}
 }
 
-guides=() paths=() missing=()
-for input in "$@"; do
+trace_access_issue() {
+  local probe=${1%/*}
+  while :; do
+    if [ -d "$probe" ] && [ ! -x "$probe" ]; then
+      printf 'Cannot access directory: %s\n' "$probe"
+      return
+    fi
+    [ "$probe" = / ] && return
+    probe=${probe%/*}; probe=${probe:-/}
+  done
+}
+
+guides=() locations=() contents=() paths=() missing=()
+for input in "${inputs[@]}"; do
   normalize_path "$input"
   target=$NORMALIZED
   if [ -d "$target" ]; then described=$target; else described=${target%/*}; described=${described:-/}; fi
@@ -32,7 +57,13 @@ for input in "$@"; do
       candidate=${owner%/}/.dev-notes/dev-guides
       if [ -n "$relative" ]; then candidate=$candidate/$relative; fi
       candidate=$candidate/dev-guide.md
-      if [ -f "$candidate" ] && [ -r "$candidate" ]; then found=$candidate; break; fi
+      if [ "$trace" -eq 1 ]; then printf 'Trying: %s\n' "$candidate"; fi
+      if [ -f "$candidate" ] && [ -r "$candidate" ]; then
+        if content=$(cat -- "$candidate" 2>/dev/null && printf '\001'); then content=${content%?}; found=$candidate; location=${candidate#"${owner%/}/.dev-notes/dev-guides/"}; break; fi
+        if [ "$trace" -eq 1 ]; then printf 'Unable to read: %s\n' "$candidate"; fi
+      elif [ "$trace" -eq 1 ]; then
+        if [ -e "$candidate" ]; then printf 'Unavailable or unreadable: %s\n' "$candidate"; else trace_access_issue "$candidate"; fi
+      fi
       [ "$owner" = / ] && break
       owner=${owner%/*}; owner=${owner:-/}
     done
@@ -46,14 +77,15 @@ for input in "$@"; do
     if [ "${guides[$i]}" = "$found" ]; then match=$i; break; fi
   done
   if [ "$match" -lt 0 ]; then
-    match=${#guides[@]}; guides[$match]=$found; paths[$match]=$input
+    match=${#guides[@]}; guides[$match]=$found; locations[$match]=$location; contents[$match]=$content; paths[$match]=$input
   else
     paths[$match]=${paths[$match]}$'\n'$input
   fi
 done
 for ((i=0; i<${#guides[@]}; i++)); do
-  printf 'Guide: %s\nPaths:\n%s\nContent:\n' "${guides[$i]}" "${paths[$i]}"
-  cat -- "${guides[$i]}" 2>/dev/null || :
-  printf '\n'
+  printf 'Guide location: %s\n' "${locations[$i]}"
+  if [ "$verbose" -eq 1 ]; then printf 'Absolute guide location: %s\n' "${guides[$i]}"; fi
+  printf 'For Paths:\n%s\nContent:\n%s\n' "${paths[$i]}" "${contents[$i]}"
 done
 for input in "${missing[@]}"; do printf 'No guide: %s\n' "$input"; done
+exit 0

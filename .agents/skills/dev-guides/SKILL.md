@@ -15,9 +15,11 @@ and relevant existing guides before making changes. Do not invent policy.
 Store guides under the owning root's `.dev-notes/dev-guides/`. Put the root
 guide at `.dev-notes/dev-guides/dev-guide.md`; mirror descendant paths, e.g.
 `src/api/` uses `.dev-notes/dev-guides/src/api/dev-guide.md`. Parent and module
-guide homes can coexist. Use `scripts/find-guides.sh PATH...` from this skill
+guide homes can coexist. Use `scripts/find-guides.sh [PATH...]` from this skill
 to find the nearest applicable guide; it searches ancestor homes to filesystem
-root and prints each guide once with its covered paths. Existing directories
+root and prints each guide once with its covered paths. With no path it uses
+the current directory. Use `-v` for absolute guide locations, `--trace` for
+lookup attempts and access issues, and `--help` for options. Existing directories
 are searched as directories; other paths are treated as files, including paths
 that do not yet exist. Guides are sparse: create one when a meaningful work-entry
 directory has enough important, specific context to justify it. Otherwise rely
