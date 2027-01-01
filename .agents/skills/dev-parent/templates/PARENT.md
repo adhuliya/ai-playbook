@@ -2,5 +2,5 @@
 
 | Key | Value |
 |---|---|
-| dev-parent | 1 |
+| version | 1 |
 | kind | exclusive |

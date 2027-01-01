@@ -3,7 +3,7 @@
 | Key | Value |
 |---|---|
 | workon | 2 |
-| status | Active |
+| status | Complete |
 | kind | full |
 | stage | design |
 | conventions | ok |
@@ -13,8 +13,8 @@
 | branch | none |
 | base-branch | main |
 | ticket | none |
-| notes | checkpoint: all four milestones checked; final completion review remains |
+| notes | Complete; Linux execution unverified |
 
 Goal: Make dev-parent coordinate feature work unambiguously across aggregate, exclusive-parent, and project repositories.
 Current milestone: none
-Next: mark-completed
+Next: create-guide

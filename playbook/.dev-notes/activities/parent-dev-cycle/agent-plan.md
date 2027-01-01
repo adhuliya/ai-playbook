@@ -6,3 +6,4 @@ Implement the design in `spec-design.md` from hierarchy resolution through multi
 - M2: Capture and apply feature worksets — staged branch setup, safe preflight, and resume policy; parser and nested-repository integration checks.
 - M3: Track membership and integrate bottom-up — membership history and gitlink flow; repository fixture checks.
 - M4: Keep workon portable and validate the skill layers — conditional aggregate context and packaging; routing and sync checks.
+- M5: Apply RU1 — standardize the marker field, seed kind-specific guidance, and convert helpers to Bash; rerun parent and final checks.

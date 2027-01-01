@@ -1,6 +1,6 @@
 # `integrate-feature`
 
-Reads: `policies/git-safety.md`, `scripts/workset.py`, `shapes/workset-v1.md`
+Reads: `policies/git-safety.md`, `scripts/workset.sh`, `shapes/workset-v1.md`
 
 Preflight and integrate a coordinated feature from leaf projects outward through exclusive parents to the aggregate.
 

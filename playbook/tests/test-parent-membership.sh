@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
-WORKSET_TOOL="$REPO_ROOT/.agents/skills/dev-parent/scripts/workset.py"
+BASH_WORKSET="$REPO_ROOT/.agents/skills/dev-parent/scripts/workset.sh"
 TEMPLATE="$REPO_ROOT/.agents/skills/dev-parent/templates/PARENT.md"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/dev-parent-membership.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
@@ -40,99 +40,70 @@ printf '%s\n' 'child' >"$CHILD/child.txt"
 git -C "$CHILD" add child.txt
 git -C "$CHILD" commit -qm 'child fixture'
 CHILD_BRANCH="$(git -C "$CHILD" branch --show-current)"
-WORKSET_PATH="$(python3 "$WORKSET_TOOL" path --root "$PARENT" --branch "$PARENT_BRANCH")"
-
-python3 - "$WORKSET_PATH" "$PARENT" "$PARENT_BRANCH" "$CHILD" "$CHILD_BRANCH" <<'PY'
-import json, subprocess, sys
-from pathlib import Path
-
-path = Path(sys.argv[1])
-root = Path(sys.argv[2]).resolve()
-parent_branch, url, child_branch = sys.argv[3:]
-common = subprocess.run(["git", "-C", str(root), "rev-parse", "--git-common-dir"], check=True, text=True, capture_output=True).stdout.strip()
-if not Path(common).is_absolute(): common = str((root / common).resolve())
-head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], check=True, text=True, capture_output=True).stdout.strip()
-data = {
-    "schema_version": 1,
-    "feature": {"name": "Membership", "description": "Exercise proposed and applied membership state."},
-    "aggregate": {"branch": parent_branch, "base_branch": parent_branch, "worktree_root": str(root), "git_common_dir": common, "head": head},
-    "participants": [{"path": ".", "role": "aggregate", "purpose": "", "branch": parent_branch, "base_branch": parent_branch, "changes": ["content"]}],
-    "membership_changes": [{
-        "owner_path": ".", "child_path": "modules/new", "action": "add",
-        "timestamp": "2026-12-31T00:00:00Z", "state": "proposed",
-        "url": url, "default_branch": child_branch,
-    }],
-    "observed": {},
+WORKSET_PATH="$(/bin/bash "$BASH_WORKSET" path --root "$PARENT" --branch "$PARENT_BRANCH")"
+TEXT_WORKSET="$TMP/text/$(basename "$WORKSET_PATH")"
+mkdir -p "$(dirname "$TEXT_WORKSET")"
+write_text_workset() {
+  local add_state=$1 remove_state=${2:-}
+  cat > "$TEXT_WORKSET" <<EOF
+# Feature workset: Membership
+\`\`\`workset
+[workset]
+    version = 1
+[feature]
+    name = Membership
+    description = Membership fixture
+[aggregate]
+    branch = $PARENT_BRANCH
+    baseBranch = $PARENT_BRANCH
+    worktree = $PARENT
+    gitCommonDir = $PARENT/.git
+    head = $(git -C "$PARENT" rev-parse HEAD)
+[participant "1"]
+    path = .
+    role = aggregate
+    branch = $PARENT_BRANCH
+    baseBranch = $PARENT_BRANCH
+    changes = content
+[membership "1"]
+    owner = .
+    child = modules/new
+    action = add
+    timestamp = 2026-12-31T00:00:00Z
+    state = $add_state
+    url = $CHILD
+    defaultBranch = $CHILD_BRANCH
+EOF
+  if [[ -n "$remove_state" ]]; then
+    cat >> "$TEXT_WORKSET" <<EOF
+[membership "2"]
+    owner = .
+    child = modules/new
+    action = remove
+    timestamp = 2026-12-31T00:01:00Z
+    state = $remove_state
+EOF
+  fi
+  printf '%s\n' '```' >> "$TEXT_WORKSET"
 }
-path.parent.mkdir(parents=True, exist_ok=True)
-path.write_text("# Feature workset: Membership\n\nMembership fixture.\n\n```json\n" + json.dumps(data, indent=2) + "\n```\n", encoding="utf-8")
-PY
+write_text_workset proposed
+bash_before="$(/bin/bash "$BASH_WORKSET" membership-status "$TEXT_WORKSET" --root "$PARENT")"
+printf '%s\n' "$bash_before" | awk -F '\t' 'NR==2 {exit !($3=="add" && $5=="no" && $10=="yes")}' || fail 'Bash proposed add'
 
-python3 "$WORKSET_TOOL" validate "$WORKSET_PATH" --root "$PARENT" >/dev/null || fail 'proposed add validation'
-before="$(python3 "$WORKSET_TOOL" membership-status "$WORKSET_PATH" --root "$PARENT")"
-python3 - "$before" <<'PY'
-import json, sys
-entry = json.loads(sys.argv[1])[0]
-assert entry["action"] == "add" and entry["matches_state"] is True and not entry["configured"]
-PY
 git -C "$PARENT" -c protocol.file.allow=always submodule add --name new --branch "$CHILD_BRANCH" "$CHILD" modules/new >/dev/null
-python3 - "$WORKSET_PATH" <<'PY'
-import json, re, sys
-from pathlib import Path
-path = Path(sys.argv[1])
-text = path.read_text(encoding="utf-8")
-match = re.search(r"(?s)```json\s*\n(.*?)\n```", text)
-data = json.loads(match.group(1))
-data["membership_changes"][0]["state"] = "applied"
-path.write_text(text[:match.start(1)] + json.dumps(data, indent=2) + text[match.end(1):], encoding="utf-8")
-PY
-after_add="$(python3 "$WORKSET_TOOL" membership-status "$WORKSET_PATH" --root "$PARENT")"
-python3 - "$after_add" <<'PY'
-import json, sys
-entry = json.loads(sys.argv[1])[0]
-assert entry["matches_state"] is True and entry["configured"] and entry["index_gitlink"]
-PY
+write_text_workset applied
+bash_after="$(/bin/bash "$BASH_WORKSET" membership-status "$TEXT_WORKSET" --root "$PARENT")"
+printf '%s\n' "$bash_after" | awk -F '\t' 'NR==2 {exit !($5=="yes" && $8!="-" && $10=="yes")}' || fail 'Bash applied add'
 pass 'membership add proposal and applied state'
 git -C "$PARENT" commit -qm 'record added child membership'
 
-python3 - "$WORKSET_PATH" <<'PY'
-import json, re, sys
-from pathlib import Path
-path = Path(sys.argv[1])
-text = path.read_text(encoding="utf-8")
-match = re.search(r"(?s)```json\s*\n(.*?)\n```", text)
-data = json.loads(match.group(1))
-data["membership_changes"].append({
-    "owner_path": ".", "child_path": "modules/new", "action": "remove",
-    "timestamp": "2026-12-31T00:01:00Z", "state": "proposed",
-})
-path.write_text(text[:match.start(1)] + json.dumps(data, indent=2) + text[match.end(1):], encoding="utf-8")
-PY
-before_remove="$(python3 "$WORKSET_TOOL" membership-status "$WORKSET_PATH" --root "$PARENT")"
-python3 - "$before_remove" <<'PY'
-import json, sys
-entries = json.loads(sys.argv[1])
-assert entries[0]["superseded"] and entries[0]["matches_state"] is None
-assert entries[1]["action"] == "remove" and entries[1]["matches_state"] is True
-PY
+write_text_workset applied proposed
+bash_before_remove="$(/bin/bash "$BASH_WORKSET" membership-status "$TEXT_WORKSET" --root "$PARENT")"
+printf '%s\n' "$bash_before_remove" | awk -F '\t' 'NR==2 && $11!="yes" {exit 1} NR==3 {exit !($3=="remove" && $10=="yes")}' || fail 'Bash proposed removal'
 git -C "$PARENT" rm -- modules/new >/dev/null
-python3 - "$WORKSET_PATH" <<'PY'
-import json, re, sys
-from pathlib import Path
-path = Path(sys.argv[1])
-text = path.read_text(encoding="utf-8")
-match = re.search(r"(?s)```json\s*\n(.*?)\n```", text)
-data = json.loads(match.group(1))
-data["membership_changes"][1]["state"] = "applied"
-path.write_text(text[:match.start(1)] + json.dumps(data, indent=2) + text[match.end(1):], encoding="utf-8")
-PY
-after_remove="$(python3 "$WORKSET_TOOL" membership-status "$WORKSET_PATH" --root "$PARENT")"
-python3 - "$after_remove" <<'PY'
-import json, sys
-entries = json.loads(sys.argv[1])
-assert entries[0]["superseded"]
-assert entries[1]["state"] == "applied" and entries[1]["matches_state"] is True
-PY
+write_text_workset applied applied
+bash_removed="$(/bin/bash "$BASH_WORKSET" membership-status "$TEXT_WORKSET" --root "$PARENT")"
+printf '%s\n' "$bash_removed" | awk -F '\t' 'NR==2 && $11!="yes" {exit 1} NR==3 {exit !($3=="remove" && $10=="yes")}' || fail 'Bash applied removal'
 pass 'membership removal history and applied state'
 
 python3 - "$REPO_ROOT/.agents/skills/dev-parent/commands/update-membership.md" "$REPO_ROOT/.agents/skills/dev-parent/commands/integrate-feature.md" <<'PY'

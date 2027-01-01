@@ -204,3 +204,20 @@
 
 - Removed the draft child build/commit/PR/MR lifecycle requirement; repo-specific review and fixes stay in each repo's workflow.
 - `dev-parent` coordinates feature branches, publication/integration dependencies, and parent gitlinks (RD6–RD7, RD11–RD12).
+
+## Review: Planned parent template and script corrections
+
+- RU1 closed; M5 covers the marker rename, kind-specific guidance, and Bash helpers.
+- next: build M5 and rerun the relevant checks.
+
+## Milestone: Applied parent template and portability corrections
+
+- M5 checked: marker, kind-specific guidance, Bash helpers, and text worksets (RU1, DC02).
+- Nested workflow, isolated installation, and contribution checks passed; macOS Bash 3.2 exercised, Linux execution not verified.
+- next: `mark-completed`.
+
+## Complete: Parent development and maintenance workflow (Active → Complete)
+
+Root guidance resolves nested child references; the layered `dev-parent` skill coordinates aggregate and exclusive parents, feature worksets, membership, and bottom-up integration. `dev-workon` retains its independent activity lifecycle and conditional aggregate context. Parent markers use `version`, kind-specific guidance is seeded without replacing owner guidance, and Bash helpers use readable text worksets with portable utility fallbacks (M1–M5, RU1, DC01–DC02).
+
+The final end-to-end suite passed again, including nested repositories and isolated skill installation; the contribution-path check passed (M5). macOS system Bash 3.2 was exercised. Linux execution remains unverified.

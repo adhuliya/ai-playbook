@@ -8,4 +8,6 @@ The aggregate root owns the coordinated workset because it is the only layer tha
 
 This boundary supports the requirements while keeping natural target resolution available through root guidance and keeping ordinary repositories portable.
 
-DC: DC01
+Workset intent uses a fenced Git-config text block; refreshed Git observations use a separate readable text block. Bash helpers parse the intent through Git and use portable utility fallbacks (DC02).
+
+DC: DC01, DC02

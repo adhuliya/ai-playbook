@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
-WORKSET_TOOL="$REPO_ROOT/.agents/skills/dev-parent/scripts/workset.py"
+BASH_WORKSET="$REPO_ROOT/.agents/skills/dev-parent/scripts/workset.sh"
 TEMPLATE="$REPO_ROOT/.agents/skills/dev-parent/templates/PARENT.md"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/dev-parent-workset.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
@@ -88,72 +88,86 @@ git -C "$PROJECT_CHILD" add local-feature.txt
 git -C "$PROJECT_CHILD" commit -qm 'local divergent feature branch'
 git -C "$PROJECT_CHILD" branch --set-upstream-to=origin/work/42/selector 'work/42/selector' >/dev/null
 
-PATH_A="$(python3 "$WORKSET_TOOL" path --root "$AGGREGATE" --branch 'work/42/selector')"
-PATH_B="$(python3 "$WORKSET_TOOL" path --root "$AGGREGATE" --branch 'work-42-selector')"
+PATH_A="$(/bin/bash "$BASH_WORKSET" path --root "$AGGREGATE" --branch 'work/42/selector')"
+PATH_B="$(/bin/bash "$BASH_WORKSET" path --root "$AGGREGATE" --branch 'work-42-selector')"
 [[ "$PATH_A" != "$PATH_B" ]] || fail 'branch slugs that normalize alike collided'
-[[ "$PATH_A" == *'/branches/work-42-selector-'*.md ]] || fail 'workset filename is not readable'
-DISCOVERY="$(python3 "$WORKSET_TOOL" discover --root "$AGGREGATE")"
-python3 - "$DISCOVERY" <<'PY'
-import json, sys
-items = json.loads(sys.argv[1])
-paths = {item["path"]: item["role"] for item in items}
-assert paths["."] == "aggregate"
-assert paths["modules/exclusive"] == "exclusive-parent"
-assert paths["modules/exclusive/modules/project"] == "project"
-PY
+[[ "$PATH_A" == *'/branches/work-42-selector-27dad13b7982.md' ]] || fail 'workset filename digest differs'
+BASH_PATH=$PATH_A
+mkdir -p "$TMP/hash-fallback"
+printf '#!/bin/sh\nexit 1\n' > "$TMP/hash-fallback/sha256sum"
+chmod +x "$TMP/hash-fallback/sha256sum"
+FALLBACK_PATH="$(PATH="$TMP/hash-fallback:$PATH" /bin/bash "$BASH_WORKSET" path --root "$AGGREGATE" --branch 'work/42/selector')"
+[[ "$FALLBACK_PATH" == "$PATH_A" ]] || fail 'Bash SHA-256 fallback differs'
+BASH_DISCOVERY="$(/bin/bash "$BASH_WORKSET" discover --root "$AGGREGATE")"
+printf '%s\n' "$BASH_DISCOVERY" | grep -Fq $'modules/exclusive\texclusive-parent\tyes' || fail 'Bash exclusive-parent discovery'
+printf '%s\n' "$BASH_DISCOVERY" | grep -Fq $'modules/exclusive/modules/project\tproject\tyes' || fail 'Bash project discovery'
 pass 'workset path and nested participant discovery'
 
-python3 - "$PATH_A" "$AGGREGATE" "$AGGREGATE_BASE" "$EXCLUSIVE_BASE" "$PROJECT_BASE" <<'PY'
-import json, subprocess, sys
-from pathlib import Path
+mkdir -p "$(dirname "$BASH_PATH")"
+cat > "$BASH_PATH" <<EOF
+# Feature workset: Selector
 
-file = Path(sys.argv[1])
-root = Path(sys.argv[2]).resolve()
-aggregate_base, exclusive_base, project_base = sys.argv[3:]
-common = subprocess.run(["git", "-C", str(root), "rev-parse", "--git-common-dir"], check=True, text=True, capture_output=True).stdout.strip()
-if not Path(common).is_absolute(): common = str((root / common).resolve())
-head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], check=True, text=True, capture_output=True).stdout.strip()
-data = {
-    "schema_version": 1,
-    "feature": {"name": "Selector", "description": "Exercise nested workset discovery."},
-    "aggregate": {
-        "branch": "work/42/selector", "base_branch": aggregate_base,
-        "worktree_root": str(root), "git_common_dir": common, "head": head,
-    },
-    "participants": [
-        {"path": ".", "role": "aggregate", "purpose": "", "branch": "work/42/selector", "base_branch": aggregate_base, "changes": ["gitlink"]},
-        {"path": "modules/exclusive", "role": "exclusive-parent", "purpose": "", "branch": "work/42/selector", "base_branch": exclusive_base, "changes": ["gitlink"]},
-        {"path": "modules/exclusive/modules/project", "role": "project", "purpose": "", "branch": "work/42/selector", "base_branch": project_base, "changes": ["content"]},
-    ],
-    "membership_changes": [], "observed": {},
-}
-file.parent.mkdir(parents=True, exist_ok=True)
-file.write_text("# Feature workset: Selector\n\nExercise nested workset discovery.\n\n```json\n" + json.dumps(data, indent=2) + "\n```\n", encoding="utf-8")
-PY
+\`\`\`workset
+[workset]
+    version = 1
+[feature]
+    name = Selector
+    description = Exercise nested workset discovery.
+[aggregate]
+    branch = work/42/selector
+    baseBranch = $AGGREGATE_BASE
+    worktree = $AGGREGATE
+    gitCommonDir = $AGGREGATE/.git
+    head = $(git -C "$AGGREGATE" rev-parse HEAD)
+[participant "1"]
+    path = .
+    role = aggregate
+    branch = work/42/selector
+    baseBranch = $AGGREGATE_BASE
+    changes = gitlink
+[participant "2"]
+    path = modules/exclusive
+    role = exclusive-parent
+    branch = work/42/selector
+    baseBranch = $EXCLUSIVE_BASE
+    changes = gitlink
+[participant "3"]
+    path = modules/exclusive/modules/project
+    role = project
+    branch = work/42/selector
+    baseBranch = $PROJECT_BASE
+    changes = content
+\`\`\`
+EOF
+/bin/bash "$BASH_WORKSET" validate "$BASH_PATH" --root "$AGGREGATE" >/dev/null || fail 'text workset validation'
+/bin/bash "$BASH_WORKSET" refresh "$BASH_PATH" --root "$AGGREGATE" >/dev/null || fail 'Bash refresh'
+grep -Fq $'participant\tmodules/exclusive/modules/project\tinitialized=yes' "$BASH_PATH" || fail 'Bash observed project'
+grep -Fq $'upstream-comparison\tmodules/exclusive/modules/project\tahead=1\tbehind=1\tdiverged=yes' "$BASH_PATH" || fail 'Bash divergence observation'
+grep -Fq $'remote-check\tmodules/exclusive/modules/project\tintended\torigin\tyes' "$BASH_PATH" || fail 'Bash remote observation'
+grep -Fq $'parent\tmodules/exclusive/modules/project\tdeclared-base=' "$BASH_PATH" || fail 'Bash parent observation'
+/bin/bash "$BASH_WORKSET" refresh "$BASH_PATH" --root "$AGGREGATE" >/dev/null || fail 'Bash repeat refresh'
+[[ "$(grep -c '^\`\`\`observed' "$BASH_PATH")" == 1 ]] || fail 'Bash duplicate observation block'
+remote_url="$(git -C "$PROJECT_CHILD" remote get-url origin)"
+git -C "$PROJECT_CHILD" remote set-url origin "$TMP/no-such-remote"
+/bin/bash "$BASH_WORKSET" refresh "$BASH_PATH" --root "$AGGREGATE" >/dev/null || fail 'Bash refresh with unavailable remote'
+grep -Fq $'remote-check\tmodules/exclusive/modules/project\tintended\torigin\tunknown' "$BASH_PATH" || fail 'unavailable remote not reported as unknown'
+git -C "$PROJECT_CHILD" remote set-url origin "$remote_url"
+cp "$BASH_PATH" "$TMP/safe-workset"
+printf '\n%s\n%s\n' '```observed' '```' >> "$BASH_PATH"
+cp "$BASH_PATH" "$TMP/duplicate-observed"
+if /bin/bash "$BASH_WORKSET" refresh "$BASH_PATH" --root "$AGGREGATE" >/dev/null 2>&1; then fail 'duplicate observed block accepted'; fi
+cmp -s "$BASH_PATH" "$TMP/duplicate-observed" || fail 'failed refresh modified workset'
+cp "$TMP/safe-workset" "$BASH_PATH"
 
-python3 "$WORKSET_TOOL" validate "$PATH_A" --root "$AGGREGATE" | grep -q 'OK: workset is valid' || fail 'workset validation'
-python3 "$WORKSET_TOOL" refresh "$PATH_A" --root "$AGGREGATE" | grep -q 'Refreshed observed state' || fail 'workset refresh'
-python3 - "$PATH_A" <<'PY'
-import json, re, sys
-from pathlib import Path
-match = re.search(r"(?s)```json\s*\n(.*?)\n```", Path(sys.argv[1]).read_text(encoding="utf-8"))
-data = json.loads(match.group(1))
-observed = data["observed"]
-assert observed["."]["initialized"]
-assert observed["modules/exclusive"]["parent_pinned_commit"]
-project = observed["modules/exclusive/modules/project"]
-assert project["declared_base_branch"] == data["participants"][2]["base_branch"], project
-assert project["parent_pinned_commit"]
-assert project["current_branch"] == data["participants"][2]["branch"]
-assert project["head"] != project["parent_pinned_commit"]
-assert project["dirty"] is False
-assert project["base_branch"]["remote_checks"][0]["branch_exists"] is True, project["base_branch"]
-assert project["intended_branch"]["local_exists"] is True
-assert project["intended_branch"]["remote_checks"][0]["branch_exists"] is True
-assert project["intended_branch"]["comparisons"][0]["diverged"] is True
-assert project["current_comparison"]["diverged"] is True
-PY
-pass 'workset validation and refreshed branch/base/gitlink observations'
+
+if /bin/bash "$BASH_WORKSET" validate "$BASH_PATH" --root "$EXCLUSIVE" >/dev/null 2>&1; then fail 'wrong aggregate accepted'; fi
+# Validation must reject duplicate safety-critical fields.
+awk '/^    role = aggregate$/ {print; print; next} {print}' "$BASH_PATH" > "$TMP/duplicate-workset"
+cp "$TMP/duplicate-workset" "$BASH_PATH"
+if /bin/bash "$BASH_WORKSET" validate "$BASH_PATH" --root "$AGGREGATE" >/dev/null 2>&1; then fail 'duplicate role accepted'; fi
+rm "$BASH_PATH"
+pass 'Bash text workset validation and identity gates'
+
 
 python3 - "$REPO_ROOT/.agents/skills/dev-parent/commands/start-feature.md" <<'PY'
 from pathlib import Path

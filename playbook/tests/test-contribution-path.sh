@@ -45,7 +45,7 @@ cat >"$parent/playbook/parent/PARENT.md" <<'EOF'
 
 | Key | Value |
 |---|---|
-| dev-parent | 1 |
+| version | 1 |
 | kind | exclusive |
 EOF
 mkdir -p "$parent/.dev-notes" "$parent/modules"

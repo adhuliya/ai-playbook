@@ -7,7 +7,7 @@ Always-on root `AGENTS.md` instructions accept convenient natural phrases for a 
 - A natural phrase resolves to one repository and shows its full path from the aggregate root and its role in the parent hierarchy.
 - The common unique-name rule is available from root `AGENTS.md` even when `dev-parent` is not invoked.
 - Parent initialization adds the parent-specific section without replacing existing root instructions. It preserves the vanilla guidance lines and tells owners to retain them for context.
-- The parent guidance is seeded once and then owner-maintained; normal skill updates do not rewrite it.
+- The parent guidance is seeded once and then owner-maintained; normal skill updates do not rewrite it. Separate exclusive and aggregate templates concisely explain the local hierarchy and ownership of notes, guides, and activities (RU1.2).
 - Duplicate child names at different nesting levels trigger disambiguation rather than a guessed target.
 - Commands show the resolved repository before operating in it; words such as “pull” are clarified when they could mean fetch, integrate a branch, or advance a gitlink.
 
