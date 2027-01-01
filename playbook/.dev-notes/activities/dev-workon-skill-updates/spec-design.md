@@ -1,9 +1,9 @@
 # Design
 
-## Part: Workon skill guidance
+## Workon skill guidance
 
-Make focused edits to the existing dev-workon dispatcher, planning, grill, material-change, and command-card guidance. Keep user-facing intake and gates predictable. Explain the supported custom permission profile for writing `.agents` while leaving `.git` read-only by default; do not mistake a wider workspace root for an override. State that scripts and shell commands remain subject to the sandbox, and distinguish an approved permission change from an attempted workaround. Prefer replacing or consolidating text over adding parallel rules.
+The dispatcher routes missing slugs through confirmation and new-work intake. Planning and user feedback reviews use the grill policy to clarify intent, use numbered choices, and invite further input. Initial planning can change directly; material changes after the applicable plan gate follow the replan policy, using journal history when needed.
 
-During planning and user feedback reviews, gather and clarify the user’s intent before action, ending intake with an invitation to add more. A separate `god-speed` command enables independent decisions for the current cycle while preserving gates and recording consequential assumptions. Measure the existing skill before and after; exclude the new command from the budget.
+`god-speed` applies informed decisions and records consequential assumptions for review within the current cycle while preserving approval gates and pipeline restrictions. The internal build card routes active engineering to milestone execution. Codex protected-write guidance lives in the skill editing instructions.
 
-Update `.agents/skills/dev-grill/SKILL.md` separately so standalone interviews also use numbered options.
+The standalone `dev-grill` skill also uses numbered options. The workon skill uses the repository's token estimator to compare existing files, excluding the new command.

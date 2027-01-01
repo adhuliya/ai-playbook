@@ -25,3 +25,9 @@
 - M3 checked; RU1.1–RU1.7 applied.
 - evidence: M3 route review, token comparison, and `git diff --check`.
 - next: mark-completed
+
+## Complete: Improve dev-workon planning and review (Active → Complete)
+
+- Updated `.agents/skills/dev-workon/` intake, review, gates, internal build routing, protected-write guidance, and `god-speed`; updated standalone `.agents/skills/dev-grill/SKILL.md` numbered choices.
+- Applied RU1 consistency and trimming findings in M3. M2 and M3 record the wording review, token comparisons, and successful `git diff --check`; skill changes were committed in `0e2a0f7`.
+- Existing workon files were estimated at 38,984 tokens versus a 38,990-token baseline, excluding the new command.

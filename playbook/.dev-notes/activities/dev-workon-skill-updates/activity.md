@@ -3,7 +3,7 @@
 | Key | Value |
 |---|---|
 | workon | 2 |
-| status | Active |
+| status | Complete |
 | kind | thin |
 | stage | design |
 | conventions | pending |
@@ -17,4 +17,4 @@
 
 Goal: Improve dev-workon planning and review guidance and align standalone dev-grill question formatting.
 Current milestone: none
-Next: mark-completed
+Next: create-guide
